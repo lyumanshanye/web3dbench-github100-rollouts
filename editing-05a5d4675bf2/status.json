@@ -8,7 +8,58 @@
   "preview_url": "editing-05a5d4675bf2/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": null,
+    "browser_calls": 8,
+    "end_to_end_Q_vlm": 0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+        ],
+        "reason": "Runtime FAIL: page returned 403 and never rendered, so instruction fulfillment could not be assessed.",
+        "score": null
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+        ],
+        "reason": "Runtime FAIL: no UI was available to interact with.",
+        "score": null
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+        ],
+        "reason": "Runtime FAIL: no 3D scene was delivered for spatial assessment.",
+        "score": null
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+        ],
+        "reason": "Runtime FAIL: the application could not load in the browser at all.",
+        "score": null
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+        ],
+        "reason": "Runtime FAIL: only a blank 'Forbidden' page was delivered.",
+        "score": null
+      }
+    },
+    "quality_status": "N/A",
+    "runtime_and_3d_valid": false,
+    "runtime_status": "FAIL",
+    "scene_status": "NOT_EVALUATED",
+    "verified_images": 2
+  },
   "source": "ANONYMOUS-U7P4L/BEST",
   "seed_id": null,
   "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",

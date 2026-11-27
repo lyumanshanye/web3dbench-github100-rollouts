@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-27T19:41:21+00:00",
+  "updated_at": "2026-11-27T19:54:46+00:00",
   "total": 100,
-  "completed": 88,
+  "completed": 93,
   "projects": [
     {
       "id": "1255c78c-1ba7-5639-87c6-cb4495f3a9d7",
@@ -880,7 +880,7 @@
       "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
       "seed_id": null,
       "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
-      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -1518,7 +1518,7 @@
       "source": "frenski/threegraphs-lib",
       "seed_id": null,
       "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8",
-      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -1839,14 +1839,16 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Gantry G-code Playback Bench",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "creation-6ed39b5104cb/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
       "grade": null,
       "source": "tmpvar/gcode-simulator",
       "seed_id": null,
-      "source_url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
+      "source_url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "f5c8ef08-9f70-5a31-8714-36b302e8aba0",
@@ -2407,14 +2409,16 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Animated bar growth and click-to-pin selection in ThreeGraphs bar chart",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "editing-9775f9cec0d4/site/demos/barchart.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
       "grade": null,
       "source": "frenski/threegraphs-lib",
       "seed_id": null,
-      "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+      "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": []
     },
     {
       "id": "06a8fcfa-7958-5bc5-a887-7df592f9f465",
@@ -2909,7 +2913,74 @@
       "preview_url": "creation-da1038521326/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 85.0,
+        "browser_calls": 144,
+        "end_to_end_Q_vlm": 85.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+              "evidence/page-2026-11-27T19-26-13-298Z.jpeg",
+              "evidence/page-2026-11-27T19-25-53-388Z.jpeg",
+              "evidence/page-2026-11-27T19-27-08-508Z.jpeg",
+              "evidence/page-2026-11-27T19-28-19-469Z.jpeg"
+            ],
+            "reason": "All major visible flows—catalog selection, snapped floor placement, selection inspection, Device/Orbit cameras, framing, statuses, state logging, and reset—are present and coherent. Exact scene metadata, the eight-item limit, and frame-all camera math remain unverified.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-26-13-298Z.jpeg",
+              "evidence/page-2026-11-27T19-26-17-500Z.jpeg",
+              "evidence/page-2026-11-27T19-28-11-180Z.jpeg",
+              "evidence/page-2026-11-27T19-29-58-311Z.jpeg",
+              "evidence/page-2026-11-27T19-31-17-765Z.jpeg"
+            ],
+            "reason": "Repeated placement, selection, selection clearing, camera switching, framing, reset, keyboard activation, desktop/mobile controls, and reload all behaved consistently with immediate feedback.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+              "evidence/page-2026-11-27T19-29-22-336Z.jpeg",
+              "evidence/page-2026-11-27T19-25-53-388Z.jpeg",
+              "evidence/page-2026-11-27T19-29-30-046Z.jpeg"
+            ],
+            "reason": "The 3D scene has coherent scale, perspective, occlusion, grounded heights, and shadowing across multiple views. However, appliance-like camera poses and the fixed Device view leave the floor partly hidden, and several exact dimension/camera checks could not be read from a scene graph.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-29-44-264Z.jpeg",
+              "evidence/page-2026-11-27T19-30-38-234Z.jpeg",
+              "evidence/page-2026-11-27T19-31-17-765Z.jpeg"
+            ],
+            "reason": "Multiple placements, repeated reset/placement, viewport resize, keyboard use, and reload remained responsive. No console errors or warnings appeared, and all recorded page resources returned HTTP 200 (see console.txt and network.txt).",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+              "evidence/page-2026-11-27T19-27-32-209Z.jpeg",
+              "evidence/page-2026-11-27T19-29-00-553Z.jpeg",
+              "evidence/page-2026-11-27T19-29-30-046Z.jpeg"
+            ],
+            "reason": "The procedural assets have distinct silhouettes and materials, shadows communicate grounding, and the dark studio styling maintains clear hierarchy and consistent camera-state cues.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 36
+      },
       "source": "ProProgramming101/PolySnap",
       "seed_id": null,
       "source_url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93",
@@ -2922,14 +2993,16 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Pedestal Peek Gallery",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "creation-da2b9cbeabcd/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
       "grade": null,
       "source": "arnaudrocca/three-js-starter-kit",
       "seed_id": null,
-      "source_url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+      "source_url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "b58d0394-d096-5451-a6db-8d78afcc1292",
@@ -3591,7 +3664,68 @@
       "preview_url": "creation-fdc3457a3a91/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 62.5,
+        "browser_calls": 68,
+        "end_to_end_Q_vlm": 62.5,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-39-11-733Z.jpeg",
+              "evidence/page-2026-11-27T19-39-46-580Z.jpeg",
+              "evidence/page-2026-11-27T19-40-24-470Z.jpeg"
+            ],
+            "reason": "Most flows work (orbit, zoom, mode switching, level buttons, face index), but the central purpose—seeing the cage turn into a correct smooth Catmull–Clark surface—is substantially broken at levels 1-3, and face highlighting only works in Cage mode.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-03-774Z.jpeg",
+              "evidence/page-2026-11-27T19-39-55-519Z.jpeg",
+              "evidence/page-2026-11-27T19-39-38-635Z.jpeg"
+            ],
+            "reason": "Required flows are discoverable and repeatable: mode buttons, level buttons with active states, face click status, orbit and zoom. Minor issues: highlight is not visible in Both/Surface modes and one early mode click appeared not to toggle; sequences otherwise reliable.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-39-46-580Z.jpeg",
+              "evidence/page-2026-11-27T19-40-24-470Z.jpeg",
+              "evidence/page-2026-11-27T19-39-11-733Z.jpeg",
+              "evidence/page-2026-11-27T19-40-53-979Z.jpeg"
+            ],
+            "reason": "Cage and camera behavior are spatially coherent, but the smooth surface has severe shape and connection errors: level 1 pinches to a diamond, level 2 wrinkles, level 3 collapses to a spiky blob about half the cage size, and it is not aligned with the cage volume.",
+            "score": 2
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-03-716Z.jpeg",
+              "evidence/page-2026-11-27T19-40-57-726Z.jpeg"
+            ],
+            "reason": "All standard and repeat checks were stable: loads at both viewports, no console errors, all resources 200 same-origin, reload restores a working default state.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-38-54-460Z.jpeg",
+              "evidence/page-2026-11-27T19-40-12-817Z.jpeg",
+              "evidence/page-2026-11-27T19-40-49-279Z.jpeg"
+            ],
+            "reason": "Coherent dark UI with strong typography, teal material, grid floor and clear panel hierarchy; the malformed surfaces at higher smoothing levels are the main visual defect.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 18
+      },
       "source": "wadetb/subd",
       "seed_id": null,
       "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
@@ -3623,7 +3757,58 @@
       "preview_url": "editing-05a5d4675bf2/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": null,
+        "browser_calls": 8,
+        "end_to_end_Q_vlm": 0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "NOT_EVALUATED",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+            ],
+            "reason": "Runtime FAIL: page returned 403 and never rendered, so instruction fulfillment could not be assessed.",
+            "score": null
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+            ],
+            "reason": "Runtime FAIL: no UI was available to interact with.",
+            "score": null
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+            ],
+            "reason": "Runtime FAIL: no 3D scene was delivered for spatial assessment.",
+            "score": null
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+            ],
+            "reason": "Runtime FAIL: the application could not load in the browser at all.",
+            "score": null
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-49-136Z.jpeg"
+            ],
+            "reason": "Runtime FAIL: only a blank 'Forbidden' page was delivered.",
+            "score": null
+          }
+        },
+        "quality_status": "N/A",
+        "runtime_and_3d_valid": false,
+        "runtime_status": "FAIL",
+        "scene_status": "NOT_EVALUATED",
+        "verified_images": 2
+      },
       "source": "ANONYMOUS-U7P4L/BEST",
       "seed_id": null,
       "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
@@ -3714,14 +3899,76 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Camera focus and marker picking layer for the slot-machine viewer",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "editing-0641915e9e37/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 81.2,
+        "browser_calls": 90,
+        "end_to_end_Q_vlm": 81.2,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-41-06-926Z.jpeg",
+              "evidence/page-2026-11-27T19-41-22-742Z.jpeg",
+              "evidence/page-2026-11-27T19-42-18-410Z.jpeg"
+            ],
+            "reason": "All stated functional requirements were delivered and verified across initial, hover, focus, reset, repeat, desktop, mobile, and reload states. The marker rig is present but visually obstructed; this is reflected under visual and stability rather than a functional omission.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-59-564Z.jpeg",
+              "evidence/page-2026-11-27T19-41-06-926Z.jpeg",
+              "evidence/page-2026-11-27T19-42-18-410Z.jpeg"
+            ],
+            "reason": "Focus, reset, repeated marker selection, hover state, and spin controls all work reliably. The required markers have no visible hover/selection feedback because they are occluded, creating a local discoverability and transition issue.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-06-399Z.jpeg",
+              "evidence/page-2026-11-27T19-41-31-736Z.jpeg",
+              "evidence/page-2026-11-27T19-42-34-768Z.jpeg"
+            ],
+            "reason": "The machine's geometry, occlusion, lighting, and focus viewpoints are coherent. Local spatial defects remain: the three required marker spheres are hidden inside the machine, and focused views crop the subject, especially on mobile.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-42-25-924Z.jpeg",
+              "evidence/page-2026-11-27T19-42-34-768Z.jpeg",
+              "evidence/page-2026-11-27T19-42-44-258Z.jpeg"
+            ],
+            "reason": "The page loaded reliably at both viewports, recovered through reset, and survived reload with no console errors or missing blocking resources. On mobile, focus leaves SPIN outside the viewport; the initial mobile view remains usable.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-06-399Z.jpeg",
+              "evidence/page-2026-11-27T19-42-25-924Z.jpeg"
+            ],
+            "reason": "The gold machine, red cabinet, digital displays, and red SPIN button form a coherent arcade composition with readable primary controls. The hidden markers and cropped focused views are local composition defects.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 12
+      },
       "source": "bjr3ady/3d-viewer",
       "seed_id": null,
-      "source_url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
+      "source_url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": []
     },
     {
       "id": "823ade22-e2be-595f-a5a6-28955bf7e3d0",
@@ -3902,7 +4149,68 @@
       "preview_url": "creation-2422e68d6316/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 88.8,
+        "browser_calls": 68,
+        "end_to_end_Q_vlm": 88.8,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+              "evidence/page-2026-11-27T19-33-38-110Z.jpeg",
+              "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+            ],
+            "reason": "All stated requirements are delivered coherently, except Frame All does not consistently show the whole shelf at the narrow mobile viewport after orbiting. This is a specific minor request-level omission in an otherwise complete implementation.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-32-49-024Z.jpeg",
+              "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+              "evidence/page-2026-11-27T19-34-54-208Z.jpeg"
+            ],
+            "reason": "Selection, clearing, orbit, smoothing into object framing, and frame-all recovery are discoverable and reliable, including repeated cycles and keyboard activation of object legend controls. No core interaction failure was observed.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-44-020Z.jpeg",
+              "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+              "evidence/page-2026-11-27T19-33-54-156Z.jpeg"
+            ],
+            "reason": "The procedural shapes, shelf placement, depth cues, lighting, shadows, and selection bounding boxes remain coherent across several viewpoints. Object framing centers and fits the chosen object at desktop and mobile sizes.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-35-07-784Z.jpeg",
+              "evidence/page-2026-11-27T19-34-29-134Z.jpeg",
+              "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+            ],
+            "reason": "Desktop and mobile sessions remained responsive through selection, orbit, Frame All, keyboard use, and reload. No errors or failed observed resources occurred, though the mobile Frame All composition is a local nonblocking layout issue.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-44-020Z.jpeg",
+              "evidence/page-2026-11-27T19-34-17-307Z.jpeg",
+              "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+            ],
+            "reason": "Typography, color coding, tags, status messaging, and 3D forms form a coherent, readable presentation. The narrow whole-shelf composition can crop outer objects, creating a local layout inconsistency.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 21
+      },
       "source": "pschatzmann/jupyterlab-viewer-3d",
       "seed_id": null,
       "source_url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5",
@@ -4343,7 +4651,66 @@
       "preview_url": null,
       "preview_kind": null,
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 75.0,
+        "browser_calls": 50,
+        "end_to_end_Q_vlm": 75.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-31-417Z.jpeg",
+              "evidence/page-2026-11-27T19-41-58-887Z.jpeg"
+            ],
+            "reason": "The picking implementation and debug API are present and mostly correct, including UI wiring, marker geometry, and transform. The minor requested contract defect is pick_ground distance 12.2987 instead of 12.2984.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-55-201Z.jpeg",
+              "evidence/page-2026-11-27T19-41-18-745Z.jpeg",
+              "evidence/page-2026-11-27T19-41-31-429Z.jpeg"
+            ],
+            "reason": "Clicks reliably place and update the marker across desktop views, reload resets it, and invalid camera cases return no-hit. Some near-bottom mobile clicks did not update the marker, a local boundary reliability issue.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+              "evidence/page-2026-11-27T19-40-40-166Z.jpeg",
+              "evidence/page-2026-11-27T19-41-07-802Z.jpeg"
+            ],
+            "reason": "Character geometry, ground depth, NDC/ray contracts, and marker geometry are coherent. The marker correctly lies on the ground in perspective, though its ring occupies ground space relative to the character.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+              "evidence/page-2026-11-27T19-41-18-745Z.jpeg",
+              "evidence/page-2026-11-27T19-41-31-429Z.jpeg"
+            ],
+            "reason": "Desktop/mobile loads, resizing, repeated desktop picks, and reload worked. The only console error was favicon 404, with models and animations loading successfully. Mobile near-edge pick inconsistency is nonblocking but locally affects reliability.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+              "evidence/page-2026-11-27T19-40-55-201Z.jpeg"
+            ],
+            "reason": "Composition, lighting, materials, and the contrasting marker are coherent and readable. The large flat gray field and sparse FPS overlay are simple but intentional; the marker's placement over the character's head at center is visually awkward.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 8
+      },
       "source": "yasmeen2001234/r3f-Third-person-joysticks",
       "seed_id": null,
       "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
@@ -4650,7 +5017,68 @@
       "preview_url": "editing-74b1fd0718ca/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 86.2,
+        "browser_calls": 183,
+        "end_to_end_Q_vlm": 86.2,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+              "evidence/page-2026-11-27T19-30-57-056Z.jpeg",
+              "evidence/page-2026-11-27T19-37-47-868Z.jpeg"
+            ],
+            "reason": "All requested behavior was delivered: the ring follows the exact raycast point and faces the camera, disappears off hotspots, linked clicks navigate while empty clicks do not, drag/zoom/auto-pan remain functional, and the hover-state API has the required fields and values.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+              "evidence/page-2026-11-27T19-35-24-762Z.jpeg",
+              "evidence/page-2026-11-27T19-37-47-868Z.jpeg"
+            ],
+            "reason": "Primary hover and navigation feedback is immediate and repeatable. Drag, wheel, auto-pan, map collapse, alternate-room traversal, and empty-click behavior were exercised successfully; the ring is easy to discover when over an arrow.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-30-57-056Z.jpeg",
+              "evidence/page-2026-11-27T19-32-09-696Z.jpeg",
+              "evidence/page-2026-11-27T19-34-39-720Z.jpeg"
+            ],
+            "reason": "The panorama navigation provides coherent perspective, depth, occlusion, and consistent spatial hotspot registration across rooms and camera views. Some panoramic surfaces show local distortion and tiling defects, but the spatial relationships remain readable.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-35-41-608Z.jpeg",
+              "evidence/page-2026-11-27T19-35-03-643Z.jpeg",
+              "evidence/page-2026-11-27T19-35-10-400Z.jpeg"
+            ],
+            "reason": "Desktop flows and reloads were reliable, and no blocking console error occurred beyond a harmless favicon 404. The narrow layout is a material nonblocking issue: the desktop-sized canvas is cropped to a narrow slice of the scene and map controls take most of the screen.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-35-41-608Z.jpeg",
+              "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+              "evidence/page-2026-11-27T19-35-03-643Z.jpeg"
+            ],
+            "reason": "Warm heritage-panorama imagery, content-rich interiors, restrained overlay controls, and the small white ring form a coherent presentation. The mobile overlay layout and map dominance detract from an otherwise clean composition.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 27
+      },
       "source": "DomonJi/panoVR",
       "seed_id": null,
       "source_url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881",
@@ -5165,14 +5593,74 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Click-to-select furniture picking in the orthographic room scene",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "editing-94b19c610e8f/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 18.8,
+        "browser_calls": 78,
+        "end_to_end_Q_vlm": 0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-48-47-226Z.jpeg",
+              "evidence/page-2026-11-27T19-45-50-753Z.jpeg"
+            ],
+            "reason": "Correct theme (3D room portfolio with orthographic camera and exposed getSelectedName), but the main requested flow (click to select/highlight/label and pointer cursor) is not delivered and the room is not legible.",
+            "score": 1
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-46-03-739Z.jpeg",
+              "evidence/page-2026-11-27T19-48-17-151Z.jpeg"
+            ],
+            "reason": "The required primary operation (click furniture to select/highlight/label, pointer cursor on hover) could not be performed; only the theme toggle reacted.",
+            "score": 0
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-44-21-392Z.jpeg",
+              "evidence/page-2026-11-27T19-48-47-226Z.jpeg"
+            ],
+            "reason": "Scene status is FAIL for lack of valid task-relevant room 3D (only a tiny distant cube is visible), so spatial is scored 0.",
+            "score": 0
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-47-02-280Z.jpeg",
+              "evidence/page-2026-11-27T19-48-17-151Z.jpeg",
+              "evidence/page-2026-11-27T19-48-47-226Z.jpeg"
+            ],
+            "reason": "Reliable tested flows: reload, resizing to mobile, and theme toggling all load with no errors from the app and no layout overflow; local explained issues are the long/slow preloader and the scene never zooming to a usable room.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-44-49-535Z.jpeg",
+              "evidence/page-2026-11-27T19-48-47-226Z.jpeg",
+              "evidence/page-2026-11-27T19-48-17-151Z.jpeg"
+            ],
+            "reason": "Readable basic style with consistent soft lighting and coherent light/dark themes, but the composition is a vast empty field with a tiny cube, lacking a purposeful room presentation.",
+            "score": 2
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": false,
+        "runtime_status": "PASS",
+        "scene_status": "FAIL",
+        "verified_images": 12
+      },
       "source": "kwb020312/ChobbyRoom",
       "seed_id": null,
-      "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
+      "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "f00b4dae-c8b5-5440-97ac-6a439935ae50",
@@ -5584,7 +6072,73 @@
       "preview_url": "creation-b77da6300213/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 100.0,
+        "browser_calls": 61,
+        "end_to_end_Q_vlm": 100.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+              "evidence/page-2026-11-27T19-32-11-486Z.jpeg",
+              "evidence/page-2026-11-27T19-32-34-369Z.jpeg",
+              "evidence/page-2026-11-27T19-32-51-913Z.jpeg",
+              "evidence/page-2026-11-27T19-33-00-596Z.jpeg"
+            ],
+            "reason": "Every explicitly requested element was delivered and verified: a blob-built glowing fire with drifting embers, drag-to-orbit, working wind and heat sliders with clear directional/height/brightness effects, freeze-on-pause, a restart that restores the starting state, and fully local assets.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-32-11-486Z.jpeg",
+              "evidence/page-2026-11-27T19-32-43-143Z.jpeg",
+              "evidence/page-2026-11-27T19-33-00-596Z.jpeg",
+              "evidence/page-2026-11-27T19-34-08-645Z.jpeg"
+            ],
+            "reason": "Controls are discoverable and labeled, transitions are immediate (leaning fire, brighter flare, status text changes), pause/resume and restart are reliable on desktop and mobile, and keyboard arrows adjust the slider.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+              "evidence/page-2026-11-27T19-32-02-051Z.jpeg",
+              "evidence/page-2026-11-27T19-33-13-496Z.jpeg",
+              "evidence/page-2026-11-27T19-34-52-055Z.jpeg"
+            ],
+            "reason": "Shapes, depth and lighting serve the task consistently: crossed logs under stone ring, flame blobs layered in front of and behind one another with additive glow, correct occlusion and firelight falloff, and perspective-consistent changes across four orbit views.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+              "evidence/page-2026-11-27T19-33-51-173Z.jpeg",
+              "evidence/page-2026-11-27T19-34-32-898Z.jpeg",
+              "evidence/page-2026-11-27T19-34-52-055Z.jpeg"
+            ],
+            "reason": "Reliable across desktop and mobile viewports, repeated slider boundary use, pause/restart cycles and a reload, with no console errors and only local resource loads.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+              "evidence/page-2026-11-27T19-32-34-369Z.jpeg",
+              "evidence/page-2026-11-27T19-33-51-173Z.jpeg"
+            ],
+            "reason": "Purposeful composition: restrained serif title, ember-colored accent, translucent glass control panel, smoky firelight and silhouetted forest create a coherent night-campfire atmosphere, with the paused/active status subtly reinforcing state.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 16
+      },
       "source": "neungkl/fire-simulation",
       "seed_id": null,
       "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f",
@@ -5770,7 +6324,68 @@
       "preview_url": "creation-d118de08948a/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 66.2,
+        "browser_calls": 74,
+        "end_to_end_Q_vlm": 66.2,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+              "evidence/page-2026-11-27T19-32-32-403Z.jpeg",
+              "evidence/page-2026-11-27T19-33-05-210Z.jpeg"
+            ],
+            "reason": "A main gate-list playback flow works, but two essential state contracts are wrong: initial state/arrow placement is |+i⟩/downward instead of |0⟩/up, and H T lands on (0.7071,0.7071,0) instead of the specified (0.7071,0,0.7071). The page supports pause/step/reset controls and readouts, but these defects prevent coherent delivery of the requested teaching sequence.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-33-05-210Z.jpeg",
+              "evidence/page-2026-11-27T19-35-29-264Z.jpeg",
+              "evidence/page-2026-11-27T19-32-32-403Z.jpeg"
+            ],
+            "reason": "Single actions and reset/step work, invalid input is reported, and repeated replays are deterministic. The required H-T outcome is wrong, reset starts from the wrong state, and pause was not successfully verified because the playback finished before pausing.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+              "evidence/page-2026-11-27T19-33-18-315Z.jpeg",
+              "evidence/page-2026-11-27T19-32-32-403Z.jpeg"
+            ],
+            "reason": "Sphere form, great-circle geometry, depth/occlusion, lighting and orbit views are coherent. The key view works, but the state arrow and pole/axis mapping are incorrect: |0⟩ is above yet the initial vector is drawn downward, and the H-T vector has a large y component instead of lying in the x-z plane.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-34-46-618Z.jpeg",
+              "evidence/page-2026-11-27T19-35-19-390Z.jpeg",
+              "evidence/page-2026-11-27T19-35-29-264Z.jpeg"
+            ],
+            "reason": "Loads and reloads were reliable, local-only resources all returned 200, console had no errors, repeated same-list runs produced identical vectors, and desktop/mobile layouts remained readable with all lower controls accessible. Tested repeat, reload and viewport checks were stable; the label/arrow semantic defect is scored under instruction and interaction rather than as a load failure.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+              "evidence/page-2026-11-27T19-32-32-403Z.jpeg",
+              "evidence/page-2026-11-27T19-35-19-390Z.jpeg"
+            ],
+            "reason": "The dark scientific presentation, large lens-like sphere, labeled great circles, red state vector and grouped numeric panel form a coherent expression. Typography and state colors are legible at both viewports. The initial pole and arrow conflict weakens the otherwise strong instructional visual.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 11
+      },
       "source": "Teddy55Codes/BlochSphere",
       "seed_id": null,
       "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc",

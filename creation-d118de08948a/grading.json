@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 66.2,
+  "browser_calls": 74,
+  "end_to_end_Q_vlm": 66.2,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-403Z.jpeg",
+        "evidence/page-2026-11-27T19-33-05-210Z.jpeg"
+      ],
+      "reason": "A main gate-list playback flow works, but two essential state contracts are wrong: initial state/arrow placement is |+i⟩/downward instead of |0⟩/up, and H T lands on (0.7071,0.7071,0) instead of the specified (0.7071,0,0.7071). The page supports pause/step/reset controls and readouts, but these defects prevent coherent delivery of the requested teaching sequence.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-05-210Z.jpeg",
+        "evidence/page-2026-11-27T19-35-29-264Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-403Z.jpeg"
+      ],
+      "reason": "Single actions and reset/step work, invalid input is reported, and repeated replays are deterministic. The required H-T outcome is wrong, reset starts from the wrong state, and pause was not successfully verified because the playback finished before pausing.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+        "evidence/page-2026-11-27T19-33-18-315Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-403Z.jpeg"
+      ],
+      "reason": "Sphere form, great-circle geometry, depth/occlusion, lighting and orbit views are coherent. The key view works, but the state arrow and pole/axis mapping are incorrect: |0⟩ is above yet the initial vector is drawn downward, and the H-T vector has a large y component instead of lying in the x-z plane.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-34-46-618Z.jpeg",
+        "evidence/page-2026-11-27T19-35-19-390Z.jpeg",
+        "evidence/page-2026-11-27T19-35-29-264Z.jpeg"
+      ],
+      "reason": "Loads and reloads were reliable, local-only resources all returned 200, console had no errors, repeated same-list runs produced identical vectors, and desktop/mobile layouts remained readable with all lower controls accessible. Tested repeat, reload and viewport checks were stable; the label/arrow semantic defect is scored under instruction and interaction rather than as a load failure.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-03-859Z.jpeg",
+        "evidence/page-2026-11-27T19-32-32-403Z.jpeg",
+        "evidence/page-2026-11-27T19-35-19-390Z.jpeg"
+      ],
+      "reason": "The dark scientific presentation, large lens-like sphere, labeled great circles, red state vector and grouped numeric panel form a coherent expression. Typography and state colors are legible at both viewports. The initial pole and arrow conflict weakens the otherwise strong instructional visual.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

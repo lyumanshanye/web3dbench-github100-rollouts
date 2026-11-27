@@ -4,12 +4,74 @@
   "cohort": "github",
   "task_type": "editing",
   "title": "Camera focus and marker picking layer for the slot-machine viewer",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "editing-0641915e9e37/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 81.2,
+    "browser_calls": 90,
+    "end_to_end_Q_vlm": 81.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-41-06-926Z.jpeg",
+          "evidence/page-2026-11-27T19-41-22-742Z.jpeg",
+          "evidence/page-2026-11-27T19-42-18-410Z.jpeg"
+        ],
+        "reason": "All stated functional requirements were delivered and verified across initial, hover, focus, reset, repeat, desktop, mobile, and reload states. The marker rig is present but visually obstructed; this is reflected under visual and stability rather than a functional omission.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-59-564Z.jpeg",
+          "evidence/page-2026-11-27T19-41-06-926Z.jpeg",
+          "evidence/page-2026-11-27T19-42-18-410Z.jpeg"
+        ],
+        "reason": "Focus, reset, repeated marker selection, hover state, and spin controls all work reliably. The required markers have no visible hover/selection feedback because they are occluded, creating a local discoverability and transition issue.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-06-399Z.jpeg",
+          "evidence/page-2026-11-27T19-41-31-736Z.jpeg",
+          "evidence/page-2026-11-27T19-42-34-768Z.jpeg"
+        ],
+        "reason": "The machine's geometry, occlusion, lighting, and focus viewpoints are coherent. Local spatial defects remain: the three required marker spheres are hidden inside the machine, and focused views crop the subject, especially on mobile.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-42-25-924Z.jpeg",
+          "evidence/page-2026-11-27T19-42-34-768Z.jpeg",
+          "evidence/page-2026-11-27T19-42-44-258Z.jpeg"
+        ],
+        "reason": "The page loaded reliably at both viewports, recovered through reset, and survived reload with no console errors or missing blocking resources. On mobile, focus leaves SPIN outside the viewport; the initial mobile view remains usable.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-06-399Z.jpeg",
+          "evidence/page-2026-11-27T19-42-25-924Z.jpeg"
+        ],
+        "reason": "The gold machine, red cabinet, digital displays, and red SPIN button form a coherent arcade composition with readable primary controls. The hidden markers and cropped focused views are local composition defects.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "bjr3ady/3d-viewer",
   "seed_id": null,
-  "source_url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
+  "source_url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

@@ -8,7 +8,73 @@
   "preview_url": "creation-b77da6300213/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 61,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+          "evidence/page-2026-11-27T19-32-11-486Z.jpeg",
+          "evidence/page-2026-11-27T19-32-34-369Z.jpeg",
+          "evidence/page-2026-11-27T19-32-51-913Z.jpeg",
+          "evidence/page-2026-11-27T19-33-00-596Z.jpeg"
+        ],
+        "reason": "Every explicitly requested element was delivered and verified: a blob-built glowing fire with drifting embers, drag-to-orbit, working wind and heat sliders with clear directional/height/brightness effects, freeze-on-pause, a restart that restores the starting state, and fully local assets.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-32-11-486Z.jpeg",
+          "evidence/page-2026-11-27T19-32-43-143Z.jpeg",
+          "evidence/page-2026-11-27T19-33-00-596Z.jpeg",
+          "evidence/page-2026-11-27T19-34-08-645Z.jpeg"
+        ],
+        "reason": "Controls are discoverable and labeled, transitions are immediate (leaning fire, brighter flare, status text changes), pause/resume and restart are reliable on desktop and mobile, and keyboard arrows adjust the slider.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+          "evidence/page-2026-11-27T19-32-02-051Z.jpeg",
+          "evidence/page-2026-11-27T19-33-13-496Z.jpeg",
+          "evidence/page-2026-11-27T19-34-52-055Z.jpeg"
+        ],
+        "reason": "Shapes, depth and lighting serve the task consistently: crossed logs under stone ring, flame blobs layered in front of and behind one another with additive glow, correct occlusion and firelight falloff, and perspective-consistent changes across four orbit views.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+          "evidence/page-2026-11-27T19-33-51-173Z.jpeg",
+          "evidence/page-2026-11-27T19-34-32-898Z.jpeg",
+          "evidence/page-2026-11-27T19-34-52-055Z.jpeg"
+        ],
+        "reason": "Reliable across desktop and mobile viewports, repeated slider boundary use, pause/restart cycles and a reload, with no console errors and only local resource loads.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-39-813Z.jpeg",
+          "evidence/page-2026-11-27T19-32-34-369Z.jpeg",
+          "evidence/page-2026-11-27T19-33-51-173Z.jpeg"
+        ],
+        "reason": "Purposeful composition: restrained serif title, ember-colored accent, translucent glass control panel, smoky firelight and silhouetted forest create a coherent night-campfire atmosphere, with the paused/active status subtly reinforcing state.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
   "source": "neungkl/fire-simulation",
   "seed_id": null,
   "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f",

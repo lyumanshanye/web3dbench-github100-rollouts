@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 88.8,
+  "browser_calls": 68,
+  "end_to_end_Q_vlm": 88.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+        "evidence/page-2026-11-27T19-33-38-110Z.jpeg",
+        "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered coherently, except Frame All does not consistently show the whole shelf at the narrow mobile viewport after orbiting. This is a specific minor request-level omission in an otherwise complete implementation.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-32-49-024Z.jpeg",
+        "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+        "evidence/page-2026-11-27T19-34-54-208Z.jpeg"
+      ],
+      "reason": "Selection, clearing, orbit, smoothing into object framing, and frame-all recovery are discoverable and reliable, including repeated cycles and keyboard activation of object legend controls. No core interaction failure was observed.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-44-020Z.jpeg",
+        "evidence/page-2026-11-27T19-33-24-723Z.jpeg",
+        "evidence/page-2026-11-27T19-33-54-156Z.jpeg"
+      ],
+      "reason": "The procedural shapes, shelf placement, depth cues, lighting, shadows, and selection bounding boxes remain coherent across several viewpoints. Object framing centers and fits the chosen object at desktop and mobile sizes.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-35-07-784Z.jpeg",
+        "evidence/page-2026-11-27T19-34-29-134Z.jpeg",
+        "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+      ],
+      "reason": "Desktop and mobile sessions remained responsive through selection, orbit, Frame All, keyboard use, and reload. No errors or failed observed resources occurred, though the mobile Frame All composition is a local nonblocking layout issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-44-020Z.jpeg",
+        "evidence/page-2026-11-27T19-34-17-307Z.jpeg",
+        "evidence/page-2026-11-27T19-34-35-150Z.jpeg"
+      ],
+      "reason": "Typography, color coding, tags, status messaging, and 3D forms form a coherent, readable presentation. The narrow whole-shelf composition can crop outer objects, creating a local layout inconsistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 21
+}

@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 86.2,
+  "browser_calls": 183,
+  "end_to_end_Q_vlm": 86.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+        "evidence/page-2026-11-27T19-30-57-056Z.jpeg",
+        "evidence/page-2026-11-27T19-37-47-868Z.jpeg"
+      ],
+      "reason": "All requested behavior was delivered: the ring follows the exact raycast point and faces the camera, disappears off hotspots, linked clicks navigate while empty clicks do not, drag/zoom/auto-pan remain functional, and the hover-state API has the required fields and values.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+        "evidence/page-2026-11-27T19-35-24-762Z.jpeg",
+        "evidence/page-2026-11-27T19-37-47-868Z.jpeg"
+      ],
+      "reason": "Primary hover and navigation feedback is immediate and repeatable. Drag, wheel, auto-pan, map collapse, alternate-room traversal, and empty-click behavior were exercised successfully; the ring is easy to discover when over an arrow.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-30-57-056Z.jpeg",
+        "evidence/page-2026-11-27T19-32-09-696Z.jpeg",
+        "evidence/page-2026-11-27T19-34-39-720Z.jpeg"
+      ],
+      "reason": "The panorama navigation provides coherent perspective, depth, occlusion, and consistent spatial hotspot registration across rooms and camera views. Some panoramic surfaces show local distortion and tiling defects, but the spatial relationships remain readable.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-35-41-608Z.jpeg",
+        "evidence/page-2026-11-27T19-35-03-643Z.jpeg",
+        "evidence/page-2026-11-27T19-35-10-400Z.jpeg"
+      ],
+      "reason": "Desktop flows and reloads were reliable, and no blocking console error occurred beyond a harmless favicon 404. The narrow layout is a material nonblocking issue: the desktop-sized canvas is cropped to a narrow slice of the scene and map controls take most of the screen.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-35-41-608Z.jpeg",
+        "evidence/page-2026-11-27T19-37-01-691Z.jpeg",
+        "evidence/page-2026-11-27T19-35-03-643Z.jpeg"
+      ],
+      "reason": "Warm heritage-panorama imagery, content-rich interiors, restrained overlay controls, and the small white ring form a coherent presentation. The mobile overlay layout and map dominance detract from an otherwise clean composition.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 27
+}

@@ -8,7 +8,74 @@
   "preview_url": "creation-da1038521326/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 85.0,
+    "browser_calls": 144,
+    "end_to_end_Q_vlm": 85.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+          "evidence/page-2026-11-27T19-26-13-298Z.jpeg",
+          "evidence/page-2026-11-27T19-25-53-388Z.jpeg",
+          "evidence/page-2026-11-27T19-27-08-508Z.jpeg",
+          "evidence/page-2026-11-27T19-28-19-469Z.jpeg"
+        ],
+        "reason": "All major visible flows—catalog selection, snapped floor placement, selection inspection, Device/Orbit cameras, framing, statuses, state logging, and reset—are present and coherent. Exact scene metadata, the eight-item limit, and frame-all camera math remain unverified.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-13-298Z.jpeg",
+          "evidence/page-2026-11-27T19-26-17-500Z.jpeg",
+          "evidence/page-2026-11-27T19-28-11-180Z.jpeg",
+          "evidence/page-2026-11-27T19-29-58-311Z.jpeg",
+          "evidence/page-2026-11-27T19-31-17-765Z.jpeg"
+        ],
+        "reason": "Repeated placement, selection, selection clearing, camera switching, framing, reset, keyboard activation, desktop/mobile controls, and reload all behaved consistently with immediate feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+          "evidence/page-2026-11-27T19-29-22-336Z.jpeg",
+          "evidence/page-2026-11-27T19-25-53-388Z.jpeg",
+          "evidence/page-2026-11-27T19-29-30-046Z.jpeg"
+        ],
+        "reason": "The 3D scene has coherent scale, perspective, occlusion, grounded heights, and shadowing across multiple views. However, appliance-like camera poses and the fixed Device view leave the floor partly hidden, and several exact dimension/camera checks could not be read from a scene graph.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-29-44-264Z.jpeg",
+          "evidence/page-2026-11-27T19-30-38-234Z.jpeg",
+          "evidence/page-2026-11-27T19-31-17-765Z.jpeg"
+        ],
+        "reason": "Multiple placements, repeated reset/placement, viewport resize, keyboard use, and reload remained responsive. No console errors or warnings appeared, and all recorded page resources returned HTTP 200 (see console.txt and network.txt).",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-17-064Z.jpeg",
+          "evidence/page-2026-11-27T19-27-32-209Z.jpeg",
+          "evidence/page-2026-11-27T19-29-00-553Z.jpeg",
+          "evidence/page-2026-11-27T19-29-30-046Z.jpeg"
+        ],
+        "reason": "The procedural assets have distinct silhouettes and materials, shadows communicate grounding, and the dark studio styling maintains clear hierarchy and consistent camera-state cues.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 36
+  },
   "source": "ProProgramming101/PolySnap",
   "seed_id": null,
   "source_url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93",

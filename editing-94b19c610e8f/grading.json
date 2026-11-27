@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 18.8,
+  "browser_calls": 78,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-48-47-226Z.jpeg",
+        "evidence/page-2026-11-27T19-45-50-753Z.jpeg"
+      ],
+      "reason": "Correct theme (3D room portfolio with orthographic camera and exposed getSelectedName), but the main requested flow (click to select/highlight/label and pointer cursor) is not delivered and the room is not legible.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-46-03-739Z.jpeg",
+        "evidence/page-2026-11-27T19-48-17-151Z.jpeg"
+      ],
+      "reason": "The required primary operation (click furniture to select/highlight/label, pointer cursor on hover) could not be performed; only the theme toggle reacted.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-44-21-392Z.jpeg",
+        "evidence/page-2026-11-27T19-48-47-226Z.jpeg"
+      ],
+      "reason": "Scene status is FAIL for lack of valid task-relevant room 3D (only a tiny distant cube is visible), so spatial is scored 0.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-47-02-280Z.jpeg",
+        "evidence/page-2026-11-27T19-48-17-151Z.jpeg",
+        "evidence/page-2026-11-27T19-48-47-226Z.jpeg"
+      ],
+      "reason": "Reliable tested flows: reload, resizing to mobile, and theme toggling all load with no errors from the app and no layout overflow; local explained issues are the long/slow preloader and the scene never zooming to a usable room.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-44-49-535Z.jpeg",
+        "evidence/page-2026-11-27T19-48-47-226Z.jpeg",
+        "evidence/page-2026-11-27T19-48-17-151Z.jpeg"
+      ],
+      "reason": "Readable basic style with consistent soft lighting and coherent light/dark themes, but the composition is a vast empty field with a tiny cube, lacking a purposeful room presentation.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 12
+}
