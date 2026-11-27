@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 88,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-10-001Z.jpeg",
+        "evidence/page-2026-11-27T19-25-37-456Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered coherently: ground grid with required size/spacing/colors/no shadows, recursive hover inspector with gx/gz, 1.05 hover highlight with reset, log_stat with camera/tileCount/carCount/hovered/3-decimal cars, corrected z-axis car wrap with 480 shift, and preserved camera wrap thresholds, LEAP, tile grid and pan-only MapControls (enableRotate=false, enableZoom=false, enablePan=true).",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-37-456Z.jpeg",
+        "evidence/page-2026-11-27T19-25-53-502Z.jpeg",
+        "evidence/page-2026-11-27T19-26-34-044Z.jpeg"
+      ],
+      "reason": "Required and repeated flows work reliably: panning, keyboard panning, hover tracking with correct gx/gz and scale reset, camera wrap, and reload recovery. Minor local discoverability issue: the 5% hover scale is nearly imperceptible on screen and no cursor/UI feedback indicates the inspector is active, so the interaction's feedback is weak even though state changes are correct.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-10-001Z.jpeg",
+        "evidence/page-2026-11-27T19-25-53-502Z.jpeg",
+        "evidence/page-2026-11-27T19-28-03-901Z.jpeg"
+      ],
+      "reason": "Genuine 3D city geometry with consistent scale, depth, occlusion and lighting across three views; the ground grid is correctly placed at y=0 over the full 720-unit extent, and hover scaling operates in world space without breaking tile placement.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-26-47-567Z.jpeg",
+        "evidence/page-2026-11-27T19-28-17-698Z.jpeg"
+      ],
+      "reason": "Stable across desktop and mobile layouts, extended panning with multiple camera wraps, repeated hover changes and reload. Zero console errors, all 27 requests 200, stats overlay renders at ~1-2 FPS reported but no freezes or blocking failures observed during the full session.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-10-001Z.jpeg",
+        "evidence/page-2026-11-27T19-25-53-502Z.jpeg",
+        "evidence/page-2026-11-27T19-28-03-901Z.jpeg"
+      ],
+      "reason": "Purposeful low-poly city style with coherent color (green parks, gray roads, colored vehicles), consistent cast shadows and clear hierarchy of roads/buildings. The overlay is minimal and nonintrusive; the small stats box is legible. The only nit is the nearly invisible ground grid, which doesn't detract from the overall expression.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

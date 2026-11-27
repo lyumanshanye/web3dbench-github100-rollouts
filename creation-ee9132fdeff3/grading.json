@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 64,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-29-14-098Z.jpeg",
+        "evidence/page-2026-11-27T19-28-45-600Z.jpeg",
+        "evidence/page-2026-11-27T19-30-39-704Z.jpeg"
+      ],
+      "reason": "Core flows (camera switching, picking, NDC report, reset, empty-click clearing) all work and report correctly. Specific minor omissions: pick ray is not drawn for CAM-P hits, and the inactive-camera frustum wireframe is not rendered in CAM-O mode.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-54-342Z.jpeg",
+        "evidence/page-2026-11-27T19-29-29-323Z.jpeg",
+        "evidence/page-2026-11-27T19-30-05-483Z.jpeg"
+      ],
+      "reason": "Required and repeated flows work with clear highlight/status feedback and reliable reset; local issues are transition/stale-state glitches in the pick-ray overlay and a cramped mobile camera selector.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-36-164Z.jpeg",
+        "evidence/page-2026-11-27T19-28-45-600Z.jpeg",
+        "evidence/page-2026-11-27T19-28-54-342Z.jpeg"
+      ],
+      "reason": "Key views are coherent: regular 3×3 grid, upright cylinders with correct relative scale, shadows and occlusion, and CAM-O top-down alignment consistent with ±7 orthographic and up (0,0,-1). Local defect: the frustum wireframe for the inactive camera is missing in orthographic mode, and frustum lines clip across the frame in perspective.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-30-27-124Z.jpeg",
+        "evidence/page-2026-11-27T19-30-05-483Z.jpeg",
+        "evidence/page-2026-11-27T19-30-15-128Z.jpeg"
+      ],
+      "reason": "Reload, repeated selections and camera switches remain functional with no crashes; resource load is clean apart from a favicon 404. Local mobile layout issues (cropped pylons, wrapped camera labels) are nonblocking.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-36-164Z.jpeg",
+        "evidence/page-2026-11-27T19-30-15-128Z.jpeg"
+      ],
+      "reason": "Coherent dark range-console style with color-coded pylon badges, readable status panels and HUD hints. Stray frustum lines crossing the view and squashed mobile camera buttons detract but do not break the expression.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

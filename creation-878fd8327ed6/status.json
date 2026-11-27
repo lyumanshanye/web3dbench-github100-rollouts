@@ -8,7 +8,68 @@
   "preview_url": "creation-878fd8327ed6/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 79,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": null,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-53-701Z.jpeg",
+          "evidence/page-2026-11-27T19-27-20-036Z.jpeg",
+          "evidence/page-2026-11-27T19-28-04-430Z.jpeg"
+        ],
+        "reason": "Core rendering, stamping, decay, tilt, thickness controls, exposed helpers, and reload work. Clear fails to reset refraction, a specific requested reset-state omission. Shader construction and exact noise weights were not observable.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-14-882Z.jpeg",
+          "evidence/page-2026-11-27T19-27-20-036Z.jpeg",
+          "evidence/page-2026-11-27T19-27-47-711Z.jpeg"
+        ],
+        "reason": "Painting, dragging, the 8-stamp flow, slider boundaries, keyboard focus, and reload are reliable. Clear provides recovery for stamps and tilt but leaves the refraction setting unchanged, a local reset discrepancy.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-30-643Z.jpeg",
+          "evidence/page-2026-11-27T19-26-35-616Z.jpeg",
+          "evidence/page-2026-11-27T19-27-35-749Z.jpeg"
+        ],
+        "reason": "The five-box scene is coherent in its fixed perspective view, with visible depth and occlusion. Refraction and tilt create meaningful optical offsets, though the mobile crop largely hides the satellite boxes and the frozen glass suppresses some vivid background detail.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-20-036Z.jpeg",
+          "evidence/page-2026-11-27T19-27-47-711Z.jpeg",
+          "evidence/page-2026-11-27T19-28-04-430Z.jpeg"
+        ],
+        "reason": "Desktop, mobile, repeated painting, slider boundaries, Clear, and reload showed no crashes, freezes, or console errors, and resources loaded locally. The Clear-state mismatch is a repeat/reset defect that keeps this below the highest stable-flow anchor.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-30-643Z.jpeg",
+          "evidence/page-2026-11-27T19-26-14-882Z.jpeg",
+          "evidence/page-2026-11-27T19-27-35-749Z.jpeg"
+        ],
+        "reason": "The dark optical-study treatment is coherent and readable, and the frost interaction visibly connects to the typography and palette. Local issues include title/box overlap and heavy mobile cropping of the satellite geometry.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
   "source": "takuma-hmng8/frozen",
   "seed_id": null,
   "source_url": "https://github.com/takuma-hmng8/frozen/tree/15a98a5104951a0bd734eb23ab21b7f79741ab09",

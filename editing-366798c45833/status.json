@@ -8,7 +8,70 @@
   "preview_url": "editing-366798c45833/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 72.5,
+    "browser_calls": 45,
+    "end_to_end_Q_vlm": 72.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-49-945Z.jpeg",
+          "evidence/page-2026-11-27T19-28-29-626Z.jpeg",
+          "evidence/page-2026-11-27T19-29-11-011Z.jpeg"
+        ],
+        "reason": "The requested grid, getSlope, height/dirt/grass coloring, normals, hooks, and material are all delivered and verified. The stone branches and named audit constants cannot be exercised or inspected through the browser, while the low camera makes the requested inspection purpose only partly fulfilled visually.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-12-885Z.jpeg",
+          "evidence/page-2026-11-27T19-28-29-626Z.jpeg",
+          "evidence/page-2026-11-27T19-28-39-493Z.jpeg",
+          "evidence/page-2026-11-27T19-29-11-011Z.jpeg"
+        ],
+        "reason": "Click-to-lock, mouse-look, and WASD movement work repeatedly, with clear scene feedback; Escape recovers from pointer lock and reload restores the world. The instruction overlay is partly covered by the health bar even on desktop, causing a local discoverability issue.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-49-945Z.jpeg",
+          "evidence/page-2026-11-27T19-28-29-626Z.jpeg",
+          "evidence/page-2026-11-27T19-28-36-171Z.jpeg",
+          "evidence/page-2026-11-27T19-28-45-284Z.jpeg"
+        ],
+        "reason": "The mesh is a genuine, correctly spaced XZ terrain with coherent depth and occlusion, and its normals and colors are valid. Key views still have local surface-visibility defects: the camera is near/below terrain height, hiding relief and most steep faces behind water.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-29-11-011Z.jpeg",
+          "evidence/page-2026-11-27T19-28-50-469Z.jpeg",
+          "evidence/page-2026-11-27T19-28-54-785Z.jpeg"
+        ],
+        "reason": "Desktop, mobile, repeated interaction, and reload all remained usable; all application resources loaded, with only a nonblocking favicon 404. Mobile control text overlaps the health bar, a local layout defect.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-49-945Z.jpeg",
+          "evidence/page-2026-11-27T19-28-50-469Z.jpeg",
+          "evidence/page-2026-11-27T19-29-11-011Z.jpeg"
+        ],
+        "reason": "The low-poly scene is readable and has a consistent earthy palette, but the composition is dominated by empty water in the lower frame, the terrain is mostly seen edge-on, and the bottom control UI overlaps itself.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "dgreenheck/threejs-vibecode-rpg",
   "seed_id": null,
   "source_url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c",

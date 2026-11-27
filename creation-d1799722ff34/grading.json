@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 98,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": null,
+  "infra_status": "NORMAL",
+  "must_status": "NOT_EVALUATED",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-19-203Z.jpeg",
+        "evidence/page-2026-11-27T19-26-14-044Z.jpeg",
+        "evidence/page-2026-11-27T19-28-28-976Z.jpeg"
+      ],
+      "reason": "All tested requested flows are delivered: five ranged controls with defaults, parameter-driven rebuilds, a segmented multi-rib arch with deck and piers, orbitable 3D scene, rib selection and clearing, deterministic probe positioning, play/pause and wrap, and getSceneState. No requested flow was observed missing.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-26-14-044Z.jpeg",
+        "evidence/page-2026-11-27T19-26-58-983Z.jpeg",
+        "evidence/page-2026-11-27T19-27-30-388Z.jpeg",
+        "evidence/page-2026-11-27T19-28-28-976Z.jpeg"
+      ],
+      "reason": "Controls give immediate visual and textual feedback; selection, deselection, probe playback, pause/resume, time scrubbing, parameter edge cases, and reload recovery all worked reliably with clear controls.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-26-32-021Z.jpeg",
+        "evidence/page-2026-11-27T19-26-42-355Z.jpeg",
+        "evidence/page-2026-11-27T19-26-58-983Z.jpeg",
+        "evidence/page-2026-11-27T19-27-04-870Z.jpeg"
+      ],
+      "reason": "Shapes, scale relationships, five-rib depth, deck support, pier placement, shadows, grid parallax, and viewpoint change consistently support the procedural bridge task. Boundary configurations still produce coherent arch geometry.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-27-12-053Z.jpeg",
+        "evidence/page-2026-11-27T19-27-24-141Z.jpeg",
+        "evidence/page-2026-11-27T19-28-28-976Z.jpeg"
+      ],
+      "reason": "Repeated parameter changes, multiple play/pause cycles, probe wrap, viewport resizing, reload, and keyboard focus were stable. Local assets loaded with 200 responses; the nonblocking favicon 404 and library warnings did not affect function.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-19-203Z.jpeg",
+        "evidence/page-2026-11-27T19-26-14-044Z.jpeg",
+        "evidence/page-2026-11-27T19-27-16-383Z.jpeg"
+      ],
+      "reason": "The restrained drafting-grid panel, editorial typography, distinct material palette, and structural scene form a cohesive workbench. Selection and probe states are visually distinct without overwhelming the scene.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 20
+}

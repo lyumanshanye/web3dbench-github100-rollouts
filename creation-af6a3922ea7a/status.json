@@ -8,7 +8,68 @@
   "preview_url": "creation-af6a3922ea7a/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 51,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-52-349Z.jpeg",
+          "evidence/page-2026-11-27T19-28-15-449Z.jpeg",
+          "evidence/page-2026-11-27T19-29-03-629Z.jpeg"
+        ],
+        "reason": "The principal surface, morph controls, play/reset functions, telemetry, and responsive UI are delivered, but the explicit data orientation and exact palette contracts fail (T02 and T03).",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-15-449Z.jpeg",
+          "evidence/page-2026-11-27T19-28-42-772Z.jpeg",
+          "evidence/page-2026-11-27T19-29-17-623Z.jpeg"
+        ],
+        "reason": "Slider, keyboard, orbit, Play, and Reset work with meaningful immediate feedback and repeat/reset behavior. Play is reasonably timed, with only minor discoverability issues such as pause not being documented and display values occasionally rounding below the actual endpoint.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-52-349Z.jpeg",
+          "evidence/page-2026-11-27T19-28-29-825Z.jpeg",
+          "evidence/page-2026-11-27T19-28-36-968Z.jpeg"
+        ],
+        "reason": "The relief is genuinely three-dimensional with coherent depth, lighting, occlusion, and scale, but the A/B height field is transposed in XZ, creating a major task-relevant spatial error. Palette representation is also not exact, though band structure remains visible.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-42-772Z.jpeg",
+          "evidence/page-2026-11-27T19-29-17-623Z.jpeg",
+          "evidence/page-2026-11-27T19-29-20-725Z.jpeg"
+        ],
+        "reason": "Both viewport sizes, repeated playback/reset, keyboard boundaries, and reload remained usable. Local assets loaded and there were no crashes; the only console issue was a nonblocking missing favicon.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-52-349Z.jpeg",
+          "evidence/page-2026-11-27T19-28-55-986Z.jpeg",
+          "evidence/page-2026-11-27T19-29-07-693Z.jpeg"
+        ],
+        "reason": "Typography, palette hierarchy, legend, dark composition, and translucent terrain form a coherent visual expression. The low-opacity base and broad orange peak can reduce band-separation readability, but the state and controls remain clear.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "morandd/aframe-heatmap3d",
   "seed_id": null,
   "source_url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162",

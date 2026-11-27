@@ -8,7 +8,67 @@
   "preview_url": "creation-94809247d326/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 70.0,
+    "browser_calls": 75,
+    "end_to_end_Q_vlm": 70.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-40-402Z.jpeg",
+          "evidence/page-2026-11-27T19-29-44-411Z.jpeg",
+          "evidence/page-2026-11-27T19-29-58-191Z.jpeg"
+        ],
+        "reason": "The core record-reel flow, fixture contents, timeline transforms, loop, state API, and pause all work. A specific minor omission is the unsynchronized range scrubber, which does not track or provide working mouse scrubbing; full camera values were also not verifiable.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-29-44-411Z.jpeg",
+          "evidence/page-2026-11-27T19-29-58-191Z.jpeg"
+        ],
+        "reason": "Play, pause, loop, keyboard stepping, API state updates, and recovery work, but the primary advertised scrubber fails as a control: its thumb and value stay at 0 during playback and mouse scrubbing does not update the scene. This is a substantial broken requested flow.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-40-402Z.jpeg",
+          "evidence/page-2026-11-27T19-28-44-033Z.jpeg",
+          "evidence/page-2026-11-27T19-30-21-433Z.jpeg"
+        ],
+        "reason": "The 3D scene consistently provides shape, lighting, depth, and timeline-driven spatial changes, and the renders are coherent. Minor spatial defects remain: mobile clipping of the leftmost record and an inability to numerically verify the camera.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-30-21-433Z.jpeg",
+          "evidence/page-2026-11-27T19-30-24-833Z.jpeg",
+          "evidence/page-2026-11-27T19-30-47-922Z.jpeg"
+        ],
+        "reason": "Reload, repeated playback/pause, looping, resizing, API calls, and both tested viewport layouts remained usable with all resources loading and no console errors. The narrow layout has local nonblocking clipping and slider synchronization defects.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-30-108Z.jpeg",
+          "evidence/page-2026-11-27T19-28-40-402Z.jpeg",
+          "evidence/page-2026-11-27T19-30-21-433Z.jpeg"
+        ],
+        "reason": "The dark exhibition composition, typography, color hierarchy, and 3D forms are coherent. The unsynchronized slider is a local state-display inconsistency, and mobile framing clips the first object rather than preserving the composition.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "sean-kintone/3D-Kintone-Gallery",
   "seed_id": null,
   "source_url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
