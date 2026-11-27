@@ -1,0 +1,15 @@
+{
+  "id": "d4e70551-801a-5175-8f82-f32781e997a7",
+  "sample_id": "creation-13f8d6f77c4f",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Drift Chamber: 3D Smoke Tank",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "yomotsu/stable-fluids-in-threejs",
+  "seed_id": null,
+  "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
+}

@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "editing-fe53a0e8696c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one `THREE.PlaneGeometry(16, 10)` mesh per hotspot, set `mesh.name` to the hotspot `id`",
+      "action": "Inspect the live scene graph after mount and list all meshes whose name is h1, h2, h3, or h4, reading each mesh's world position, geometry.parameters.width/height, and material.side.",
+      "expected": "Four meshes named h1..h4 exist at world positions h1=(0,0,130), h2=(130,0,0), h3=(0,0,-130), h4=(-130,0,0); each uses PlaneGeometry with width 16 and height 10 and a material with side THREE.DoubleSide. (Tolerance: ±0.5 units on each coordinate; width/height exactly 16/10; side must equal THREE.DoubleSide)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Expose `window.log_hotspots()` returning an array of `{id, position:[x,y,z]}` for all four hotspots, in registry order.",
+      "action": "Call window.log_hotspots() and compare the returned array to the expected registry-order positions.",
+      "expected": "Returns four entries in order h1,h2,h3,h4 with positions (0,0,130), (130,0,0), (0,0,-130), (-130,0,0). (Tolerance: ±0.5 units on each coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "returns the `id` of the nearest hit, or `null` if nothing is hit",
+      "action": "Call window.pick_at(0, 0) with the default camera at (0,0,10) looking at the origin.",
+      "expected": "Returns the string 'h3' (the hotspot at (0,0,-130) directly ahead of the camera). (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keep the sphere radius 130, the `DoubleSide` sphere material",
+      "action": "Inspect the panorama sphere mesh in the scene graph and read its geometry parameters and material side.",
+      "expected": "The sphere geometry has radius 130 and the material side is THREE.DoubleSide. (Tolerance: exact radius 130; side must equal THREE.DoubleSide)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "the auto-rotate `AnimationMixer` clip running",
+      "action": "Check that an AnimationMixer with a running clip targeting the sphere rotation still exists and advances over time.",
+      "expected": "The auto-rotate clip is present and playing (mixer/action not paused by default).",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "intersects only the hotspot planes",
+      "action": "Call window.pick_at(0.95, 0.95) with the default camera.",
+      "expected": "Returns null because the corner ray misses all four hotspot planes. (Tolerance: exact null)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "the `OrbitControls` setup, and the auto-rotate `AnimationMixer` clip running; do not regress the existing double-click scene-switch interaction.",
+      "action": "After mount, read the OrbitControls instance and confirm target (0,0,0), maxPolarAngle Math.PI, minDistance 0, maxDistance 70, enablePan false; trigger the existing double-click handler on the render container and confirm it still runs the scene-switch raycast path without throwing.",
+      "expected": "OrbitControls retains target (0,0,0), maxPolarAngle Math.PI, minDistance 0, maxDistance 70, enablePan false; the double-click scene-switch interaction remains bound and executes without error.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_hotspots",
+      "signature": "window.log_hotspots()",
+      "description": "Returns an array of {id, position:[x,y,z]} for all four hotspots in registry order, using the computed world positions.",
+      "returns": "Array<{id: string, position: [number, number, number]}>"
+    },
+    {
+      "name": "pick_at",
+      "signature": "window.pick_at(ndcX, ndcY)",
+      "description": "Raycasts from the current camera through the given normalized device coordinates against only the hotspot planes and returns the id of the nearest hit, or null.",
+      "returns": "string | null"
+    }
+  ]
+}

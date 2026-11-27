@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parametric Folded Canopy</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-41730ba6a06a/site/assets/index-CKI33tsz.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-41730ba6a06a/site/assets/index-BFiAmZDr.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D folded canopy"></canvas>
+
+      <aside id="panel" aria-label="Canopy workbench controls">
+        <header>
+          <p class="eyebrow">THREE.JS WORKBENCH</p>
+          <h1>Parametric Folded Canopy</h1>
+          <p class="subtitle">Procedural geometry study</p>
+          <p class="object-id">OBJECT / <span>canopy</span></p>
+        </header>
+
+        <div class="controls">
+          <label class="control" for="span">
+            <span class="control-name">Span <b>S</b></span>
+            <span class="control-value"><output id="span-value">6.00</output> m</span>
+            <input id="span" type="range" min="2" max="10" step="0.05" value="6" />
+          </label>
+
+          <label class="control" for="depth">
+            <span class="control-name">Depth <b>D</b></span>
+            <span class="control-value"><output id="depth-value">4.00</output> m</span>
+            <input id="depth" type="range" min="1" max="8" step="0.05" value="4" />
+          </label>
+
+          <label class="control" for="folds">
+            <span class="control-name">Folds <b>N</b></span>
+            <span class="control-value"><output id="folds-value">6</output></span>
+            <input id="folds" type="range" min="2" max="12" step="1" value="6" />
+          </label>
+
+          <label class="control" for="amplitude">
+            <span class="control-name">Amplitude <b>A</b></span>
+            <span class="control-value"><output id="amplitude-value">0.60</output> m</span>
+            <input id="amplitude" type="range" min="0" max="1.5" step="0.01" value="0.6" />
+          </label>
+
+          <label class="control" for="base-height">
+            <span class="control-name">Base height <b>H</b></span>
+            <span class="control-value"><output id="base-height-value">1.20</output> m</span>
+            <input id="base-height" type="range" min="0" max="3" step="0.01" value="1.2" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="sweep" type="button">Sweep</button>
+          <button id="stop" type="button" disabled>Stop</button>
+          <button id="reset-parameters" type="button" class="secondary">Reset parameters</button>
+          <button id="reset-view" type="button" class="secondary">Reset view</button>
+        </div>
+
+        <div class="hint">
+          <span class="mouse-icon" aria-hidden="true"></span>
+          Drag to orbit · Scroll to zoom · Click canopy to probe
+        </div>
+      </aside>
+
+      <div id="status" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

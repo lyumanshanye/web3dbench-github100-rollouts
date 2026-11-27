@@ -1,0 +1,13 @@
+Modify only `pages/vr-draggable.vue` in the frozen Nuxt 3 + Three.js project. Preserve the existing `useTemplate()` scene setup, the `useHand()` registration, the three green cubes, their initial positions, their 0.25 scale, and pinch-drag behavior. Add a deterministic Y-axis spin animation to the three cubes and expose two top-level functions: `window.set_animation_time(seconds)` and `window.log_stat()`.
+
+1. Keep exactly three cubes with IDs `cube-0`, `cube-1`, and `cube-2` in creation order. Their positions must remain `(-2, 1, 0)`, `(0, 1, 0)`, and `(2, 1, 0)` in world units, and each cube's scale must remain `(0.25, 0.25, 0.25)`. The animation must not change position or scale.
+
+2. Use a virtual animation time `t` in seconds, initially `0`. For cube index `i` (0, 1, 2), set `cube.rotation.y = (0.5 + 0.5 * i) * t + i * Math.PI / 6`. Thus at `t = 0` the rotations are `0`, `Math.PI / 6`, and `Math.PI / 3` radians. The render loop must advance `t` by the real frame delta in seconds only while no `set_animation_time` override is active. Once `window.set_animation_time(seconds)` is called, `t` stays fixed at the resulting value until the next call.
+
+3. `window.set_animation_time(seconds)` must set `t` to a finite non-negative number. If `seconds` is not a finite number or is negative, ignore the call and keep the current `t`. If `seconds` is greater than `120`, clamp it to `120`. The function must return the resulting `t` as a number.
+
+4. `window.log_stat()` must return a plain object with `t` (the current virtual time) and `cubes`, an array of three objects in ID order. Each cube object must contain `id` and `rotationY`, with `rotationY` rounded to 6 decimal places. Example shape: `{ t: 0, cubes: [{ id: 'cube-0', rotationY: 0 }, ...] }`.
+
+5. The animation must be visible in the live scene: after `window.set_animation_time(2)`, the three cubes must have Y rotations `1.0`, `2.0 + Math.PI / 6`, and `3.0 + Math.PI / 3` radians, within `1e-6`. The cubes must still be registered with `useHand()` so pinch grabbing remains available.
+
+6. Do not add external assets, network requests, or new dependencies. Do not change the camera, room, lights, or the existing `update(renderer, camera)` call in the render loop.

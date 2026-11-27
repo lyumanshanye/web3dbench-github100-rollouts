@@ -1,0 +1,15 @@
+{
+  "id": "f5c8ef08-9f70-5a31-8714-36b302e8aba0",
+  "sample_id": "creation-704dbc61c336",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Flavor Parade Timeline",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "codedalex/Fizzi-3D-Website",
+  "seed_id": null,
+  "source_url": "https://github.com/codedalex/Fizzi-3D-Website/tree/4a5045064f39648811072159e862af6b7de792dd"
+}

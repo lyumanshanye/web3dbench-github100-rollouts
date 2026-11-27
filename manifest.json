@@ -1,0 +1,2304 @@
+{
+  "updated_at": "2026-11-27T19:17:18+00:00",
+  "total": 100,
+  "completed": 62,
+  "projects": [
+    {
+      "id": "1255c78c-1ba7-5639-87c6-cb4495f3a9d7",
+      "sample_id": "creation-01f74af3531e",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Living Heightfield Playground",
+      "status": "网页生成完成",
+      "preview_url": "creation-01f74af3531e/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 100.0,
+        "browser_calls": 46,
+        "end_to_end_Q_vlm": 100.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+              "evidence/page-2026-11-27T19-03-39-706Z.jpeg",
+              "evidence/page-2026-11-27T19-03-46-003Z.jpeg",
+              "evidence/page-2026-11-27T19-04-24-708Z.jpeg"
+            ],
+            "reason": "All explicitly requested visible flows are delivered coherently: the procedural square heightfield, three modes, continuous time updates, play/pause, scrubbing, mode/time readout, vertex-colored relief, and orbitable camera.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-03-50-348Z.jpeg",
+              "evidence/page-2026-11-27T19-04-13-499Z.jpeg",
+              "evidence/page-2026-11-27T19-04-58-244Z.jpeg"
+            ],
+            "reason": "Mode selection, playback, scrubbing, orbiting, keyboard adjustment, and repeated combinations remain reliable with immediate visual and textual feedback.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+              "evidence/page-2026-11-27T19-04-04-344Z.jpeg",
+              "evidence/page-2026-11-27T19-03-46-003Z.jpeg"
+            ],
+            "reason": "The heightfields have consistent scale, coherent relief, convincing occlusion and lighting, and clear parallax in multiple camera views; the geometry serves the terrain-playground purpose throughout.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-05-16-527Z.jpeg",
+              "evidence/page-2026-11-27T19-04-52-317Z.jpeg",
+              "evidence/page-2026-11-27T19-05-03-068Z.jpeg"
+            ],
+            "reason": "Desktop, mobile, keyboard focus, playback, repeated switching, and reload all remained responsive and readable. Requests succeeded apart from a harmless favicon 404.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+              "evidence/page-2026-11-27T19-03-39-706Z.jpeg",
+              "evidence/page-2026-11-27T19-04-46-020Z.jpeg"
+            ],
+            "reason": "The restrained dark composition, strong type hierarchy, mint accent, translucent controls, and elevation-linked color consistently support readability and focus on the changing 3D form.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 14
+      },
+      "source": "Claeb101/procedural-mesh-animation",
+      "seed_id": null,
+      "source_url": "https://github.com/Claeb101/procedural-mesh-animation/tree/b2032d4e4aead0d78140db2c01dba4bbcf7e5868",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "182c5c41-9c19-5ba0-b778-9282181bb6cb",
+      "sample_id": "creation-02090673a10f",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Wireframe Spin Gallery",
+      "status": "网页生成完成",
+      "preview_url": "creation-02090673a10f/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 93.8,
+        "browser_calls": 51,
+        "end_to_end_Q_vlm": 93.8,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-18-828Z.jpeg",
+              "evidence/page-2026-11-27T19-09-36-040Z.jpeg"
+            ],
+            "reason": "Core flows work (one-at-a-time wireframe shapes, Box default, live degree readout, Pause/Resume, per-shape angle memory, local procedural assets), but a specific stated requirement is missed: spin is ~20°/s instead of ~90°/s (one turn per 4s), directly contradicting the UI's own caption.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-16-497Z.jpeg",
+              "evidence/page-2026-11-27T19-10-04-126Z.jpeg",
+              "evidence/page-2026-11-27T19-09-51-098Z.jpeg"
+            ],
+            "reason": "All advertised controls behave reliably through repeated sequences: shape switching, Pause/Resume with label/state feedback, per-shape angle persistence, resume from stored angles, reload resetting to Box, and visible keyboard focus. Transitions are immediate and state is legible.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-49-906Z.jpeg",
+              "evidence/page-2026-11-27T19-09-36-040Z.jpeg",
+              "evidence/page-2026-11-27T19-09-41-983Z.jpeg"
+            ],
+            "reason": "Shapes, spatial relations, perspective depth, occlusion and wireframe rendering consistently serve the task across box, sphere and cylinder views; the oblique camera and wireframe lattice read correctly with no geometry defects observed.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-56-236Z.jpeg",
+              "evidence/page-2026-11-27T19-10-22-412Z.jpeg",
+              "evidence/page-2026-11-27T19-09-45-803Z.jpeg"
+            ],
+            "reason": "All standard and repeat checks were stable: repeated shape switches, multiple pause/resume, resize during pause, reload, desktop and mobile layouts; all resources local with 0 console errors/warnings. No freezes or layout failures observed.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-18-828Z.jpeg",
+              "evidence/page-2026-11-27T19-09-16-497Z.jpeg",
+              "evidence/page-2026-11-27T19-09-45-803Z.jpeg"
+            ],
+            "reason": "Purposeful, cohesive design: warm wireframe on dark speckled ground with glow, strong serif hierarchy, a compact control card with accent highlighting selected tab and readout, and consistent state cues (selected outline, Resume accent, numbered counter). Purposeful state transitions improve understanding.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 12
+      },
+      "source": "okode/ionic-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "cb4d9952-2a12-5c3a-a07e-f07d705e3e0c",
+      "sample_id": "creation-0863d3fb236c",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Wellbore Depth Playback Console",
+      "status": "网页生成完成",
+      "preview_url": "creation-0863d3fb236c/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "equinor/videx-3d",
+      "seed_id": null,
+      "source_url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "311725a9-c1f3-5df9-b213-ec7dc9fc954c",
+      "sample_id": "creation-0c752d1c5257",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Pocket Orbit Diorama",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "J0SUKE/astronaut-envMap",
+      "seed_id": null,
+      "source_url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
+    },
+    {
+      "id": "12406ade-bf61-5d34-8328-a959b4432243",
+      "sample_id": "editing-0f25f84d4214",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Time-Based Keyframe Animation for SceneGraph",
+      "status": "网页生成完成",
+      "preview_url": "editing-0f25f84d4214/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "okode/ionic-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": []
+    },
+    {
+      "id": "0b3a1472-8441-57cb-83e1-1885ee0e09fc",
+      "sample_id": "editing-120dca95ca3d",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Mouse-driven astronaut rotation and scale control",
+      "status": "网页生成完成",
+      "preview_url": "editing-120dca95ca3d/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "J0SUKE/astronaut-envMap",
+      "seed_id": null,
+      "source_url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "ec2d1e15-22ea-556f-9663-3003c83b7979",
+      "sample_id": "creation-17ba9dbcf7be",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Pandemic Pulse Globe",
+      "status": "网页生成完成",
+      "preview_url": "creation-17ba9dbcf7be/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "ladybug-tools/spider-covid-19-viz-3d",
+      "seed_id": null,
+      "source_url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "5f7510d0-3d9a-54ac-a059-4e8ad5e29949",
+      "sample_id": "editing-1bad30260882",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Add orthographic camera pointer picking to the CRT terminal scene",
+      "status": "网页生成完成",
+      "preview_url": "editing-1bad30260882/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "remojansen/remojansen.github.io",
+      "seed_id": null,
+      "source_url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "f3e064b9-2998-51d7-9782-aca71899114e",
+      "sample_id": "creation-214115343723",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Scan Focus Inspector",
+      "status": "网页生成完成",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "petrbroz/forge-potree-demo",
+      "seed_id": null,
+      "source_url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",
+      "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+      "skipped_assets": []
+    },
+    {
+      "id": "214aaf5c-4fd2-5ec8-8788-1e2f17783f4c",
+      "sample_id": "editing-25c7e7224306",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Click-to-focus sphere picking in the starter scene",
+      "status": "网页生成完成",
+      "preview_url": "editing-25c7e7224306/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "arnaudrocca/three-js-starter-kit",
+      "seed_id": null,
+      "source_url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "772f7b5d-2929-521c-a85f-eb9f08097b7c",
+      "sample_id": "creation-2c87a5cc2053",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Framing & Picking Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "tonyb486/stlviewer",
+      "seed_id": null,
+      "source_url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
+    },
+    {
+      "id": "3248ac6c-5209-5972-b8a3-9574482feba3",
+      "sample_id": "creation-30262a9ecb8e",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Blockfront Zoning Studio",
+      "status": "网页生成完成",
+      "preview_url": "creation-30262a9ecb8e/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
+      "seed_id": null,
+      "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "f5338ee7-3e30-5998-bc71-c9236f0802cb",
+      "sample_id": "creation-3228676dc849",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Sketch Import Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "Konsept-Design/three-iges-loader",
+      "seed_id": null,
+      "source_url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+    },
+    {
+      "id": "bf6ed5bd-43e2-5bd4-bcd7-80c90305dbda",
+      "sample_id": "creation-333108a476ea",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Projection Pick Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-333108a476ea/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "halvves/three-quickvr",
+      "seed_id": null,
+      "source_url": "https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "0278e0b2-61d1-5eb0-82eb-be3c20b54146",
+      "sample_id": "creation-3c8f8feb206e",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Pillar Focus Gallery",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
+      "seed_id": null,
+      "source_url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
+    },
+    {
+      "id": "20fbb3e0-3d18-51d1-98d6-ce53e0ab5564",
+      "sample_id": "editing-40c57b64ce25",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Record, replay, and 3D auto-stir for the fluid demo",
+      "status": "网页生成完成",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": null,
+        "browser_calls": 8,
+        "end_to_end_Q_vlm": 0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "NOT_EVALUATED",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+            ],
+            "reason": "Page never ran; no requirements could be exercised.",
+            "score": null
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+            ],
+            "reason": "No UI available to interact with.",
+            "score": null
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+            ],
+            "reason": "No 3D content rendered; spatial quality unassessable.",
+            "score": null
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+            ],
+            "reason": "Startup failed, so stability could not be scored.",
+            "score": null
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+            ],
+            "reason": "No submission visuals available to judge.",
+            "score": null
+          }
+        },
+        "quality_status": "N/A",
+        "runtime_and_3d_valid": false,
+        "runtime_status": "FAIL",
+        "scene_status": "NOT_EVALUATED",
+        "verified_images": 2
+      },
+      "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+      "seed_id": null,
+      "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",
+      "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+      "skipped_assets": []
+    },
+    {
+      "id": "fd326cf3-f77e-5fee-bb53-9589c34ea162",
+      "sample_id": "editing-4135edbff684",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Add a deterministic sky time-lapse play/pause to the star map demo",
+      "status": "网页生成完成",
+      "preview_url": "editing-4135edbff684/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "mathiasbno/three-starmap",
+      "seed_id": null,
+      "source_url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "20cb6991-f3dc-5f93-ac31-2bd66a52e00a",
+      "sample_id": "creation-4c306914da81",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Aim Lab: Pointer Ray Observatory",
+      "status": "网页生成完成",
+      "preview_url": "creation-4c306914da81/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "gjmolter/web-3dmodel-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
+    },
+    {
+      "id": "dcdca432-3e6e-5d78-a9f2-e1efede94ab5",
+      "sample_id": "editing-501e0329adc2",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Terrain Probe: analytic height field, click picking, and marker",
+      "status": "网页生成完成",
+      "preview_url": "editing-501e0329adc2/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "brunosimon/experiment-holographic-terrain",
+      "seed_id": null,
+      "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "ed4e39d1-03ee-5ac8-963e-84564849f6ad",
+      "sample_id": "creation-530e7d9a8e89",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Vortex Loom Tracer Playback",
+      "status": "网页生成完成",
+      "preview_url": "creation-530e7d9a8e89/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+      "seed_id": null,
+      "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "6a6844e1-e7a6-50da-8dfb-7ea9e1c58ca0",
+      "sample_id": "creation-56d00cb987e0",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Nice-Scale 3D Chart Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "frenski/threegraphs-lib",
+      "seed_id": null,
+      "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+    },
+    {
+      "id": "25c36d8b-d21c-5ea8-9b1d-9617bc972a67",
+      "sample_id": "creation-5a9e9ded9418",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Blob Tide Scrubber",
+      "status": "网页生成完成",
+      "preview_url": "creation-5a9e9ded9418/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "juniorxsound/Metaball_Simulation",
+      "seed_id": null,
+      "source_url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "0f5ff085-5582-5be4-ad33-1b6a1f629986",
+      "sample_id": "editing-5efbf0b5cc95",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic dolly-zoom playground with picking and scripted playback",
+      "status": "网页生成完成",
+      "preview_url": "editing-5efbf0b5cc95/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "rock-biter/vertigo-effect-01",
+      "seed_id": null,
+      "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "d74ee425-996e-55c7-96ad-3e4a4999f9c6",
+      "sample_id": "creation-62291e288e05",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Marker Pose Inspector",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "lbelfield/augmented-reality",
+      "seed_id": null,
+      "source_url": "https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4"
+    },
+    {
+      "id": "daf94e79-b74f-53e9-a0c5-96f2e1c42f7b",
+      "sample_id": "creation-6dcb309dc19d",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Third-Person Pillar Playground",
+      "status": "网页生成完成",
+      "preview_url": "creation-6dcb309dc19d/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 97.5,
+        "browser_calls": 64,
+        "end_to_end_Q_vlm": 97.5,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+              "evidence/page-2026-11-27T19-06-26-822Z.jpeg",
+              "evidence/page-2026-11-27T19-08-49-103Z.jpeg",
+              "evidence/page-2026-11-27T19-07-27-597Z.jpeg"
+            ],
+            "reason": "All stated requirements were delivered and verified: capsule on flat ground with five colored pillars, WASD/arrow camera-relative movement, smooth follow camera, clamped drag orbit, pillar highlight with status and ground-clear, and R reset. Single-page and purely local resources support offline running.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-26-822Z.jpeg",
+              "evidence/page-2026-11-27T19-06-31-222Z.jpeg",
+              "evidence/page-2026-11-27T19-08-09-152Z.jpeg",
+              "evidence/page-2026-11-27T19-08-23-549Z.jpeg"
+            ],
+            "reason": "Discoverable HUD legend, responsive key highlighting, immediate status feedback for selection and reset, and reliable repeat/recovery flows (second selection, ground clear, double orbit, reset) on desktop and mobile.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-43-720Z.jpeg",
+              "evidence/page-2026-11-27T19-07-05-901Z.jpeg",
+              "evidence/page-2026-11-27T19-07-23-488Z.jpeg",
+              "evidence/page-2026-11-27T19-08-19-774Z.jpeg"
+            ],
+            "reason": "Geometry, scale and depth are consistently coherent: capsule proportions, tapered pillar bases/capitals, ground shadows, occlusion when the camera swings low on mobile, and parallax across four viewpoints. Camera stays above ground at both pitch clamps.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+              "evidence/page-2026-11-27T19-08-56-002Z.jpeg",
+              "evidence/page-2026-11-27T19-09-02-898Z.jpeg"
+            ],
+            "reason": "Two clean reloads, 0 console errors/warnings, all local assets 200, no freezes across repeated movement, orbit, selection and reset cycles at both viewports.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+              "evidence/page-2026-11-27T19-08-19-774Z.jpeg",
+              "evidence/page-2026-11-27T19-09-02-898Z.jpeg"
+            ],
+            "reason": "Coherent low-poly pastel style with clear hierarchy and legible status text. Minor imperfection: on mobile, no pillar is visible in the default framing (only after orbiting), and distant grass tufts render large at extreme low-angle views, slightly weakening composition.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 18
+      },
+      "source": "wass08/r3f-3rd-person-controller-final",
+      "seed_id": null,
+      "source_url": "https://github.com/wass08/r3f-3rd-person-controller-final/tree/98e2489ee1aa3064e0c8c5ab65be64a2919f59d4",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "d113df5f-2004-51a9-a15e-04f70efea66f",
+      "sample_id": "creation-6ed39b5104cb",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Gantry G-code Playback Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "tmpvar/gcode-simulator",
+      "seed_id": null,
+      "source_url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
+    },
+    {
+      "id": "f5c8ef08-9f70-5a31-8714-36b302e8aba0",
+      "sample_id": "creation-704dbc61c336",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Flavor Parade Timeline",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "codedalex/Fizzi-3D-Website",
+      "seed_id": null,
+      "source_url": "https://github.com/codedalex/Fizzi-3D-Website/tree/4a5045064f39648811072159e862af6b7de792dd"
+    },
+    {
+      "id": "ea902f04-26ae-5714-9b61-33b29c742ae6",
+      "sample_id": "editing-7343f7cca22a",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Normalize and frame loaded IGES models with live stats",
+      "status": "网页生成完成",
+      "preview_url": "editing-7343f7cca22a/site/example/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "Konsept-Design/three-iges-loader",
+      "seed_id": null,
+      "source_url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "dad03233-a434-5133-8394-51b811f22110",
+      "sample_id": "editing-79ae4359ef67",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic metaball timeline and state API",
+      "status": "网页生成完成",
+      "preview_url": "editing-79ae4359ef67/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "juniorxsound/Metaball_Simulation",
+      "seed_id": null,
+      "source_url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "b0727b41-172e-5070-b72b-7f0731971217",
+      "sample_id": "editing-7ab9ce0f3c36",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Fix the 3D Kintone gallery: real shapes and a steady, repeatable spin",
+      "status": "网页生成完成",
+      "preview_url": "editing-7ab9ce0f3c36/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 75.0,
+        "browser_calls": 39,
+        "end_to_end_Q_vlm": 75.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+              "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+            ],
+            "reason": "The main requested result is visibly present: both records appear as solid, recognizable 3D solids that rotate. Exact record-derived dimensions, uniform frame deltas, deterministic reload state, and unchanged camera/lights remain unverified, leaving a specific verification gap.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+              "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+            ],
+            "reason": "The requested automatic spin works visibly and consistently across the tested views, with no required manual controls in the brief. Exact speed equality and deterministic reload behavior could not be measured through the available UI.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-04-28-516Z.jpeg",
+              "evidence/page-2026-11-27T19-04-36-939Z.jpeg",
+              "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+            ],
+            "reason": "The box and torus render with coherent three-dimensional form, visible depth, shading, and occlusion across several orientations. Exact per-record geometry parameters and camera/light preservation could not be inspected, and the objects overlap in some views.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-05-36-269Z.jpeg",
+              "evidence/page-2026-11-27T19-05-09-019Z.jpeg",
+              "evidence/page-2026-11-27T19-05-39-453Z.jpeg"
+            ],
+            "reason": "The page loads and continues rendering after reloads at both tested viewports, and the background asset loaded successfully. A narrow-layout clipping issue and nonblocking console warnings remain.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+              "evidence/page-2026-11-27T19-05-09-019Z.jpeg"
+            ],
+            "reason": "The starfield, contrasting solid colors, and shaded geometry form a coherent minimal gallery presentation. The lack of labels and the mobile clipping reduce polish but do not make the scene unreadable.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 6
+      },
+      "source": "sean-kintone/3D-Kintone-Gallery",
+      "seed_id": null,
+      "source_url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "e451eb2c-4ac9-515d-8bb7-045ae08486fc",
+      "sample_id": "creation-878fd8327ed6",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Frost Refraction Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "takuma-hmng8/frozen",
+      "seed_id": null,
+      "source_url": "https://github.com/takuma-hmng8/frozen/tree/15a98a5104951a0bd734eb23ab21b7f79741ab09"
+    },
+    {
+      "id": "1ecfff76-cd3c-5ab7-831a-61157902a70f",
+      "sample_id": "creation-8ae370aa2fc7",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Dolly Zoom Calibration Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-8ae370aa2fc7/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "rock-biter/vertigo-effect-01",
+      "seed_id": null,
+      "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "55864249-5608-57c2-b046-a026df89b992",
+      "sample_id": "creation-94809247d326",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Gallery Record Reel",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "sean-kintone/3D-Kintone-Gallery",
+      "seed_id": null,
+      "source_url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6"
+    },
+    {
+      "id": "f52cf2ce-213c-5b89-af2d-17bf705fda6d",
+      "sample_id": "editing-9775f9cec0d4",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Animated bar growth and click-to-pin selection in ThreeGraphs bar chart",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "frenski/threegraphs-lib",
+      "seed_id": null,
+      "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+    },
+    {
+      "id": "06a8fcfa-7958-5bc5-a887-7df592f9f465",
+      "sample_id": "creation-a533cc7d9cb7",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Procedural Panorama Hotspot Inspector",
+      "status": "网页生成完成",
+      "preview_url": "creation-a533cc7d9cb7/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "inannan423/csspano",
+      "seed_id": null,
+      "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "bccc9d98-c0ff-5e43-a6ad-dd214cc68e07",
+      "sample_id": "creation-af6a3922ea7a",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Relief Morph Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "morandd/aframe-heatmap3d",
+      "seed_id": null,
+      "source_url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162"
+    },
+    {
+      "id": "e0d65a11-d6b6-5903-b43a-d10adf8dc048",
+      "sample_id": "creation-b794d500ab5e",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Marker Corner Pose Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-b794d500ab5e/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "zalomea/aframe-ar-camera-component",
+      "seed_id": null,
+      "source_url": "https://github.com/zalomea/aframe-ar-camera-component/tree/7520ea79609abb5f82809ec7743745a25637bf9c",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "93b3e076-e04f-5a3d-bd6c-a6a30703ec66",
+      "sample_id": "creation-bbe209220d73",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Spin-and-Pin Globe",
+      "status": "网页生成完成",
+      "preview_url": "creation-bbe209220d73/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "arscan/encom-globe",
+      "seed_id": null,
+      "source_url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "e784007e-2e7b-54bc-925a-eb912e0b7392",
+      "sample_id": "editing-c3e3ec6edc8f",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Click-to-focus car camera with reset",
+      "status": "网页生成完成",
+      "preview_url": "editing-c3e3ec6edc8f/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "ASouthernCat/simple-muscle-car",
+      "seed_id": null,
+      "source_url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "86300ddf-2b0f-5bb4-9abd-3bd42d2dae31",
+      "sample_id": "editing-c78a99557f16",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Seeded city controls and height scaling",
+      "status": "网页生成完成",
+      "preview_url": "editing-c78a99557f16/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
+      "seed_id": null,
+      "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "2e629299-e973-5272-8ea5-5a0ccfb34c1d",
+      "sample_id": "creation-d1799722ff34",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Parametric Arch Rib Workbench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
+      "seed_id": null,
+      "source_url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
+    },
+    {
+      "id": "93898690-247f-521b-8d2b-b4cafd6310da",
+      "sample_id": "creation-da1038521326",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Snap Placement Studio",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "ProProgramming101/PolySnap",
+      "seed_id": null,
+      "source_url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93"
+    },
+    {
+      "id": "796badca-4841-511e-851e-efa781db6fe4",
+      "sample_id": "creation-da2b9cbeabcd",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Pedestal Peek Gallery",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "arnaudrocca/three-js-starter-kit",
+      "seed_id": null,
+      "source_url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+    },
+    {
+      "id": "b58d0394-d096-5451-a6db-8d78afcc1292",
+      "sample_id": "editing-dbcb0e84bf16",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic instanced lattice with index-driven transforms",
+      "status": "网页生成完成",
+      "preview_url": "editing-dbcb0e84bf16/site/basic.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "nicoptere/FluffyPredator",
+      "seed_id": null,
+      "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "d3f31379-b3a1-544c-b06c-b42fb9cba2a7",
+      "sample_id": "creation-dd8cb7cd3814",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "VR Stats Board",
+      "status": "网页生成完成",
+      "preview_url": "creation-dd8cb7cd3814/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "chenzlabs/stats-in-vr",
+      "seed_id": null,
+      "source_url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "b54b53a0-f2b4-5f3b-a449-c1dfe9362e1c",
+      "sample_id": "creation-dea9f7dcca8d",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Sky Dial Rehearsal",
+      "status": "网页生成完成",
+      "preview_url": "creation-dea9f7dcca8d/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "mathiasbno/three-starmap",
+      "seed_id": null,
+      "source_url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "a0b62ba2-51a8-560f-943c-c78ddbdcd57d",
+      "sample_id": "editing-e60b7401795e",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Mouse and scripted vertex placement for Okyp's triangle modeler",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "marcteys/okyp",
+      "seed_id": null,
+      "source_url": "https://github.com/marcteys/okyp/tree/21b1fcce0ce6e2f7b66fb34108c9c62fecf63246"
+    },
+    {
+      "id": "6bdf24d9-a586-5635-8640-1969a9b2c1ff",
+      "sample_id": "creation-eb02e9de42fe",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Affine Triangle Weaver",
+      "status": "网页生成完成",
+      "preview_url": "creation-eb02e9de42fe/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "nicoptere/FluffyPredator",
+      "seed_id": null,
+      "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "274e743e-9918-5d39-8545-1bb8510b61d0",
+      "sample_id": "creation-ee9132fdeff3",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Frustum Picking Range",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "remojansen/remojansen.github.io",
+      "seed_id": null,
+      "source_url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
+    },
+    {
+      "id": "20e0f1f1-86c6-557c-89b1-59b4f3bd0e55",
+      "sample_id": "editing-f1fdebc6787a",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Pick Lab control-vertex picking and camera framing",
+      "status": "网页生成完成",
+      "preview_url": "editing-f1fdebc6787a/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "wadetb/subd",
+      "seed_id": null,
+      "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "83daa525-04b0-578e-8444-8364fd984bb9",
+      "sample_id": "creation-f47535ce8e80",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "TF Frame Replay",
+      "status": "网页生成完成",
+      "preview_url": "creation-f47535ce8e80/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "rapyuta-robotics/amphion",
+      "seed_id": null,
+      "source_url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "05d6b2f9-e21f-5d76-8cee-3cb4bc963863",
+      "sample_id": "creation-f9a5c51242f4",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Contour Valley Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-f9a5c51242f4/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "brunosimon/experiment-holographic-terrain",
+      "seed_id": null,
+      "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "b94da087-70df-5b37-962c-db13a5dcacdb",
+      "sample_id": "creation-fdc3457a3a91",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Cage Peek: Subdivision Cage Picker",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "wadetb/subd",
+      "seed_id": null,
+      "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3"
+    },
+    {
+      "id": "99c44d74-0567-5846-bac3-8675748ce8ae",
+      "sample_id": "editing-fe53a0e8696c",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Data-driven spherical hotspot layer with raycast picking",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "inannan423/csspano",
+      "seed_id": null,
+      "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
+    },
+    {
+      "id": "3bde7a92-61f9-5d31-9c06-afb176f825a4",
+      "sample_id": "editing-05a5d4675bf2",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Raycast Planet Picking and Camera Focus",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "ANONYMOUS-U7P4L/BEST",
+      "seed_id": null,
+      "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
+    },
+    {
+      "id": "bb4eb68e-3c8d-53c5-80d7-6051c5831a81",
+      "sample_id": "editing-063f64e4965b",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Pause, speed, and simulated-day controls for the solar system animation",
+      "status": "网页生成完成",
+      "preview_url": "editing-063f64e4965b/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "dumitrux/solar-system-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "72667505-5acf-5fd0-8bca-00f3c8bd5a35",
+      "sample_id": "editing-0641915e9e37",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Camera focus and marker picking layer for the slot-machine viewer",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "bjr3ady/3d-viewer",
+      "seed_id": null,
+      "source_url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
+    },
+    {
+      "id": "823ade22-e2be-595f-a5a6-28955bf7e3d0",
+      "sample_id": "editing-076aadd34027",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Animated pulsing hotspots on the globe",
+      "status": "网页生成完成",
+      "preview_url": "editing-076aadd34027/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 61.2,
+        "browser_calls": 77,
+        "end_to_end_Q_vlm": 61.2,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+              "evidence/page-2026-11-27T19-10-47-986Z.jpeg",
+              "evidence/page-2026-11-27T19-11-04-227Z.jpeg"
+            ],
+            "reason": "Core bundled interactions work, but the explicitly required replacement-CSV flow is substantially broken: uploaded markers disappear and are not attached to the globe.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-14-563Z.jpeg",
+              "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+              "evidence/page-2026-11-27T19-11-04-227Z.jpeg"
+            ],
+            "reason": "Pulse, hover, modal, rotation, and drag work, but the required upload/repeat/recovery flow fails consistently by removing visible markers.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-10-16-199Z.jpeg",
+              "evidence/page-2026-11-27T19-10-27-380Z.jpeg",
+              "evidence/page-2026-11-27T19-10-47-986Z.jpeg"
+            ],
+            "reason": "The globe's geometry, surface mapping, occlusion, rotation, and marker attachment are coherent across multiple views, but replacement markers have invalid spatial positions and vanish.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-10-47-986Z.jpeg",
+              "evidence/page-2026-11-27T19-11-04-227Z.jpeg",
+              "evidence/page-2026-11-27T19-11-30-163Z.jpeg",
+              "evidence/page-2026-11-27T19-11-55-657Z.jpeg"
+            ],
+            "reason": "Desktop and reload are stable with all necessary resources loaded, but repeated CSV uploads consistently yield invisible NaN-positioned markers and the narrow layout has a major clipping problem.",
+            "score": 2
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+              "evidence/page-2026-11-27T19-11-30-163Z.jpeg"
+            ],
+            "reason": "Desktop composition, typography in the modal, Earth texture, glow, and marker/tooltip hierarchy are coherent. Mobile framing is a major local layout defect but not a general loss of visual style.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 13
+      },
+      "source": "pinelix74/globe_hotspot",
+      "seed_id": null,
+      "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "d4e70551-801a-5175-8f82-f32781e997a7",
+      "sample_id": "creation-13f8d6f77c4f",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Drift Chamber: 3D Smoke Tank",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "yomotsu/stable-fluids-in-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
+    },
+    {
+      "id": "a9f4b9c1-4492-5dac-9239-49bcbe2d462f",
+      "sample_id": "editing-14eb6632904c",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Ground grid, hover tile inspector, and traffic wrap fix for the looping city",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "liemhy-dev/looping_city",
+      "seed_id": null,
+      "source_url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
+    },
+    {
+      "id": "b373a21b-cecd-50d2-b17f-475ef6b0a7ed",
+      "sample_id": "creation-2422e68d6316",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Model Shelf Camera Inspector",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "pschatzmann/jupyterlab-viewer-3d",
+      "seed_id": null,
+      "source_url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5"
+    },
+    {
+      "id": "205aaed9-f6e6-5fd0-bb19-48a3de758699",
+      "sample_id": "creation-2f71ecaed15d",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Looping Box City",
+      "status": "网页生成完成",
+      "preview_url": "creation-2f71ecaed15d/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "liemhy-dev/looping_city",
+      "seed_id": null,
+      "source_url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "2a0b6476-9caf-51e7-9cda-2963066d9d7e",
+      "sample_id": "creation-35ea2d1165b5",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Dollhouse Picker",
+      "status": "网页生成完成",
+      "preview_url": "creation-35ea2d1165b5/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "kwb020312/ChobbyRoom",
+      "seed_id": null,
+      "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "a7cb6356-1662-5193-a79e-1304ca9f2849",
+      "sample_id": "editing-366798c45833",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Slope-aware terrain vertex banding with an inspection hook",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "dgreenheck/threejs-vibecode-rpg",
+      "seed_id": null,
+      "source_url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c"
+    },
+    {
+      "id": "a1731a1e-9f2d-521d-a2cf-60072045ab1c",
+      "sample_id": "creation-39bf4fd6927b",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Procedural Room Lookaround",
+      "status": "网页生成完成",
+      "preview_url": "creation-39bf4fd6927b/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 97.5,
+        "browser_calls": 50,
+        "end_to_end_Q_vlm": 97.5,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+              "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+              "evidence/page-2026-11-27T19-07-40-705Z.jpeg",
+              "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+              "evidence/page-2026-11-27T19-07-09-903Z.jpeg",
+              "evidence/page-2026-11-27T19-07-16-050Z.jpeg"
+            ],
+            "reason": "All requested flows are present and coherent: an interior drag-look room with floor/four walls/ceiling, three correctly positioned colored clickable markers, highlighted labels, empty-space clearing, and camera reset.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+              "evidence/page-2026-11-27T19-07-40-705Z.jpeg",
+              "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+              "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+              "evidence/page-2026-11-27T19-07-09-903Z.jpeg",
+              "evidence/page-2026-11-27T19-07-16-050Z.jpeg",
+              "evidence/page-2026-11-27T19-07-54-871Z.jpeg"
+            ],
+            "reason": "Marker selection, switching, clearing, drag rotation, and reset all gave clear feedback and worked repeatedly without recovery problems.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+              "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+              "evidence/page-2026-11-27T19-07-34-613Z.jpeg",
+              "evidence/page-2026-11-27T19-07-40-705Z.jpeg"
+            ],
+            "reason": "The room shell, furnishings, marker elevations, lighting, and perspective remain spatially consistent across multiple rotated views.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+              "evidence/page-2026-11-27T19-07-47-208Z.jpeg",
+              "evidence/page-2026-11-27T19-07-54-871Z.jpeg",
+              "evidence/page-2026-11-27T19-08-16-157Z.jpeg",
+              "evidence/page-2026-11-27T19-08-34-177Z.jpeg"
+            ],
+            "reason": "Both tested layouts render, reload, and retain usable controls; repeated drags and marker interactions were stable, with no console errors and only local resources.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+              "evidence/page-2026-11-27T19-07-47-208Z.jpeg"
+            ],
+            "reason": "The warm minimalist composition, restrained typography, and color-coded markers form a coherent expression, though the large overlay can partially obscure the room and the green marker competes with the ceiling light in the opening view.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 14
+      },
+      "source": "sdf963963a/pano",
+      "seed_id": null,
+      "source_url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "476eb832-c856-5bf2-94a3-334ef97ba9d2",
+      "sample_id": "editing-3f70545fcbdf",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Reuse the globe and add a surface pin",
+      "status": "网页生成完成",
+      "preview_url": "editing-3f70545fcbdf/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "umangbhalodiya/ThreeJs-3d-Globe",
+      "seed_id": null,
+      "source_url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "2128031b-b1ed-5651-922b-e789b63fbc73",
+      "sample_id": "creation-41730ba6a06a",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Parametric Folded Canopy Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-41730ba6a06a/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "yomotsu/threejs-examples",
+      "seed_id": null,
+      "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "f5b4cfdc-ea3c-5e6c-bd3b-cafe7f350cc9",
+      "sample_id": "editing-421dbb4b9e7c",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Ground-picking waypoint marker with a testable camera-ray API",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "yasmeen2001234/r3f-Third-person-joysticks",
+      "seed_id": null,
+      "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
+    },
+    {
+      "id": "07e8e021-327b-53ac-b2cd-f391c857d352",
+      "sample_id": "editing-433df876adb3",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Click-to-pick cube with hit marker and readout",
+      "status": "网页生成完成",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "Robpayot/threejs-boilerplate",
+      "seed_id": null,
+      "source_url": "https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c",
+      "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+      "skipped_assets": []
+    },
+    {
+      "id": "33c13190-095d-5e4d-9805-7d80814d0872",
+      "sample_id": "creation-4743b51a9d83",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Depth Luma Reprojection Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-4743b51a9d83/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "huningxin/depthcam_three.js",
+      "seed_id": null,
+      "source_url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "8f7e2c51-cec4-5657-aab7-a12573438cdb",
+      "sample_id": "editing-4a5ff98d6bfc",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Seeded, step-controllable replay for the fire simulation",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "neungkl/fire-simulation",
+      "seed_id": null,
+      "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+    },
+    {
+      "id": "88854d9f-5e35-50fc-a51b-d26d83d52592",
+      "sample_id": "creation-4d278337486c",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Cube-Face Pano Picker",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "avansel/viewer",
+      "seed_id": null,
+      "source_url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
+    },
+    {
+      "id": "0266ba53-1d85-5aab-8c55-1c274c7197a9",
+      "sample_id": "editing-5b1b58f67c3b",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic cube spin animation in VR draggable demo",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "wildy13/three.js",
+      "seed_id": null,
+      "source_url": "https://github.com/wildy13/three.js/tree/972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3"
+    },
+    {
+      "id": "4aca5dea-1aac-5e3f-940a-55ff81f006e7",
+      "sample_id": "editing-61385bc26626",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic golden-angle particle field with live count control",
+      "status": "网页生成完成",
+      "preview_url": "editing-61385bc26626/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "takumifukasawa/threejsSoftParticleDemo",
+      "seed_id": null,
+      "source_url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "01cbfee5-a612-5c8a-b37f-132118106ca7",
+      "sample_id": "editing-6a95d16cb234",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Heightmap terrain grid replacing the single triangle in basic_triangle",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "yomotsu/threejs-examples",
+      "seed_id": null,
+      "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
+    },
+    {
+      "id": "5ac09f68-3a3e-5439-9e2e-09812f27c3e3",
+      "sample_id": "editing-74b1fd0718ca",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Visible Hotspot Hover Marker for panoVR Tour",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "DomonJi/panoVR",
+      "seed_id": null,
+      "source_url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
+    },
+    {
+      "id": "fd1e3fe8-e2b4-532c-babb-4a23a8d23faf",
+      "sample_id": "creation-7af49c13f4d1",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Fizz Can Choreography Bench",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "Jossyboydgenius/Fizziy",
+      "seed_id": null,
+      "source_url": "https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f"
+    },
+    {
+      "id": "c0335347-3875-59fd-9b70-2ca8780e11e7",
+      "sample_id": "editing-7d897f4e2cae",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Click-to-focus planet camera with raycast picking",
+      "status": "网页生成完成",
+      "preview_url": "editing-7d897f4e2cae/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "ankitjha2603/solar-system3D",
+      "seed_id": null,
+      "source_url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "0d15d172-cea7-5f64-9273-3ff57394386d",
+      "sample_id": "creation-7dc6ce0e3b63",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Orbit Cadence Studio",
+      "status": "网页生成完成",
+      "preview_url": "creation-7dc6ce0e3b63/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "dumitrux/solar-system-threejs",
+      "seed_id": null,
+      "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "5040ec5d-e326-5d2f-aafc-7087186825ee",
+      "sample_id": "creation-86c53bbd6efb",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Weapon Inspection Bay",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "muonlineph/webgl-jsonloader",
+      "seed_id": null,
+      "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
+    },
+    {
+      "id": "92487add-119f-53a7-9e35-0a63e7779505",
+      "sample_id": "creation-8b08bff23691",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Third-Person Robot Picking Playground",
+      "status": "网页生成完成",
+      "preview_url": "creation-8b08bff23691/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 70.0,
+        "browser_calls": 67,
+        "end_to_end_Q_vlm": 70.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-11-28-121Z.jpeg",
+              "evidence/page-2026-11-27T19-09-24-545Z.jpeg",
+              "evidence/page-2026-11-27T19-11-09-346Z.jpeg"
+            ],
+            "reason": "Ground, robot, WASD, follow camera, wall, reset, and local procedural presentation are delivered. The wall's 4 m width is applied along Z rather than the specified X span, and click-to-walk arrival is a substantial required-flow failure.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-24-545Z.jpeg",
+              "evidence/page-2026-11-27T19-11-09-346Z.jpeg",
+              "evidence/page-2026-11-27T19-09-11-797Z.jpeg"
+            ],
+            "reason": "Reset, turning, and marker creation work, but the advertised click-to-walk main flow fails to arrive at repeated destinations, even though it turns and marker feedback appears.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-11-28-121Z.jpeg",
+              "evidence/page-2026-11-27T19-10-57-780Z.jpeg"
+            ],
+            "reason": "Ground scale, robot construction and orientation, follow-camera spacing, lighting and depth are coherent. The incorrectly oriented wall causes a local artifact in the intended blocking test, and initial camera height is 2 m rather than 2 m above the 1.15 m chest.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-11-19-078Z.jpeg",
+              "evidence/page-2026-11-27T19-10-25-406Z.jpeg",
+              "evidence/page-2026-11-27T19-11-09-346Z.jpeg"
+            ],
+            "reason": "Repeated turns, resets, click selection and reload remained operable with no script crash; mobile fit is sound. Click-to-walk stalls are a known functional limitation, and the favicon 404 is nonblocking.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-11-28-121Z.jpeg",
+              "evidence/page-2026-11-27T19-10-25-406Z.jpeg"
+            ],
+            "reason": "Composition, typography, color, shadows, and procedural form are coherent and readable on both tested viewports, with only minor mobile HUD crowding and sparse ground cues.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 12
+      },
+      "source": "yasmeen2001234/r3f-Third-person-joysticks",
+      "seed_id": null,
+      "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "36a46e40-769a-5623-b034-6891045b80a0",
+      "sample_id": "creation-8d5a1c9021e4",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Panorama Hotspot Tour",
+      "status": "网页生成完成",
+      "preview_url": "creation-8d5a1c9021e4/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "DomonJi/panoVR",
+      "seed_id": null,
+      "source_url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "d8aa456b-1852-5c8b-b936-b2e3f1e64156",
+      "sample_id": "creation-9301dc1ed531",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Tabletop Grab Bench",
+      "status": "网页生成完成",
+      "preview_url": "creation-9301dc1ed531/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 75.0,
+        "browser_calls": 56,
+        "end_to_end_Q_vlm": 75.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-40-092Z.jpeg",
+              "evidence/page-2026-11-27T19-09-33-801Z.jpeg",
+              "evidence/page-2026-11-27T19-09-23-373Z.jpeg"
+            ],
+            "reason": "The core grab, move, wheel-depth, empty-space, reset, and procedural tabletop flows work, but the explicitly requested highlight does not turn off after release.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-44-414Z.jpeg",
+              "evidence/page-2026-11-27T19-09-16-061Z.jpeg",
+              "evidence/page-2026-11-27T19-10-13-331Z.jpeg",
+              "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+            ],
+            "reason": "Grab, pointer following, wheel depth control, invalid empty-space rejection, repeated reset, and reload all work. The persistent post-release outline makes the final transition and highlight state unreliable, though the overall sequence remains usable.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-01-987Z.jpeg",
+              "evidence/page-2026-11-27T19-09-07-053Z.jpeg",
+              "evidence/page-2026-11-27T19-09-44-157Z.jpeg"
+            ],
+            "reason": "Block shape, tabletop placement, camera perspective, depth scaling, occlusion, and shadows are coherent in desktop views. The narrow viewport crops the subject, a local key-view defect.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+              "evidence/page-2026-11-27T19-09-56-277Z.jpeg",
+              "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+            ],
+            "reason": "App resources load, WebGL is available, repeated drag and reset cycles work, and reload recovers cleanly. Mobile framing is materially cropped, and the favicon 404 is nonblocking.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-34-567Z.jpeg",
+              "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+              "evidence/page-2026-11-27T19-10-13-331Z.jpeg"
+            ],
+            "reason": "The compact instruction, restrained controls, warm tabletop, colored blocks, and soft shadows create a coherent workbench expression. The narrow layout loses composition and the outline state is misleading after drop.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 11
+      },
+      "source": "extraymond/aframe-mouse-dragndrop",
+      "seed_id": null,
+      "source_url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "01d5ffd2-f309-583c-81a1-2bb5b8ff36a6",
+      "sample_id": "creation-9421eef44a94",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Spiral Cue Wall",
+      "status": "网页生成完成",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "pchen66/pchen66.github.io",
+      "seed_id": null,
+      "source_url": "https://github.com/pchen66/pchen66.github.io/tree/ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be",
+      "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+      "skipped_assets": []
+    },
+    {
+      "id": "232aa400-f75d-5bc6-a150-c2bd718f5335",
+      "sample_id": "editing-94b19c610e8f",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Click-to-select furniture picking in the orthographic room scene",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "kwb020312/ChobbyRoom",
+      "seed_id": null,
+      "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
+    },
+    {
+      "id": "f00b4dae-c8b5-5440-97ac-6a439935ae50",
+      "sample_id": "editing-987fa7318b8a",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic seeded diamond-square island with a heightmap stats API",
+      "status": "网页生成完成",
+      "preview_url": "editing-987fa7318b8a/site/shader/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "johnhckuo/Island_Generator",
+      "seed_id": null,
+      "source_url": "https://github.com/johnhckuo/Island_Generator/tree/73aab094244d4ef5f4717f3766c3da4846a0c5be",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "00cf0fd8-c961-5384-9058-a8a98d3d5bf0",
+      "sample_id": "editing-a9ec117f3524",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Offline Depth Fixture and Click-to-Sample for depthcam_three.js",
+      "status": "网页生成完成",
+      "preview_url": "editing-a9ec117f3524/site/index.html?fixture=1",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "huningxin/depthcam_three.js",
+      "seed_id": null,
+      "source_url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "8210606a-4e45-5452-86e7-6e799aa89240",
+      "sample_id": "creation-aa9b09d9a569",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Hotspot Orbit Replay",
+      "status": "网页生成完成",
+      "preview_url": "creation-aa9b09d9a569/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "pinelix74/globe_hotspot",
+      "seed_id": null,
+      "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "10fdae42-ec94-5f28-a355-60b072c5d856",
+      "sample_id": "creation-ab695fcc9d28",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Focus Rail Orrery",
+      "status": "网页生成完成",
+      "preview_url": "creation-ab695fcc9d28/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "ankitjha2603/solar-system3D",
+      "seed_id": null,
+      "source_url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "4257c6c7-539f-5eb8-8383-64e254bb548e",
+      "sample_id": "creation-aee8a3488ccf",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Terrain LOD Flight Recorder",
+      "status": "网页生成完成",
+      "preview_url": "creation-aee8a3488ccf/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "mattrei/aframe-tangram-terrain-component",
+      "seed_id": null,
+      "source_url": "https://github.com/mattrei/aframe-tangram-terrain-component/tree/b9abeccca5db4b371718a9bda4060ab43ad4cc4c",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "dafe264c-35d5-59cc-aac5-03d06d178733",
+      "sample_id": "editing-b1c563b5c8c6",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic path-following animation with an offline fixture and debug API",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "wass08/r3f-sims-online-part-4",
+      "seed_id": null,
+      "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
+    },
+    {
+      "id": "c578fd83-9b5e-53cf-9f93-51c74308a876",
+      "sample_id": "creation-b77da6300213",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Campfire Drift Simulator",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "neungkl/fire-simulation",
+      "seed_id": null,
+      "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+    },
+    {
+      "id": "587ce9dd-7a36-5d73-8290-7d0d7d71fa56",
+      "sample_id": "editing-c119be66629c",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic Bloch State-Transition Animation and Trail",
+      "status": "网页生成完成",
+      "preview_url": "editing-c119be66629c/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "Teddy55Codes/BlochSphere",
+      "seed_id": null,
+      "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "014e043d-4879-5d33-bb2a-4fcd1318709c",
+      "sample_id": "editing-c5183ae1bc83",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Deterministic orbiting probe with a scrubbable animation clock",
+      "status": "网页生成完成",
+      "preview_url": "editing-c5183ae1bc83/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "brunosimon/webgl-black-hole",
+      "seed_id": null,
+      "source_url": "https://github.com/brunosimon/webgl-black-hole/tree/7dcca99dae1346472d77a76f7f4f12b0f68c6512",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "11211feb-a225-51b8-b3f7-df9d142909e3",
+      "sample_id": "creation-c7faab044f89",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Terminator Sweep Globe",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "karimbeyrouti/ThreeJSTSGlobe",
+      "seed_id": null,
+      "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
+    },
+    {
+      "id": "7ff08002-7807-5f4a-98da-04cee0d00813",
+      "sample_id": "creation-d118de08948a",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Bloch Sphere Gate-Sequence Playback",
+      "status": "执行中",
+      "preview_url": null,
+      "preview_kind": null,
+      "author_status": "draft",
+      "grade": null,
+      "source": "Teddy55Codes/BlochSphere",
+      "seed_id": null,
+      "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
+    },
+    {
+      "id": "aba0108e-7e2c-55b6-bb32-49ae84c899a1",
+      "sample_id": "creation-d573f37470f5",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Rally Replay",
+      "status": "网页生成完成",
+      "preview_url": "creation-d573f37470f5/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 91.2,
+        "browser_calls": 53,
+        "end_to_end_Q_vlm": 91.2,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+              "evidence/page-2026-11-27T19-07-10-281Z.jpeg",
+              "evidence/page-2026-11-27T19-07-43-584Z.jpeg",
+              "evidence/page-2026-11-27T19-08-30-938Z.jpeg"
+            ],
+            "reason": "All tested stateful requirements are delivered coherently: the initial paused waypoint loop, Play/Pause, exact Step, cumulative unique hits, wrap reset, visible counter, typed state API, and responsive presentation. The exact mesh dimensions could not be inspected, but they do not break any observed flow.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-07-10-281Z.jpeg",
+              "evidence/page-2026-11-27T19-07-29-009Z.jpeg",
+              "evidence/page-2026-11-27T19-07-43-584Z.jpeg",
+              "evidence/page-2026-11-27T19-08-21-853Z.jpeg"
+            ],
+            "reason": "Play/Pause, Step, keyboard Space/S, repeated stepping, hit-count feedback, wrap recovery, and reload recovery all worked reliably at desktop and mobile sizes.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+              "evidence/page-2026-11-27T19-07-29-009Z.jpeg",
+              "evidence/page-2026-11-27T19-07-35-711Z.jpeg",
+              "evidence/page-2026-11-27T19-08-14-670Z.jpeg"
+            ],
+            "reason": "The arena reads as solid 3D with a coherent paddle, ball, three-brick row, ground grid, depth, occlusion, and shadows. Sampled centers and waypoint path are correct, but the exact brick dimensions are unverified because no runtime mesh scene is exposed.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-08-14-670Z.jpeg",
+              "evidence/page-2026-11-27T19-08-21-853Z.jpeg",
+              "evidence/page-2026-11-27T19-08-30-938Z.jpeg",
+              "evidence/page-2026-11-27T19-08-36-672Z.jpeg"
+            ],
+            "reason": "The page remained usable through live playback, repeated stepping, loop wrap, keyboard use, viewport changes, and reload. Both layouts were unobstructed, with no console errors, warnings, or failed resource requests.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+              "evidence/page-2026-11-27T19-07-35-711Z.jpeg",
+              "evidence/page-2026-11-27T19-08-14-670Z.jpeg"
+            ],
+            "reason": "The purpose-built dark court, strong focal paddle and ball, color-coded bricks, restrained HUD, and clear live/paused feedback form a consistent and purposeful replay presentation.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 12
+      },
+      "source": "ZentiNext/GameProject",
+      "seed_id": null,
+      "source_url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "3ad522a9-94aa-57d1-b77b-22322aeb90d2",
+      "sample_id": "creation-db3445b1749d",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Grid Path Replay Studio",
+      "status": "网页生成完成",
+      "preview_url": "creation-db3445b1749d/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "wass08/r3f-sims-online-part-4",
+      "seed_id": null,
+      "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "4e7f7e3b-f43b-5719-83c7-9271139d431e",
+      "sample_id": "editing-e08eb7fd85d5",
+      "cohort": "github",
+      "task_type": "editing",
+      "title": "Add deterministic raycast picking and selection to the Spark R3F scene",
+      "status": "网页生成完成",
+      "preview_url": "editing-e08eb7fd85d5/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": null,
+      "source": "forge-gfx/forge-react-r3f",
+      "seed_id": null,
+      "source_url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    },
+    {
+      "id": "6e44ad73-bb54-5c77-9a51-14ffc046df02",
+      "sample_id": "creation-e1da0f9097d8",
+      "cohort": "github",
+      "task_type": "creation",
+      "title": "Pocket Planet Picker",
+      "status": "网页生成完成",
+      "preview_url": "creation-e1da0f9097d8/site/index.html",
+      "preview_kind": "static_candidate",
+      "author_status": "draft",
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 100.0,
+        "browser_calls": 58,
+        "end_to_end_Q_vlm": 100.0,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-52-224Z.jpeg",
+              "evidence/page-2026-11-27T19-10-16-089Z.jpeg",
+              "evidence/page-2026-11-27T19-10-46-139Z.jpeg"
+            ],
+            "reason": "All stated requirements were delivered: procedural glowing Sun with five planets, starting overview camera, constant-distance drag orbit, wheel zoom, exact-name status with obvious highlight, eased focus with following orbit target, and empty-space reset to overview.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-10-23-599Z.jpeg",
+              "evidence/page-2026-11-27T19-11-20-528Z.jpeg",
+              "evidence/page-2026-11-27T19-10-46-139Z.jpeg"
+            ],
+            "reason": "Orbit, zoom, canvas click selection, panel buttons, keyboard activation, repeat selection and empty-space recovery all worked reliably and naturally, with clear status and highlight feedback.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-10-03-285Z.jpeg",
+              "evidence/page-2026-11-27T19-10-08-175Z.jpeg",
+              "evidence/page-2026-11-27T19-10-23-599Z.jpeg"
+            ],
+            "reason": "Shapes, sizes, spacing, plane alignment, occlusion, perspective and lighting are coherent across overview, oblique, zoomed and focused views; planet selection correctly re-centers the spatial target.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-10-52-023Z.jpeg",
+              "evidence/page-2026-11-27T19-11-03-526Z.jpeg",
+              "evidence/page-2026-11-27T19-11-27-090Z.jpeg"
+            ],
+            "reason": "All standard and repeat flows, both viewport sizes and reload loaded and operated reliably; only a nonblocking favicon 404 appeared in diagnostics.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-09-52-224Z.jpeg",
+              "evidence/page-2026-11-27T19-11-27-090Z.jpeg",
+              "evidence/page-2026-11-27T19-11-12-354Z.jpeg"
+            ],
+            "reason": "Coherent, purposeful presentation: dark starfield, warm emissive Sun, restrained orbit rings, consistent material palette, legible typography and panel, and selection highlights that clearly improve state understanding.",
+            "score": 4
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 15
+      },
+      "source": "ANONYMOUS-U7P4L/BEST",
+      "seed_id": null,
+      "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
+      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "skipped_assets": []
+    }
+  ]
+}

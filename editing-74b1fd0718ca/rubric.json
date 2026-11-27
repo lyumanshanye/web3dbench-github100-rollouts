@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "editing-74b1fd0718ca",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "It should sit at the exact 3D hit point and face the camera",
+      "action": "Move the pointer over a known hotspot plane and inspect the hover marker mesh and window.getHotspotHoverState().",
+      "expected": "A visible ring mesh is present at the raycast hit point, its position matches the reported point within 0.01 world units, and its normal satisfies dot(normal, normalize(camera.position - marker.position)) > 0.99. (Tolerance: position within 0.01 world units; dot(normal, normalize(camera.position - marker.position)) > 0.99)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "disappears when I'm not over one",
+      "action": "Move the pointer off all hotspot planes and inspect the hover marker and window.getHotspotHoverState().",
+      "expected": "The hover state reports hovering false and the ring mesh is hidden or removed from the visible scene. (Tolerance: qualitative: hovering false and ring not visible)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking a hotspot should still take me to its linked room; clicking empty space should do nothing.",
+      "action": "Click a hotspot plane, then click empty space, and read currentScene from window.getHotspotHoverState().",
+      "expected": "The hotspot click changes currentScene to the hotspot's sceneIndex; the empty-space click leaves currentScene unchanged. (Tolerance: exact scene index; no change on empty click)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Please keep the existing drag-to-look, wheel zoom, and gentle auto-pan working.",
+      "action": "Drag the view, use the mouse wheel, and leave the view idle; observe camera lon/lat/fov and auto-pan.",
+      "expected": "Dragging changes lon/lat, the wheel changes fov, and idle auto-pan continues to adjust lon. (Tolerance: qualitative: controls respond and auto-pan continues)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "expose a tiny window.getHotspotHoverState() that returns {hovering, sceneIndex, point, currentScene}",
+      "action": "Call window.getHotspotHoverState() while hovering and while not hovering.",
+      "expected": "The function returns an object with hovering, sceneIndex, point, and currentScene; point is the world-space hit position when hovering and null otherwise; sceneIndex is the hovered hotspot's linked scene index when hovering and null otherwise. (Tolerance: exact field names and types; point within 0.01 of raycast hit)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getHotspotHoverState",
+      "signature": "window.getHotspotHoverState()",
+      "description": "Returns {hovering, sceneIndex, point, currentScene}; point is the world-space raycast hit position when hovering, otherwise null; sceneIndex is the hovered hotspot's linked scene index when hovering, otherwise null.",
+      "returns": "Object"
+    }
+  ]
+}

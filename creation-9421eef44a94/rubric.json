@@ -1,0 +1,110 @@
+{
+  "version": "3.0",
+  "task": "creation-9421eef44a94",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Tile i (0..23) is a 1.6 m x 2.4 m plane, centered at radius R=12 m, angle θ_i = i * 15° (π/12 rad), and height y_i = 1.0 + 0.22*i m.",
+      "action": "Call window.setTick(0), then inspect the live scene graph; count meshes whose geometry is a 1.6 x 2.4 plane and read tile 0 and tile 23 world positions.",
+      "expected": "Exactly 24 tiles; tile 0 center is (0, 1.00, 12.00) m and tile 23 center is approximately (-3.106, 6.06, 11.591) m. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "its plane normal must point inward toward the Y axis, so set rotation.y = θ_i + π.",
+      "action": "Call window.setTick(0), then read tile 0 and tile 6 rotation.y and transform their local +Z normal into world space; compare with the inward radial direction at each tile.",
+      "expected": "Tile 0 rotation.y = π and normal ≈ (0,0,-1); tile 6 rotation.y = 3π/2 and normal ≈ (-1,0,0), both pointing toward the Y axis. (Tolerance: ±0.01 rad and ±0.01 unit)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "for s_i <= t <= s_i+12, scale = 1.0 + 0.25 * sin(π * (t - s_i)/12).",
+      "action": "Call window.setTick(6) and read scales[0]; call window.setTick(54) and read scales[12]; call window.setTick(0) and read all 24 entries from window.getState().",
+      "expected": "At tick 6 tile 0 scale = 1.25; at tick 54 tile 12 scale = 1.25; at tick 0 all 24 scales = 1.0. (Tolerance: ±0.001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "The wall group also rotates about Y by yaw(t) = 0.02 * t radians.",
+      "action": "Call window.setTick(50) and read wallGroup.rotation.y.",
+      "expected": "wallGroup.rotation.y = 1.0 rad. (Tolerance: ±0.001 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking a tile with the pointer must raycast-select it, outline it (e.g., emissive color), and show its index and current tick in a HUD.",
+      "action": "Call window.setTick(0), project the world point (0, 1.8, 12) (tile 0 local (0, 0.8, 0)) to screen coordinates, dispatch a pointer click there, then read selectedTile, the selected tile's material/outline state, and HUD text.",
+      "expected": "selectedTile = 0; the selected tile's material or outline state changes; HUD contains the selected index 0 and current tick 0.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose `window.setTick(tick)` to set the timeline to a clamped integer tick and update all transforms immediately, and `window.getState()` returning `{ tick, selectedTile, camera: [x,y,z], scales: [24 numbers in tile-index order] }`.",
+      "action": "Call window.setTick(200), window.setTick(-5), and window.getState(); inspect returned tick, camera, and scales array.",
+      "expected": "setTick(200) clamps to 120; setTick(-5) clamps to 0; getState returns tick 0, camera [0,4,18], and exactly 24 numeric scales. (Tolerance: exact for tick and array length; ±0.001 for camera)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setTick",
+      "signature": "window.setTick(tick)",
+      "description": "Set the deterministic timeline to a clamped integer tick and immediately update all tile scales and wall rotation."
+    },
+    {
+      "name": "getState",
+      "signature": "window.getState()",
+      "description": "Return the current timeline tick, selected tile, camera position, and 24 tile scales in tile-index order.",
+      "returns": "{ tick: number, selectedTile: number|null, camera: [number, number, number], scales: number[] }"
+    }
+  ]
+}

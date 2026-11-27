@@ -1,0 +1,15 @@
+{
+  "id": "796badca-4841-511e-851e-efa781db6fe4",
+  "sample_id": "creation-da2b9cbeabcd",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Pedestal Peek Gallery",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "arnaudrocca/three-js-starter-kit",
+  "seed_id": null,
+  "source_url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+}

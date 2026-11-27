@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b131c" />
+    <link rel="icon" href="data:," />
+    <title>Wellbore Depth Playback Console</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-0863d3fb236c/site/assets/index-CNAfveAz.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-0863d3fb236c/site/assets/index-BCLDjMbx.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="3D wellbore trajectory view"></div>
+
+      <aside class="hud" aria-label="Playback controls">
+        <header class="hud-header">
+          <p class="eyebrow"><span class="status-dot"></span> Trajectory replay</p>
+          <h1>Wellbore<br />Depth Playback</h1>
+          <p class="subtitle">Measured depth <span class="mono">1200–1800 m</span></p>
+        </header>
+
+        <div class="readout" aria-live="polite">
+          <span class="readout-label">Tool position</span>
+          <output id="md-readout" for="md-slider">MD: 1200.0 m</output>
+        </div>
+
+        <div class="controls">
+          <button id="play-button" class="button button-primary" type="button" aria-pressed="false">
+            <span id="play-icon" class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">Play</span>
+          </button>
+          <button id="reset-button" class="button button-secondary" type="button">Reset</button>
+        </div>
+
+        <label class="slider-label" for="md-slider">
+          <span>MD</span>
+          <span class="mono">1200 m</span>
+          <span class="mono">1800 m</span>
+        </label>
+        <input id="md-slider" type="range" min="1200" max="1800" step="1" value="1200" />
+      </aside>
+
+      <div class="scene-legend" aria-hidden="true">
+        <span><i class="legend-line"></i>Wellbore</span>
+        <span><i class="legend-marker"></i>Tool</span>
+        <span class="hint">Drag to orbit · Scroll to zoom</span>
+      </div>
+    </main>
+  </body>
+</html>

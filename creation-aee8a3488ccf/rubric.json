@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "creation-aee8a3488ccf",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a single terrain mesh named `terrain` spanning x,z in [-20, 20] m with 64x64 segments (65x65 vertices).",
+      "action": "Inspect the scene graph and terrain geometry; read the vertex count and the y coordinate of the vertex nearest (0,0).",
+      "expected": "One mesh named `terrain`; 4225 vertices; y at (0,0) is 0.800 +/- 0.01 m. (Tolerance: +/-0.01 m; vertex count exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Choose LOD 1 when the camera's distance to the origin is less than 30 m; otherwise choose LOD 2.",
+      "action": "Call window.setFrame(0), setFrame(4), setFrame(8), and setFrame(12); read state.lod and the geometry drawRange.",
+      "expected": "state.lod is 2 at t=0 and t=12; state.lod is 1 at t=4 and t=8; geometry.drawRange start/count match the selected LOD range. (Tolerance: exact LOD; drawRange exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Place a fixed beacon sphere named `beacon` of radius 0.6 m at map coordinate u=0.25, v=0.75, where x = -20 + 40u and z = -20 + 40v.",
+      "action": "Inspect the beacon mesh position at t=0, t=4, and t=8.",
+      "expected": "Beacon center is (-10, 0.095, 10) +/- 0.02 m at all sampled times; radius is 0.6 m. (Tolerance: +/-0.02 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Use linear interpolation between these keyframes: t=0 s position (0, 18, 28); t=4 s (18, 12, 18); t=8 s (0, 10, -28); t=12 s returns to t=0.",
+      "action": "Call window.setFrame(2) and read state.camera.",
+      "expected": "state.camera is [9, 15, 23] +/- 0.05 m. (Tolerance: +/-0.05 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add a HUD element with id `hud` that shows the current time to one decimal place, the active LOD number, and the camera distance to the origin to one decimal place.",
+      "action": "Call window.setFrame(4) and inspect the HUD text.",
+      "expected": "HUD contains time '4.0', LOD '1', and distance '28.1' to one decimal place. (Tolerance: exact substrings; distance +/-0.1)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose `window.setFrame(t)` and `window.getState()`.",
+      "action": "Call window.setFrame(5) and window.getState(); verify return shape and clamping with setFrame(99).",
+      "expected": "setFrame(5) returns object with time 5, lod 1, camera [13.5, 11.5, 6.5], distance 18.888; setFrame(99) clamps to time 12, lod 2, camera [0, 18, 28], distance 33.287. (Tolerance: exact keys; numeric +/-0.01)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Reset must call `setFrame(0)`.",
+      "action": "Call window.setFrame(7), then click the reset button and read state.",
+      "expected": "After reset, state.time is 0, state.lod is 2, state.camera is [0,18,28], state.distance is 33.287, and beacon position is unchanged. (Tolerance: exact time/lod; positions +/-0.05; distance +/-0.01)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setFrame",
+      "signature": "setFrame(t: number): object",
+      "description": "Clamps t to [0,12], pauses playback, updates camera, LOD, beacon, and HUD, and returns the same state object as getState().",
+      "returns": "{time, lod, camera:[x,y,z], distance, beacon:[x,y,z]}"
+    },
+    {
+      "name": "getState",
+      "signature": "getState(): object",
+      "description": "Returns the current deterministic state with numbers rounded to three decimals.",
+      "returns": "{time, lod, camera:[x,y,z], distance, beacon:[x,y,z]}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "1ecfff76-cd3c-5ab7-831a-61157902a70f",
+  "sample_id": "creation-8ae370aa2fc7",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Dolly Zoom Calibration Bench",
+  "status": "网页生成完成",
+  "preview_url": "creation-8ae370aa2fc7/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "rock-biter/vertigo-effect-01",
+  "seed_id": null,
+  "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

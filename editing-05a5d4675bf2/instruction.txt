@@ -1,0 +1,15 @@
+Edit the existing canvas-sketch solar-system demo in `sketch.js`. Preserve the current scene, textures, OrbitControls, and per-frame animation. Add deterministic pointer picking and camera focus.
+
+1. **Body registry.** Assign `userData.bodyId` to each rendered body mesh using these exact IDs: `sun`, `mercury`, `venus`, `earth`, `moon`, `mars`, `jupiter`, and maintain a lookup from bodyId to mesh. The Moon is nested under Earth; use its world position for focus. The Moon's local offset is `(1.4, 0.4, 0)`, so focus must use its world position, not that local offset. Do not include Saturn in the pickable set because `saturnGroup` is not added to the scene in the baseline.
+
+2. **Click picking.** On `pointerdown` on the canvas (`context.canvas`), record the client position. On `pointerup`, if the pointer moved no more than 4 CSS pixels, convert the release position to normalized device coordinates using the canvas bounding rect and raycast with `THREE.Raycaster` against the pickable meshes (recursive `true`). If the first intersection's object has a `bodyId`, set `selectedBodyId` to that ID; otherwise set it to `null`. Do not pick on drags larger than 4 pixels.
+
+3. **Camera focus.** When a body is selected, disable OrbitControls (`controls.enabled = false`) and linearly animate the camera over 0.6 seconds to `bodyWorld + normalize(camera.position - bodyWorld) * 8`, using the camera position and body world position captured at selection time. During the transition, call `camera.lookAt(bodyWorld)`. After the transition, set `controls.target.copy(bodyWorld)` and re-enable OrbitControls (`controls.enabled = true`). If the camera is exactly at `bodyWorld`, use direction `(0, 0, 1)`.
+
+4. **Reset.** Pressing `Escape` clears `selectedBodyId` and linearly animates the camera back to `(21, 2, -100)` with target `(0, 0, 0)` over 0.6 seconds, then re-enables OrbitControls.
+
+5. **State logging.** Expose `window.getPickState()` returning `{ selectedBodyId, camera: [x,y,z], target: [x,y,z], bodyWorld: [x,y,z] | null, pickableBodyIds: string[], bodies: { [id]: [x,y,z] } }`, where `bodyWorld` is the focus target captured at selection time, or `null` when no body is selected, and `bodies` maps each pickable ID to its live world position. Also expose `window.getBodyScreenPosition(bodyId)` returning `[x, y]` in CSS pixels relative to the canvas, or `null` if the ID is not pickable. These functions must read live scene state.
+
+6. **Preserve animation.** Do not remove or pause the existing per-body rotation updates in `render({ time })`; picking and camera transitions must not stop the render loop. The Moon's world position must continue to change by more than 0.01 in at least one component over a 0.5 second interval as `moonGroup.rotation.y` advances.
+
+For verification, camera distance is checked with ±0.2 tolerance and target components with ±0.01; reset camera with ±0.1 and target with ±0.01; Moon world position with ±0.1; animation change must exceed 0.01.

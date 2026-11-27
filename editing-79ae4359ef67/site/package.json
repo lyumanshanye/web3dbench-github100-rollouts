@@ -1,0 +1,9 @@
+{
+  "name": "metaball-simulation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three.js metaball simulation with a deterministic fixed-step timeline",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

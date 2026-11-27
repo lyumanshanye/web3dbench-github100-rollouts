@@ -1,0 +1,17 @@
+{
+  "id": "0d15d172-cea7-5f64-9273-3ff57394386d",
+  "sample_id": "creation-7dc6ce0e3b63",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Orbit Cadence Studio",
+  "status": "网页生成完成",
+  "preview_url": "creation-7dc6ce0e3b63/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "dumitrux/solar-system-threejs",
+  "seed_id": null,
+  "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,9 @@
+I've been using this fire sim to demo for my graphics class, but every restart gives a different show and I can't reproduce anything. Two things would fix it for me.
+
+First, a Seed box in the GUI (default 1). Every random choice the sim makes — flame size, spawn offset, particle directions, whatever — should come from a generator seeded with that number, so the same seed always replays the same fire. The restart button should re-seed it too.
+
+Second, a Paused checkbox and a Step button. While paused the fire should freeze and nothing should advance on its own. Each Step should push exactly 1000/60 ms through the same update path the animation loop uses, so TimeScale still applies. As a sanity check, 60 Steps at TimeScale 1 should match 30 Steps at TimeScale 2.
+
+Also give me window.log_stat() so I can check from the console: it should return { seed, aliveCount, flames } where flames is up to the first three flames in spawn order as {x,y,z} world positions rounded to 3 decimals.
+
+Please keep the look, the GUI colours, the orbit camera and the restart button working like they do now. You can edit the TypeScript and rebuild, or patch the bundle directly — as long as index.html runs it.

@@ -1,0 +1,17 @@
+{
+  "id": "20e0f1f1-86c6-557c-89b1-59b4f3bd0e55",
+  "sample_id": "editing-f1fdebc6787a",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Pick Lab control-vertex picking and camera framing",
+  "status": "网页生成完成",
+  "preview_url": "editing-f1fdebc6787a/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "wadetb/subd",
+  "seed_id": null,
+  "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,77 @@
+{
+  "id": "182c5c41-9c19-5ba0-b778-9282181bb6cb",
+  "sample_id": "creation-02090673a10f",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Wireframe Spin Gallery",
+  "status": "网页生成完成",
+  "preview_url": "creation-02090673a10f/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 93.8,
+    "browser_calls": 51,
+    "end_to_end_Q_vlm": 93.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-18-828Z.jpeg",
+          "evidence/page-2026-11-27T19-09-36-040Z.jpeg"
+        ],
+        "reason": "Core flows work (one-at-a-time wireframe shapes, Box default, live degree readout, Pause/Resume, per-shape angle memory, local procedural assets), but a specific stated requirement is missed: spin is ~20°/s instead of ~90°/s (one turn per 4s), directly contradicting the UI's own caption.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-16-497Z.jpeg",
+          "evidence/page-2026-11-27T19-10-04-126Z.jpeg",
+          "evidence/page-2026-11-27T19-09-51-098Z.jpeg"
+        ],
+        "reason": "All advertised controls behave reliably through repeated sequences: shape switching, Pause/Resume with label/state feedback, per-shape angle persistence, resume from stored angles, reload resetting to Box, and visible keyboard focus. Transitions are immediate and state is legible.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-49-906Z.jpeg",
+          "evidence/page-2026-11-27T19-09-36-040Z.jpeg",
+          "evidence/page-2026-11-27T19-09-41-983Z.jpeg"
+        ],
+        "reason": "Shapes, spatial relations, perspective depth, occlusion and wireframe rendering consistently serve the task across box, sphere and cylinder views; the oblique camera and wireframe lattice read correctly with no geometry defects observed.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-56-236Z.jpeg",
+          "evidence/page-2026-11-27T19-10-22-412Z.jpeg",
+          "evidence/page-2026-11-27T19-09-45-803Z.jpeg"
+        ],
+        "reason": "All standard and repeat checks were stable: repeated shape switches, multiple pause/resume, resize during pause, reload, desktop and mobile layouts; all resources local with 0 console errors/warnings. No freezes or layout failures observed.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-18-828Z.jpeg",
+          "evidence/page-2026-11-27T19-09-16-497Z.jpeg",
+          "evidence/page-2026-11-27T19-09-45-803Z.jpeg"
+        ],
+        "reason": "Purposeful, cohesive design: warm wireframe on dark speckled ground with glow, strong serif hierarchy, a compact control card with accent highlighting selected tab and readout, and consistent state cues (selected outline, Resume accent, numbered counter). Purposeful state transitions improve understanding.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
+  "source": "okode/ionic-threejs",
+  "seed_id": null,
+  "source_url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "587ce9dd-7a36-5d73-8290-7d0d7d71fa56",
+  "sample_id": "editing-c119be66629c",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Deterministic Bloch State-Transition Animation and Trail",
+  "status": "网页生成完成",
+  "preview_url": "editing-c119be66629c/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "Teddy55Codes/BlochSphere",
+  "seed_id": null,
+  "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

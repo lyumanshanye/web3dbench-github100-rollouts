@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "creation-d118de08948a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a red arrow for the qubit state that starts pointing straight up at |0⟩",
+      "action": "Load the page, wait for the first rendered frame, and call window.log_state().",
+      "expected": "Returns [0, 1, 0] within tolerance, and the red state arrow is aligned with the +Y pole labelled |0⟩.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "so H on |0⟩ should swing the arrow over to +X",
+      "action": "Type H into the gate-list text box, press play, wait for playback to finish, then call window.log_state(); also sample the arrow direction across several frames during playback.",
+      "expected": "Returns [1, 0, 0] within tolerance, and the arrow direction changes across multiple intermediate orientations rather than in a single jump.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "a following T, which rotates about the |0⟩ axis (+Y), should carry it to [0.7071, 0, 0.7071]",
+      "action": "Set the gate list to H then T, play to completion, and call window.log_state().",
+      "expected": "Returns approximately [0.7071, 0, 0.7071]: x and z both near 0.7071 and y near 0. (Tolerance: ±0.02 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "I should be able to pause, step one gate at a time, and reset back to the beginning of the list; when stepping, let the one-gate animation finish before reading the state",
+      "action": "With the list H, T: press play, press pause mid-animation and sample log_state() twice 0.5 s apart; then press reset, press step once, wait for the step animation to settle, and sample log_state().",
+      "expected": "The two paused samples are identical; one step from the reset state, after the step animation settles, yields [1, 0, 0]; reset alone returns [0, 1, 0]. (Tolerance: paused samples identical to 1e-9; step and reset ±0.02 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Everything local, no network calls, and the same gate list must always land on the same final state",
+      "action": "Record network requests during load and playback, then play the list H, T twice from reset and compare the two final log_state() results.",
+      "expected": "No requests to external origins after the initial local page load, and both replays end at the same Bloch vector. (Tolerance: final vectors identical to 1e-9)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_state",
+      "signature": "window.log_state()",
+      "description": "Returns the current qubit state as a Bloch vector so the evaluator can check orientation without inspecting pixels.",
+      "returns": "Array of three numbers [x, y, z], the current Bloch vector on the unit sphere"
+    }
+  ]
+}

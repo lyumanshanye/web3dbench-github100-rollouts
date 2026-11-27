@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-b77da6300213",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Make a fire out of about two dozen glowing flame blobs that flicker and rise, plus a bunch of embers drifting upward.",
+      "action": "Load the page and inspect the live Three.js scene graph for flame-blob meshes and an ember particle system.",
+      "expected": "At least 20 distinct flame-blob meshes are present in a fire group, and a separate ember particle system (Points or equivalent) is visible.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "glowing flame blobs that flicker and rise",
+      "action": "Record the world-space Y positions of several flame blobs, wait about one second of animation, and compare.",
+      "expected": "Flame blobs move upward on average and show non-uniform flicker rather than a single rigid translation.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "wind should make the flames and embers lean and drift sideways, and heat should make the flames taller and brighter",
+      "action": "Set wind to a positive value then a negative value and observe horizontal lean/drift; set heat low then high and observe flame height and brightness.",
+      "expected": "Lean/drift direction follows the sign of the wind control, and higher heat increases flame height and brightness.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "When I pause, everything should freeze; restart should put the fire back to how it started.",
+      "action": "Click pause, record flame positions, wait, and compare; then click restart and inspect the fire state.",
+      "expected": "Paused scene shows no meaningful position change; restart returns flame count, positions, and animation phase to the initial state.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Keep it all local—no images, models, or network calls.",
+      "action": "Monitor browser network activity while loading and interacting with the page.",
+      "expected": "No external image, model, or network requests are made; all geometry and data are local.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

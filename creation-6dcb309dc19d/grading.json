@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 64,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+        "evidence/page-2026-11-27T19-06-26-822Z.jpeg",
+        "evidence/page-2026-11-27T19-08-49-103Z.jpeg",
+        "evidence/page-2026-11-27T19-07-27-597Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered and verified: capsule on flat ground with five colored pillars, WASD/arrow camera-relative movement, smooth follow camera, clamped drag orbit, pillar highlight with status and ground-clear, and R reset. Single-page and purely local resources support offline running.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-06-26-822Z.jpeg",
+        "evidence/page-2026-11-27T19-06-31-222Z.jpeg",
+        "evidence/page-2026-11-27T19-08-09-152Z.jpeg",
+        "evidence/page-2026-11-27T19-08-23-549Z.jpeg"
+      ],
+      "reason": "Discoverable HUD legend, responsive key highlighting, immediate status feedback for selection and reset, and reliable repeat/recovery flows (second selection, ground clear, double orbit, reset) on desktop and mobile.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-06-43-720Z.jpeg",
+        "evidence/page-2026-11-27T19-07-05-901Z.jpeg",
+        "evidence/page-2026-11-27T19-07-23-488Z.jpeg",
+        "evidence/page-2026-11-27T19-08-19-774Z.jpeg"
+      ],
+      "reason": "Geometry, scale and depth are consistently coherent: capsule proportions, tapered pillar bases/capitals, ground shadows, occlusion when the camera swings low on mobile, and parallax across four viewpoints. Camera stays above ground at both pitch clamps.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+        "evidence/page-2026-11-27T19-08-56-002Z.jpeg",
+        "evidence/page-2026-11-27T19-09-02-898Z.jpeg"
+      ],
+      "reason": "Two clean reloads, 0 console errors/warnings, all local assets 200, no freezes across repeated movement, orbit, selection and reset cycles at both viewports.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-06-18-811Z.jpeg",
+        "evidence/page-2026-11-27T19-08-19-774Z.jpeg",
+        "evidence/page-2026-11-27T19-09-02-898Z.jpeg"
+      ],
+      "reason": "Coherent low-poly pastel style with clear hierarchy and legible status text. Minor imperfection: on mobile, no pillar is visible in the default framing (only after orbiting), and distant grass tufts render large at extreme low-angle views, slightly weakening composition.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

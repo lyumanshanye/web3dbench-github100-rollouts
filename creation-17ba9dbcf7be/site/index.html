@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/web3dbench-github100-rollouts/creation-17ba9dbcf7be/site/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal Globe</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-17ba9dbcf7be/site/assets/index-BmGVlP5O.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-17ba9dbcf7be/site/assets/index-BVhbV4pP.css">
+  </head>
+  <body>
+    <canvas id="globe-canvas" aria-label="3D globe showing animated case counts by city"></canvas>
+    <div id="loading">Building globe…</div>
+
+    <header class="masthead">
+      <p class="eyebrow"><span class="live-dot"></span> Case activity</p>
+      <h1>Signal Globe</h1>
+      <p class="subtitle">Four days of reported cases at five cities</p>
+    </header>
+
+    <aside class="legend" aria-label="City legend">
+      <p class="legend-title">Cities</p>
+      <div id="city-legend"></div>
+    </aside>
+
+    <section class="panel" aria-label="Playback controls">
+      <div class="day-display">
+        <div>
+          <p class="panel-label">Showing</p>
+          <p class="day-number">Day <span id="day-current">0</span></p>
+        </div>
+        <p class="day-date" id="day-date">Day 1 of 4</p>
+      </div>
+
+      <div class="timeline">
+        <input id="day-slider" type="range" min="0" max="3" step="1" value="0" aria-label="Day" />
+        <div class="tick-labels" aria-hidden="true">
+          <span>D0</span><span>D1</span><span>D2</span><span>D3</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="play-toggle" type="button" class="primary" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+          <span id="play-label">Play</span>
+        </button>
+        <button id="reset" type="button" class="secondary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7M5 3v7h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Reset
+        </button>
+      </div>
+
+      <div class="status-line">
+        <span id="playback-status">Paused</span>
+        <span>1 second per day</span>
+      </div>
+    </section>
+
+    <p class="hint">Drag to orbit · Scroll to zoom</p>
+  </body>
+</html>

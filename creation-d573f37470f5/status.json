@@ -1,0 +1,82 @@
+{
+  "id": "aba0108e-7e2c-55b6-bb32-49ae84c899a1",
+  "sample_id": "creation-d573f37470f5",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Rally Replay",
+  "status": "网页生成完成",
+  "preview_url": "creation-d573f37470f5/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 91.2,
+    "browser_calls": 53,
+    "end_to_end_Q_vlm": 91.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+          "evidence/page-2026-11-27T19-07-10-281Z.jpeg",
+          "evidence/page-2026-11-27T19-07-43-584Z.jpeg",
+          "evidence/page-2026-11-27T19-08-30-938Z.jpeg"
+        ],
+        "reason": "All tested stateful requirements are delivered coherently: the initial paused waypoint loop, Play/Pause, exact Step, cumulative unique hits, wrap reset, visible counter, typed state API, and responsive presentation. The exact mesh dimensions could not be inspected, but they do not break any observed flow.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-07-10-281Z.jpeg",
+          "evidence/page-2026-11-27T19-07-29-009Z.jpeg",
+          "evidence/page-2026-11-27T19-07-43-584Z.jpeg",
+          "evidence/page-2026-11-27T19-08-21-853Z.jpeg"
+        ],
+        "reason": "Play/Pause, Step, keyboard Space/S, repeated stepping, hit-count feedback, wrap recovery, and reload recovery all worked reliably at desktop and mobile sizes.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+          "evidence/page-2026-11-27T19-07-29-009Z.jpeg",
+          "evidence/page-2026-11-27T19-07-35-711Z.jpeg",
+          "evidence/page-2026-11-27T19-08-14-670Z.jpeg"
+        ],
+        "reason": "The arena reads as solid 3D with a coherent paddle, ball, three-brick row, ground grid, depth, occlusion, and shadows. Sampled centers and waypoint path are correct, but the exact brick dimensions are unverified because no runtime mesh scene is exposed.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-14-670Z.jpeg",
+          "evidence/page-2026-11-27T19-08-21-853Z.jpeg",
+          "evidence/page-2026-11-27T19-08-30-938Z.jpeg",
+          "evidence/page-2026-11-27T19-08-36-672Z.jpeg"
+        ],
+        "reason": "The page remained usable through live playback, repeated stepping, loop wrap, keyboard use, viewport changes, and reload. Both layouts were unobstructed, with no console errors, warnings, or failed resource requests.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-51-752Z.jpeg",
+          "evidence/page-2026-11-27T19-07-35-711Z.jpeg",
+          "evidence/page-2026-11-27T19-08-14-670Z.jpeg"
+        ],
+        "reason": "The purpose-built dark court, strong focal paddle and ball, color-coded bricks, restrained HUD, and clear live/paused feedback form a consistent and purposeful replay presentation.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
+  "source": "ZentiNext/GameProject",
+  "seed_id": null,
+  "source_url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

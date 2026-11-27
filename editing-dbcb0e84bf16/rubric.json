@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "editing-dbcb0e84bf16",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Use `GRID = 8` cells per axis, so `COUNT = 512` instances, and `SPACING = 40`.",
+      "action": "Read window.instancedMesh.geometry.attributes.translation.array and check the instance count plus the translations of instances 0, 1, 8, 64 and 511.",
+      "expected": "count is 512; i=0 -> (-140,-140,-140), i=1 -> (-100,-140,-140), i=8 -> (-140,-100,-140), i=64 -> (-140,-140,-100), i=511 -> (140,140,140). (Tolerance: absolute error <= 1e-4 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Instance 0 must be the identity quaternion `(0, 0, 0, 1)`.",
+      "action": "Read window.instancedMesh.geometry.attributes.rotation.array and check the quaternions of instances 0, 128, 256 and 384.",
+      "expected": "i=0 -> (0,0,0,1); i=128 -> (0,0.7071068,0,0.7071068); i=256 -> (0,1,0,0); i=384 -> (0,0.7071068,0,-0.7071068). (Tolerance: absolute error <= 1e-4 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "the values cycle 1.0, 1.25, 1.5, 1.75",
+      "action": "Read window.instancedMesh.geometry.attributes.scale.array for instances 0 through 7 and confirm each instance's three components are equal.",
+      "expected": "scales for i=0..7 are 1.0, 1.25, 1.5, 1.75, 1.0, 1.25, 1.5, 1.75 with x == y == z for every instance. (Tolerance: absolute error <= 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`camera.position.set(0, 0, 520)` and `controls.target.set(0, 0, 0)`",
+      "action": "Read camera.position and controls.target from the live page after the first rendered frame.",
+      "expected": "camera.position is (0,0,520) and controls.target is (0,0,0). (Tolerance: absolute error <= 1e-3 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add a `time` uniform (float, seconds elapsed since page load, starting at 0 and monotonically increasing)",
+      "action": "Sample window.instancedMesh.material.uniforms.time.value right after load and again after roughly 600 ms of animation frames.",
+      "expected": "the uniform exists, the first sample is a finite number in [0, 1), and the second sample is strictly greater than the first. (Tolerance: second sample minus first sample in [0.3, 1.5] seconds)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "add `window.log_stat()` that returns `{ count, grid, spacing, bboxMin, bboxMax, time }`",
+      "action": "Call window.log_stat() and inspect the returned object's fields.",
+      "expected": "count === 512, grid === 8, spacing === 40, bboxMin = [-140,-140,-140], bboxMax = [140,140,140], and time is a finite number >= 0. (Tolerance: bbox components exact within 1e-4; time >= 0)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a plain object { count, grid, spacing, bboxMin, bboxMax, time } describing the current instanced lattice: instance count, cells per axis, lattice spacing, the [x, y, z] axis-aligned bounds of the instance translations, and the current value of the time uniform.",
+      "returns": "object"
+    }
+  ]
+}

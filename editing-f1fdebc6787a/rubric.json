@@ -1,0 +1,127 @@
+{
+  "version": "3.0",
+  "task": "editing-f1fdebc6787a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a header link with id `pick-lab` and text `pick lab`.",
+      "action": "Load the page, click the #pick-lab link, and inspect the live scene.",
+      "expected": "A fresh Pick Lab control mesh is loaded and the eight control vertices appear at the fitted world positions listed in requirement 1. (Tolerance: ±0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "After fitting, the expected world positions are V0=(-2,0,-2), V1=(-2,0,2), V2=(-2,4,-2), V3=(-2,4,2), V4=(2,0,-2), V5=(2,0,2), V6=(2,4,-2), V7=(2,4,2).",
+      "action": "Call window.loadPickLab() twice and read the control vertex positions from the live scene after each load.",
+      "expected": "Positions match the listed values after each load; no cumulative scaling or offset occurs. (Tolerance: ±0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Each marker is a `THREE.Mesh` using `SphereGeometry(0.08, 12, 8)` and a material with color 0x2266ff.",
+      "action": "Inspect the Pick Lab scene graph for marker meshes.",
+      "expected": "Eight marker meshes exist, each with radius 0.08 and base color 0x2266ff, and each has userData.vertexIndex 0-7. (Tolerance: radius ±0.001; color exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Implement `window.pickAtNDC(x, y)` where x and y are normalized device coordinates in [-1,1].",
+      "action": "Project V0's world position to NDC with the live camera, call window.pickAtNDC(ndc.x, ndc.y), then inspect the selected marker and HUD.",
+      "expected": "Returns 0; marker 0 scales to 1.5 and turns 0xffaa00; HUD shows Selected: V0 (-2.00, 0.00, -2.00). (Tolerance: index exact; position ±0.01; color exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Implement `window.frameSelected()`. If a vertex is selected, set `controls.target` to that vertex's world position, set the camera position to vertex + (0, 1.5, 4.0), call `controls.update()`, render, and return true.",
+      "action": "Select V0 via window.pickAtNDC, call window.frameSelected(), and read camera and controls target.",
+      "expected": "Returns true; controls.target is (-2,0,-2); camera position is (-2,1.5,2.0). (Tolerance: ±0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Pressing `R` must clear the selection, reset all marker scales/colors, set the HUD to `Selected: none`, and restore the camera to position (1,3,8) with target (0,2,0).",
+      "action": "After selecting and framing a vertex, dispatch an R keydown and inspect selection, HUD, and camera.",
+      "expected": "Selection cleared; all markers scale 1.0 and color 0x2266ff; HUD shows Selected: none; camera at (1,3,8); target (0,2,0). (Tolerance: ±0.01 world units; text exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Do not change the existing 0-3, C, V, W, or S shortcuts.",
+      "action": "Press 0, 1, 2, 3, C, V, W, S in sequence and observe the scene.",
+      "expected": "Existing smoothness, control wireframe, vertex sprite, wireframe, and shadow toggles still respond as in the baseline.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "loadPickLab",
+      "signature": "window.loadPickLab()",
+      "description": "Loads a fresh fitted Pick Lab control mesh and resets the camera to (1,3,8) with target (0,2,0).",
+      "returns": "void"
+    },
+    {
+      "name": "pickAtNDC",
+      "signature": "window.pickAtNDC(x, y)",
+      "description": "Raycasts from the live camera through normalized device coordinates (x,y) against Pick Lab markers and returns the selected vertex index or -1.",
+      "returns": "number"
+    },
+    {
+      "name": "frameSelected",
+      "signature": "window.frameSelected()",
+      "description": "Frames the currently selected control vertex by moving the OrbitControls target and camera; returns true on success, false if no vertex is selected.",
+      "returns": "boolean"
+    }
+  ]
+}

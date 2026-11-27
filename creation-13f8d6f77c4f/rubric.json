@@ -1,0 +1,102 @@
+{
+  "version": "3.0",
+  "task": "creation-13f8d6f77c4f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a glassy box full of glowing particles",
+      "action": "Traverse window.scene and inspect mesh types and particle positions.",
+      "expected": "A box mesh and a THREE.Points object are present, and every particle position lies within the box bounds.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "stepped at a fixed rate so a replay is identical",
+      "action": "Pause the animation loop so stepSim is the sole stepper, reset, call window.stepSim(120), and record frameCount and checksum; reset again, call window.stepSim(120), and compare; also compare the stepped state to the reset state.",
+      "expected": "Both runs report frameCount 120 and identical checksum values, and the stepped checksum or centroid differs from the reset state. (Tolerance: exact equality for replay; any measurable change for motion)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Let me drag inside the tank to give the smoke a shove",
+      "action": "Pause the loop, reset, call window.stepSim(1) with no drag and record the centroid; reset, dispatch pointerdown/move/up inside the projected tank bounds, call window.stepSim(1), and record the centroid again.",
+      "expected": "The post-drag centroid differs from the no-drag control centroid by a measurable amount. (Tolerance: qualitative (any measurable change))",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "add play/pause and reset buttons",
+      "action": "Click pause, wait 500 ms, read window.logState().frameCount, wait another 500 ms, read it again; then click reset and read window.logState().",
+      "expected": "The frame count does not change while paused, and after reset frameCount is 0 with the checksum matching the initial reset state. (Tolerance: exact equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "expose window.logState() returning JSON with the frame count, particle count, the average particle position, and a simple position checksum",
+      "action": "Call window.logState() and inspect the returned object.",
+      "expected": "The returned object has numeric frameCount and particleCount, a three-element centroid array, and a numeric checksum. (Tolerance: exact field presence)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "logState",
+      "signature": "window.logState()",
+      "description": "Returns a JSON-serializable object with frameCount, particleCount, centroid, and checksum.",
+      "returns": "object"
+    },
+    {
+      "name": "stepSim",
+      "signature": "window.stepSim(frames)",
+      "description": "Advances the simulation by exactly the given number of fixed steps and returns the same state object as logState(); while paused it is the only stepper.",
+      "returns": "object"
+    }
+  ]
+}

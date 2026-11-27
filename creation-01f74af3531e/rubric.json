@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-01f74af3531e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "make a square heightfield mesh",
+      "action": "Load the page and inspect the rendered scene graph and mesh geometry.",
+      "expected": "The scene contains a single indexed grid mesh with a position attribute of many vertices and an index buffer forming triangles; it is not a default four-corner plane.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "three simple modes I can switch between: a pulsing bump, a radial ripple, and a lumpy noise terrain",
+      "action": "Switch through all three modes and sample vertex heights for each mode.",
+      "expected": "Each mode produces a visibly distinct height field: a centered pulse, concentric radial waves, and irregular noise; switching modes changes the surface without a page reload.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "update the mesh's height every frame from a time value",
+      "action": "Run playback and compare sampled vertex heights across two frames.",
+      "expected": "Sampled heights change over time while the mesh object and vertex count remain stable, showing in-place per-frame height updates.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Add a play/pause button and a slider that scrubs the time value",
+      "action": "Pause playback, drag the time slider, orbit the camera, and inspect the readout and mesh.",
+      "expected": "Pause stops time advancement; the slider changes the displayed time and mesh heights; the readout updates; orbit remains usable.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "color the vertices so the shape reads clearly",
+      "action": "Inspect the mesh geometry's color attribute across the surface.",
+      "expected": "The mesh has per-vertex RGB colors that vary across the surface and change with height or mode, rather than a single flat material color.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

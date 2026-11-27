@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Dial Rehearsal</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22%23081222%22 stroke=%22%238fb8ff%22/%3E%3Ccircle cx=%2212%22 cy=%229%22 r=%222%22 fill=%22%23f7faff%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-dea9f7dcca8d/site/assets/index-B2TGZUCt.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-dea9f7dcca8d/site/assets/index-BA7W2FJk.css">
+  </head>
+  <body>
+    <canvas id="sky-canvas" aria-label="Celestial dome view"></canvas>
+
+    <section id="hud" aria-label="Sky dial controls">
+      <h1>Sky Dial Rehearsal</h1>
+      <label>Latitude <output id="latitude-value">59.9139</output>
+        <input id="latitude" type="range" min="-90" max="90" step="0.0001" value="59.9139" />
+      </label>
+      <label>Longitude <output id="longitude-value">10.7522</output>
+        <input id="longitude" type="range" min="-180" max="180" step="0.0001" value="10.7522" />
+      </label>
+      <label>Hour <output id="hour-value">12.00</output>
+        <input id="hour" type="range" min="0" max="24" step="0.01" value="12" />
+      </label>
+      <label class="check"><input id="constellations" type="checkbox" /> Show constellations</label>
+      <div class="buttons">
+        <button id="play" type="button">Play</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.5">0.5 h/s</option>
+          <option value="1" selected>1 h/s</option>
+          <option value="2">2 h/s</option>
+        </select>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <p id="status" role="status">Hour 12.00</p>
+    </section>
+
+  </body>
+</html>

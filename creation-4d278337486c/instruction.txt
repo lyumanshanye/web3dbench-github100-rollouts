@@ -1,0 +1,11 @@
+Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.
+
+1. Create a cube of side 20 units centered at the origin, with six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10). Each face is a 20×20 PlaneGeometry whose front side points toward the origin. Give each face a distinct solid color. On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color; the grid must be part of the 3D scene, not a CSS overlay. A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face); you may implement each face's grid as a single LineSegments object or separate line objects. When viewed from the origin, each face’s local +x is right and local +y is up.
+
+2. Place the PerspectiveCamera at (0,0,0). Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°. Yaw is in [0,360), pitch in [-85,85], fov in [30,100]. Mouse drag changes yaw/pitch; wheel changes fov. Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo. Use a crosshair at the exact canvas center.
+
+3. On pointer move and on click, raycast from the camera through the pointer position against the six face meshes. If a face is hit, compute tile indices from the intersection UV: col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4)), with row 0 at the bottom. Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`) in a visible status line. If no face is hit, report `none`. The center crosshair must use the same picking path as the pointer.
+
+4. Expose `window.set_view(yaw, pitch, fov)` to set the camera view deterministically (normalizing/clamping as above) and `window.get_state()` to return a JSON object with numeric `yaw`, `pitch`, `fov`, and string `lastPick`. `set_view` must update the camera immediately and re-run center picking. `get_state` must reflect the current values.
+
+5. Keep the scene interactive and deterministic: no random values, no time-based animation, and no external assets. The page must work from a static local server.

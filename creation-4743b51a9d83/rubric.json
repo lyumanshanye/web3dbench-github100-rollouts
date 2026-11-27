@@ -1,0 +1,112 @@
+{
+  "version": "3.0",
+  "task": "creation-4743b51a9d83",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Render one point per cell whose d <= cutoff.",
+      "action": "Load the page with the default cutoff of 0.99 and call window.getVisibleCount().",
+      "expected": "Returns 43, because 48 cells exist and exactly five values (r5 c0, c1, c4, c6, c7) are greater than 0.99. (Tolerance: exact integer)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "x = (u - 0.5) * z * XtoZ",
+      "action": "Call window.getPointInfo(6, 4) and compare the returned depth and world coordinates to the stated formulas.",
+      "expected": "depth = 0.25, x = 0.382, y = 0.191, z = -1.375 within 0.001. (Tolerance: ±0.001 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Select the nearest point within a 12-pixel screen-space threshold.",
+      "action": "Using the initial camera and 800 x 800 canvas, project cell (6, 4) to screen coordinates (about 638, 281), click there, and read the selection readout.",
+      "expected": "The readout identifies column 6, row 4, depth 0.250, and world position (0.382, 0.191, -1.375) to three decimals. (Tolerance: click within ±1 pixel; readout ±0.001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Implement drag-to-orbit around target (0, 0, -1.5) and wheel dolly clamped to distance [1, 8].",
+      "action": "Drag 100 pixels horizontally, then wheel outward repeatedly, and inspect the camera position and orbit target.",
+      "expected": "The camera orbits around (0, 0, -1.5) without changing the target, and the camera-to-target distance remains within [1, 8]. (Tolerance: target ±0.001 m; distance inclusive bounds)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Changing cutoff must immediately rebuild or update the visible point set",
+      "action": "Set the cutoff slider to 0.50 and call window.getVisibleCount().",
+      "expected": "Returns 31, the number of fixture cells with d <= 0.50. (Tolerance: exact integer)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "changing point size must update the rendered point size",
+      "action": "Set the point-size slider to 7 and inspect the rendered points' size value.",
+      "expected": "The rendered point size is 7. (Tolerance: exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getPointInfo",
+      "signature": "window.getPointInfo(c, r)",
+      "description": "Returns the depth and world position for grid cell (c, r) using the authored projection formulas, even if the cell is culled.",
+      "returns": "{c: number, r: number, depth: number, x: number, y: number, z: number}"
+    },
+    {
+      "name": "getVisibleCount",
+      "signature": "window.getVisibleCount()",
+      "description": "Returns the current number of rendered points after applying the cutoff.",
+      "returns": "number"
+    }
+  ]
+}

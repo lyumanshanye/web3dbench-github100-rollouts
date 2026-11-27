@@ -1,0 +1,17 @@
+{
+  "id": "ed4e39d1-03ee-5ac8-963e-84564849f6ad",
+  "sample_id": "creation-530e7d9a8e89",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Vortex Loom Tracer Playback",
+  "status": "网页生成完成",
+  "preview_url": "creation-530e7d9a8e89/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+  "seed_id": null,
+  "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,117 @@
+{
+  "version": "3.0",
+  "task": "editing-e60b7401795e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "`triangleCount` the number of triangle meshes created",
+      "action": "Call resetScene(); then placePointAt(0,0,0), placePointAt(300,0,0), placePointAt(0,0,300); then read log_stat().",
+      "expected": "log_stat() reports pointCount 3, triangleCount 1, snappedCount 0; the third placement returns triangleCreated true and vertex [0,0,300]. (Tolerance: exact integer counts; vertex coordinates within 0.001 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "a new point is welded to the nearest previously stored vertex whose distance is strictly less than proxVal (180)",
+      "action": "Call resetScene(); placePointAt(0,0,0); placePointAt(100,0,0); read the second return value and log_stat().",
+      "expected": "Second placement returns snapped true and vertex [0,0,0]; log_stat() reports pointCount 2, snappedCount 1, vertices [[0,0,0],[0,0,0]]. (Tolerance: exact booleans; coordinates within 0.001 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Distance exactly 180 is not welded.",
+      "action": "resetScene(); placePointAt(0,0,0); placePointAt(179,0,0) -> expect snapped true. resetScene(); placePointAt(0,0,0); placePointAt(180,0,0) -> expect snapped false.",
+      "expected": "Distance 179 welds (snapped true, vertex [0,0,0]); distance exactly 180 does not weld (snapped false, vertex [180,0,0]). (Tolerance: exact booleans; coordinates within 0.001 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "removes every triangle and vertex sphere created by the app",
+      "action": "Place three points to create a triangle, then call resetScene() and read log_stat(); then placePointAt(0,0,0) and read its index.",
+      "expected": "log_stat() reports pointCount 0, triangleCount 0, snappedCount 0, vertices []; the next placePointAt returns index 0. (Tolerance: exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking the exact canvas center must place a point at approximately (0, 0, 0)",
+      "action": "Load the page without moving the camera; dispatch a pointer down and up at the exact canvas center; read log_stat().",
+      "expected": "A point is placed at approximately (0,0,0) within 5 units; log_stat() pointCount increases by 1. (Tolerance: 5 world units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "expose `window.log_stat()` returning a JSON object",
+      "action": "Call log_stat() on a fresh scene and inspect the returned object shape.",
+      "expected": "Returns a JSON object with numeric pointCount, triangleCount, snappedCount and an array vertices of [x,y,z] triples. (Tolerance: exact keys and types)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "placePointAt",
+      "signature": "placePointAt(x, y, z)",
+      "description": "Places a vertex at world coordinates (x,y,z) through the existing A→B→C state machine and returns { index, snapped, vertex, triangleCreated }.",
+      "returns": "object"
+    },
+    {
+      "name": "log_stat",
+      "signature": "log_stat()",
+      "description": "Returns { pointCount, triangleCount, snappedCount, vertices } describing the current model state.",
+      "returns": "object"
+    },
+    {
+      "name": "resetScene",
+      "signature": "resetScene()",
+      "description": "Removes all created triangles and vertex spheres and resets placement counters.",
+      "returns": "void"
+    }
+  ]
+}

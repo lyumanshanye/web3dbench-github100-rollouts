@@ -1,0 +1,13 @@
+`basic.html` is a self-contained three.js (r87) instancing demo: `getInstances(count)` builds a `THREE.InstancedBufferGeometry` whose blueprint is a single unit triangle, fills the `translation`, `rotation` and `scale` `InstancedBufferAttribute`s with `Math.random()` values, and renders it with a `RawShaderMaterial` whose GLSL lives in `<script type="x-shader/x-vertex">` and `<script type="x-shader/x-fragment">` blocks. Keep the page self-contained (no new files, no network requests, no new dependencies) and keep the existing blueprint triangle, the quaternion `transform()` helper and the `vPos`-based fragment colour. Replace the randomness with a deterministic, index-driven layout and add a time-driven pulse.
+
+1. **Lattice distribution.** Use `GRID = 8` cells per axis, so `COUNT = 512` instances, and `SPACING = 40`. For instance index `i`, compute `ix = i % 8`, `iy = Math.floor(i / 8) % 8`, `iz = Math.floor(i / 64)`, and write the translation `((ix - 3.5) * 40, (iy - 3.5) * 40, (iz - 3.5) * 40)`. The lattice must therefore span -140 to +140 on every axis and be centred on the origin.
+
+2. **Index-driven rotation.** Each instance rotates about the world Y axis by `theta = (i / 512) * 2 * Math.PI`. Store the quaternion `(0, Math.sin(theta / 2), 0, Math.cos(theta / 2))` in the `rotation` attribute in x, y, z, w order. Instance 0 must be the identity quaternion `(0, 0, 0, 1)`.
+
+3. **Index-driven uniform scale.** Set all three components of the `scale` attribute for instance `i` to `1 + 0.25 * (i % 4)`, i.e. the values cycle 1.0, 1.25, 1.5, 1.75.
+
+4. **Time-driven pulse.** Add a `time` uniform (float, seconds elapsed since page load, starting at 0 and monotonically increasing) to the `RawShaderMaterial`, and update it every frame in the render loop. In the vertex shader, multiply the blueprint position by `1.0 + 0.5 * sin(time * 2.0)` before applying the instance transform.
+
+5. **Camera framing and inspection hooks.** Re-frame the view for the centred lattice: `camera.position.set(0, 0, 520)` and `controls.target.set(0, 0, 0)`, then call `controls.update()`. Expose the instanced mesh as `window.instancedMesh` and add `window.log_stat()` that returns `{ count, grid, spacing, bboxMin, bboxMax, time }`, where `count` is 512, `grid` is 8, `spacing` is 40, `bboxMin` and `bboxMax` are the `[x, y, z]` axis-aligned bounds of the instance translations, and `time` is the current value of the `time` uniform.
+
+The page must still render continuously through `requestAnimationFrame` and must not throw on load.

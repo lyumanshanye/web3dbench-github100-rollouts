@@ -1,0 +1,93 @@
+{
+  "version": "3.0",
+  "task": "creation-2f71ecaed15d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a flat 5×5 grid of 60-unit square tiles",
+      "action": "Inspect the live scene graph for groups whose names start with 'tile-'; count them and measure adjacent group center positions on the XZ plane.",
+      "expected": "Exactly 25 tile groups are present, arranged as a 5×5 grid with adjacent centers 60 units apart along X and Z. (Tolerance: ±0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "when I drag past x = 130 the whole city should quietly jump by 240 units so it feels infinite — camera, look-at target, and cars all move together",
+      "action": "In a single synchronous evaluation (no awaited animation frame between reads), read window.cityState(), call window.setCameraX(131), then read window.cityState() again and compare camera, target, and car x positions.",
+      "expected": "Camera x becomes -109; the look-at target x and every car x decrease by exactly 240 from their pre-call values, because the wrap is applied inside setCameraX before any car movement can occur. (Tolerance: ±0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "they should speed up by 0.002 per frame up to 0.3",
+      "action": "Read car x/z and speeds from window.cityState() and confirm the 12 cars are spaced 20 units apart along X starting at x = 0 (so none is within 5 units ahead of another); then read speeds after the first animation frame and again after 200 frames.",
+      "expected": "Initial spacing is 20 units so no car is blocked; after one frame the maximum car speed is 0.002; after 200 frames at least one car reaches 0.3 and no car exceeds 0.3. (Tolerance: ±0.0001 speed units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "window.cityState() that returns JSON with the camera position, look-at target, tile count, and each car's x/z and speed",
+      "action": "Call window.cityState(), parse the returned object, and inspect its keys and array lengths.",
+      "expected": "The object contains camera {x,y,z}, target {x,y,z}, tileCount 25, and a cars array of length 12 whose entries each contain numeric x, z, and speed. (Tolerance: exact keys and array lengths; numeric values ±0.01)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "cityState",
+      "signature": "window.cityState()",
+      "description": "Returns a JSON-serializable object with camera position, look-at target, tile count, and each car's x/z and speed.",
+      "returns": "object"
+    },
+    {
+      "name": "setCameraX",
+      "signature": "window.setCameraX(x)",
+      "description": "Sets only the camera's x position to the supplied number, then immediately applies the same wrap rule used for dragging (shifting camera, look-at target, and all cars by 240 when x > 130); it does not otherwise change the look-at target or car positions.",
+      "returns": "void"
+    }
+  ]
+}

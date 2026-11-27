@@ -1,0 +1,15 @@
+{
+  "id": "772f7b5d-2929-521c-a85f-eb9f08097b7c",
+  "sample_id": "creation-2c87a5cc2053",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Framing & Picking Bench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "tonyb486/stlviewer",
+  "seed_id": null,
+  "source_url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
+}

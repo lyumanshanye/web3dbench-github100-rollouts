@@ -1,0 +1,123 @@
+{
+  "version": "3.0",
+  "task": "creation-ab695fcc9d28",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create five planet spheres with ids `p1`–`p5` and these fixed properties: p1 radius 1.2 orbit 12 angle 0°; p2 radius 1.6 orbit 18 angle 72°; p3 radius 2.0 orbit 26 angle 144°; p4 radius 2.6 orbit 36 angle 216°; p5 radius 3.2 orbit 48 angle 288°.",
+      "action": "Call window.log_bodies() and compare the p1, p2, and p5 entries against the specified radii and orbit positions.",
+      "expected": "p1 is at [12,0,0] with radius 1.2; p2 is approximately [5.56,0,17.12] with radius 1.6; p5 is approximately [14.83,0,-45.65] with radius 3.2. (Tolerance: ±0.01 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Clicking a body must raycast only against the six body meshes (Sun plus five planets), choose the nearest intersection, and select that body.",
+      "action": "Call window.project_body('p3'), convert the returned NDC to canvas client coordinates, dispatch a pointer click there, then call window.log_focus().",
+      "expected": "selected is 'p3' and transitioning is true immediately after the click. (Tolerance: exact id; timing ±0.05 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Add a thin circular orbit line for each planet at y=0; lines are visual only and must never be pickable.",
+      "action": "With no selection, project world point (0,0,12) using the current camera, click that canvas point, and call window.log_focus().",
+      "expected": "selected remains 'none' because the orbit line is not pickable. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "camera position = body position + normalize(0, 0.6, 1) * (bodyRadius * 6 + 4)",
+      "action": "Call window.focus_body('p4'), wait 0.7 s, then call window.log_focus().",
+      "expected": "target is approximately [-29.12,0,-21.16]; camera is approximately [-29.12,10.08,-4.35]. (Tolerance: ±0.05 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "move the camera over exactly 0.6 seconds to a framing pose",
+      "action": "Call window.focus_body('p1'), read window.log_focus() immediately, wait 0.7 s, and read it again.",
+      "expected": "transitioning is true immediately and false after 0.7 s; selected is 'p1' throughout. (Tolerance: timing ±0.1 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Clearing selection returns to the initial overview pose over 0.6 seconds.",
+      "action": "After focusing p1, click an empty canvas region, wait 0.7 s, and call window.log_focus().",
+      "expected": "selected is 'none'; camera is approximately [0,30,70]; target is approximately [0,0,0]. (Tolerance: ±0.1 world units)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "focus_body",
+      "signature": "focus_body(id: string): boolean",
+      "description": "Selects the body with the given id and starts the 0.6 s focus transition; returns true for a valid id and false otherwise.",
+      "returns": "boolean"
+    },
+    {
+      "name": "project_body",
+      "signature": "project_body(id: string): [number, number] | null",
+      "description": "Returns the current-camera normalized device coordinates of the body center, or null for an unknown id.",
+      "returns": "[number, number] | null"
+    },
+    {
+      "name": "log_focus",
+      "signature": "log_focus(): string",
+      "description": "Returns a JSON string containing selected, camera, target, and transitioning state.",
+      "returns": "string"
+    },
+    {
+      "name": "log_bodies",
+      "signature": "log_bodies(): string",
+      "description": "Returns a JSON array of objects with id, position, and radius for all six bodies.",
+      "returns": "string"
+    }
+  ]
+}

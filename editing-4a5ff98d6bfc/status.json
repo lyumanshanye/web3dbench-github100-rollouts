@@ -1,0 +1,15 @@
+{
+  "id": "8f7e2c51-cec4-5657-aab7-a12573438cdb",
+  "sample_id": "editing-4a5ff98d6bfc",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Seeded, step-controllable replay for the fire simulation",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "neungkl/fire-simulation",
+  "seed_id": null,
+  "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+}

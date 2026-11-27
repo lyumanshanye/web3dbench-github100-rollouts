@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-dea9f7dcca8d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Convert each to Cartesian with longitude = raHours*15 - 180",
+      "action": "Inspect the `star-field` BufferGeometry position attribute and read the first two star positions.",
+      "expected": "The geometry has 8 vertices; S1 is at approximately (-100, 0, 0) and S2 is at approximately (0, 0, 100). (Tolerance: 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "set `sky-dome.rotation.x = degToRad(latitude)`",
+      "action": "Call `window.setSkyState({latitude:0, longitude:0, hour:6, playing:false, constellationsVisible:false})` and read `sky-dome.rotation`.",
+      "expected": "`rotation.x` is 0 radians and `rotation.y` is approximately -1.5708 radians. (Tolerance: 0.001 radians)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When playing, advance hour by speed*deltaSeconds, wrap modulo 24",
+      "action": "Select speed 1, call `window.setSkyState({latitude:0, longitude:10.7522, hour:12, playing:true, constellationsVisible:false})`, wait about 2 seconds, then call `window.logSkyState()`.",
+      "expected": "The logged hour is approximately 14 and `domeRotation.y` is approximately 0.7113 radians (longitude 10.7522 plus the 30-degree hour offset). (Tolerance: hour ±0.25; rotation.y ±0.02 radians)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Also provide a `Show constellations` checkbox that toggles `constellation-lines.visible`",
+      "action": "Load the page and inspect `constellation-lines.visible`, then check the `Show constellations` checkbox and inspect again.",
+      "expected": "The group is initially hidden and becomes visible after the checkbox is checked; `logSkyState().constellationsVisible` matches. (Tolerance: exact boolean)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clamp out-of-range values to the nearest bound",
+      "action": "Call `window.setSkyState({latitude:100, longitude:-200, hour:25, playing:false, constellationsVisible:false})` and read `window.logSkyState()`.",
+      "expected": "The logged latitude is 90, longitude is -180, hour is 24, and `domeRotation.x` is approximately 1.5708 radians. (Tolerance: 0.001 units/radians)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "A Reset button restores latitude 59.9139, longitude 10.7522, hour 12, paused, and constellations hidden.",
+      "action": "Change latitude, longitude, hour, playback, and constellation visibility, then click Reset and read `window.logSkyState()`.",
+      "expected": "The state returns to latitude 59.9139, longitude 10.7522, hour 12, playing false, and constellationsVisible false. (Tolerance: exact values)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "logSkyState",
+      "signature": "window.logSkyState()",
+      "description": "Returns a JSON object with latitude, longitude, hour, playing, constellationsVisible, and domeRotation {x,y} in radians.",
+      "returns": "object"
+    },
+    {
+      "name": "setSkyState",
+      "signature": "window.setSkyState({latitude, longitude, hour, playing, constellationsVisible})",
+      "description": "Applies the supplied observer and playback state using the same clamping and rotation rules as the UI.",
+      "returns": "void"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "creation-35ea2d1165b5",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add exactly five furniture boxes with these IDs, sizes (width, height, depth), and centers",
+      "action": "Inspect the live scene graph and each furniture mesh's geometry and world position.",
+      "expected": "Exactly five meshes named desk, chair, shelf, bed, and lamp exist with BoxGeometry dimensions and world centers matching the fixture within ±0.01 m; every box bottom is at y = 0. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "create an orthographic camera at (8, 8, 8) looking at (0, 1, 0) with frustum height 10",
+      "action": "Read the active camera immediately after load.",
+      "expected": "The active camera is an OrthographicCamera at (8, 8, 8) looking at (0, 1, 0), with top minus bottom equal to 10 and aspect equal to canvas width divided by canvas height. (Tolerance: ±0.01 m; aspect ±0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "On a hit, set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: <id>”. On empty space, clear the selection and set the status text to “Selected: none”. The status text starts as “Selected: none”.",
+      "action": "Immediately after load, read the status text; click an empty screen point away from all furniture; call window.log_pick(); then click the projected center of the desk mesh and call window.log_pick() again.",
+      "expected": "Initial status is “Selected: none”; the empty click yields JSON with id null, point null, camera \"ortho\" and status “Selected: none”; the desk click yields id \"desk\", camera \"ortho\", and a non-null point inside the desk AABB expanded by 0.05 m. (Tolerance: ±0.05 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: <id>”",
+      "action": "Click the chair, then click the desk, then inspect both materials and the status element.",
+      "expected": "Desk material emissive hex is 0x2266ff and emissiveIntensity is 0.6; chair material emissive is 0x000000; status text is “Selected: desk”. (Tolerance: exact hex; intensity ±0.001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "A “Camera” button and the C key toggle the active camera; only the active camera may render and raycast. Expose window.set_camera_mode(mode), where mode is \"ortho\" or \"persp\"; it switches the active camera and returns the active mode. An invalid mode must leave the state unchanged and return the current mode.",
+      "action": "Press C and read the active mode; click the “Camera” button and read the active mode; then call window.set_camera_mode(\"persp\"), click the projected center of the desk, call window.log_pick(), then call window.set_camera_mode(\"side\").",
+      "expected": "C toggles ortho to persp; the button toggles back to ortho; after set_camera_mode(\"persp\") the active camera is perspective; log_pick reports camera \"persp\" and id \"desk\"; the invalid mode returns \"persp\" and leaves the active camera unchanged. (Tolerance: exact string)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "restores the orthographic camera to its initial position, target, and frustum height",
+      "action": "Switch to perspective, click the bed's visible top-face point at (-2.8, 0.6, 0.2), verify window.log_pick() reports id \"bed\", then click Reset.",
+      "expected": "Before Reset, log_pick reports id \"bed\" and camera \"persp\"; after Reset the active camera is orthographic at (8, 8, 8) with target (0, 1, 0) and frustum height 10; status is “Selected: none”; no furniture mesh has emissive 0x2266ff; the five boxes remain at authored positions. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "left-drag orbits the active camera around target (0, 1, 0); wheel zoom changes orthographic frustum height within [4, 20] or perspective distance from the target within [4, 20]. Clamp values at the bounds.",
+      "action": "In orthographic mode, drag left to orbit and wheel zoom far in and far out; repeat in perspective mode; inspect camera position, target, and zoom.",
+      "expected": "Orbit changes the active camera position around target (0, 1, 0); orthographic frustum height clamps to [4, 20]; perspective distance from target clamps to [4, 20]. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "set_camera_mode",
+      "signature": "window.set_camera_mode(mode: \"ortho\" | \"persp\"): \"ortho\" | \"persp\"",
+      "description": "Switches the active camera to the requested mode and returns the active mode. An invalid mode leaves state unchanged and returns the current mode.",
+      "returns": "\"ortho\" or \"persp\""
+    },
+    {
+      "name": "log_pick",
+      "signature": "window.log_pick(): string",
+      "description": "Returns a JSON string describing the last pick: id, point, and active camera mode. Empty picks use null id and null point.",
+      "returns": "JSON string"
+    }
+  ]
+}

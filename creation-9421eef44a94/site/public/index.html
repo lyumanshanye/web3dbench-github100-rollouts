@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spiral Cue Wall</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23111312%22/><path d=%22M16 5a11 11 0 1 0 11 11%22 fill=%22none%22 stroke=%22%23ffb23f%22 stroke-width=%223%22/></svg>">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="A cylindrical spiral wall of 24 procedural poster tiles"></canvas>
+    <header class="masthead">
+      <p class="eyebrow">Kinetic poster archive</p>
+      <h1>Spiral<br><span>Cue Wall</span></h1>
+      <p class="lede">Twenty-four frames rise through a full turn. Each holds its own twelve-tick cue.</p>
+    </header>
+    <section class="hud" aria-live="polite">
+      <div class="hud-cell">
+        <span class="label">Selected</span>
+        <strong id="selected-value">None</strong>
+      </div>
+      <div class="hud-cell">
+        <span class="label">Tick</span>
+        <strong id="tick-value">000</strong>
+      </div>
+    </section>
+    <aside class="hint">Drag to orbit · Scroll to zoom · Click to select · Double-click to inspect</aside>
+    <section class="transport" aria-label="Playback controls">
+      <button id="play" class="play-button" type="button" aria-label="Play timeline">
+        <span id="play-icon">▶</span>
+      </button>
+      <div class="track-wrap">
+        <div class="track-heading">
+          <span>Timeline</span>
+          <output id="scrub-output" for="scrubber">00:00:00</output>
+        </div>
+        <input id="scrubber" type="range" min="0" max="120" step="1" value="0" aria-label="Timeline tick">
+        <div class="scale" aria-hidden="true">
+          <span>0</span><span>30</span><span>60</span><span>90</span><span>120</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

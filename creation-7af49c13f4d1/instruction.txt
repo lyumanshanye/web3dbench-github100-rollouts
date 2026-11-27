@@ -1,0 +1,22 @@
+Build a single-page Three.js application called “Fizz Can Choreography Bench” from the clean starter. Use only local code and the inline fixture below; do not load models, textures, HDR files, fonts, or network resources. Work in meters, Y-up, with the can centered at the origin and its base at y = 0. The page must contain a full-window WebGL canvas, a flavor name readout, Previous/Next buttons, a Reset button, and a timeline range input.
+
+Flavor fixture (use exactly these values):
+[
+  {"id":"blackCherry","name":"Black Cherry","color":"#710523"},
+  {"id":"grape","name":"Grape Goodness","color":"#572981"},
+  {"id":"lemonLime","name":"Lemon Lime","color":"#164405"},
+  {"id":"strawberryLemonade","name":"Strawberry Lemonade","color":"#690B3D"},
+  {"id":"watermelon","name":"Watermelon Crush","color":"#4B7002"}
+]
+
+1. Procedural can: build a cylinder body with radius 0.35 m, height 1.2 m, 48 radial segments, and a closed top/bottom. Add a torus tab at the top with major radius 0.10 m, tube radius 0.02 m, positioned at (0, 1.22, 0) and rotated so it lies flat. Add a label band as a separate cylinder shell of radius 0.355 m and height 0.55 m centered at y = 0.60 m. The body and tab use a shared MeshStandardMaterial with roughness 0.3 and metalness 1.0. The label band material color must equal the active flavor color.
+
+2. Initial state: active index 0 (Black Cherry). The can group rotation.y is 0 rad. The camera is a PerspectiveCamera at (0, 0.9, 4.0) with fov 35, looking at (0, 0.6, 0). The flavor readout shows “Black Cherry”. The label band and a 20 m x 20 m background plane at z = -2 use #710523. The timeline input value is 0.
+
+3. Flavor changes: Previous and Next buttons change the active index by -1 or +1 modulo 5. On a change, ignore further button clicks until the animation finishes. Animate the can group rotation.y from its current value to current + delta * 16π radians over exactly 1.0 s, where delta is +1 for Next and -1 for Previous, using smoothstep easing s(t) = t*t*(3-2*t). At t = 0.5 s, update the active index, readout text, label band color, and background plane color to the new flavor. At t = 1.0 s, the rotation must equal the start value + delta * 16π within 1e-6 rad. The final rotation modulo 2π must equal the start value modulo 2π within 1e-6 rad.
+
+4. Timeline scrub: the range input has min 0, max 1, step 0.01, and starts at 0. For progress p, set the camera position to x = 4.0 * sin(2πp), y = 0.9 + 0.6p, z = 4.0 * cos(2πp), and keep it looking at (0, 0.6, 0). At p = 0.25 the camera must be (4.0, 1.05, 0) within 0.01 m; at p = 0.5 it must be (0, 1.2, -4.0) within 0.01 m; at p = 0.75 it must be (-4.0, 1.35, 0) within 0.01 m.
+
+5. State logging: expose a top-level window.getCarouselState() function that returns an object with index (number), name (string), canRotationY (number, radians), cameraPosition ([x,y,z] numbers), timelineProgress (number), and backgroundHex (string). The function must reflect the live scene at call time, including mid-animation values.
+
+6. Reset: a Reset button restores index 0, can rotation.y = 0, camera to (0, 0.9, 4.0), timeline input to 0, and all colors to #710523. Reset must cancel any in-flight flavor animation.

@@ -1,0 +1,17 @@
+{
+  "id": "dcdca432-3e6e-5d78-a9f2-e1efede94ab5",
+  "sample_id": "editing-501e0329adc2",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Terrain Probe: analytic height field, click picking, and marker",
+  "status": "网页生成完成",
+  "preview_url": "editing-501e0329adc2/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "brunosimon/experiment-holographic-terrain",
+  "seed_id": null,
+  "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

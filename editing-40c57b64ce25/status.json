@@ -1,0 +1,68 @@
+{
+  "id": "20fbb3e0-3d18-51d1-98d6-ce53e0ab5564",
+  "sample_id": "editing-40c57b64ce25",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Record, replay, and 3D auto-stir for the fluid demo",
+  "status": "网页生成完成",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": null,
+    "browser_calls": 8,
+    "end_to_end_Q_vlm": 0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+        ],
+        "reason": "Page never ran; no requirements could be exercised.",
+        "score": null
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+        ],
+        "reason": "No UI available to interact with.",
+        "score": null
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+        ],
+        "reason": "No 3D content rendered; spatial quality unassessable.",
+        "score": null
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+        ],
+        "reason": "Startup failed, so stability could not be scored.",
+        "score": null
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-22-689Z.jpeg"
+        ],
+        "reason": "No submission visuals available to judge.",
+        "score": null
+      }
+    },
+    "quality_status": "N/A",
+    "runtime_and_3d_valid": false,
+    "runtime_status": "FAIL",
+    "scene_status": "NOT_EVALUATED",
+    "verified_images": 2
+  },
+  "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+  "seed_id": null,
+  "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",
+  "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "skipped_assets": []
+}

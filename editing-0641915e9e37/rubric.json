@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "editing-0641915e9e37",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "add a `THREE.Group` named `pick_rig` to `this.scene` containing three `THREE.Mesh` spheres",
+      "action": "After the app mounts, traverse the live scene for a Group named `pick_rig` and list its direct Mesh children.",
+      "expected": "Exactly one Group named `pick_rig` exists with three Mesh children named `marker_a`, `marker_b`, `marker_c`, each using a SphereGeometry whose radius is 0.08. (Tolerance: Names must match exactly; sphere radius within 0.001 of 0.08.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "place them at world positions `(0.6, 1.2, 0.4)`, `(0, 1.2, 0.4)` and `(-0.6, 1.2, 0.4)` respectively",
+      "action": "Read each marker's world position via `getWorldPosition` and compare against the specified coordinates.",
+      "expected": "marker_a at (0.6, 1.2, 0.4), marker_b at (0, 1.2, 0.4), marker_c at (-0.6, 1.2, 0.4). (Tolerance: ±0.001 units on each axis.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "returns the `markerId` of the nearest hit, or `null` when nothing is hit",
+      "action": "Project each marker's world position through the live camera to obtain NDC, call `window.pickAt(ndc.x, ndc.y)` for each, then call `window.pickAt(0.99, 0.99)` for empty space.",
+      "expected": "`pickAt` returns \"a\", \"b\", \"c\" for the three projected marker positions and `null` for the empty-space NDC. (Tolerance: Exact string / null match; NDC derived from the live camera, not hard-coded.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "the hovered marker's material `emissive` must be set to `0x2266ff`",
+      "action": "Dispatch a synthetic `pointermove` at the projected NDC of marker_a, then read `material.emissive.getHex()` on all three markers.",
+      "expected": "marker_a emissive is 0x2266ff while marker_b and marker_c emissive are 0x000000; `getPickState().hovered` is \"a\". (Tolerance: Exact hex values; hovered id exact string match.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "animate the camera over 0.5 s (linear interpolation, driven from the existing `animate()` loop) from its current position to `markerPosition + (0, 0.15, 1.0)`",
+      "action": "Dispatch a synthetic `click` at the projected NDC of marker_c, wait 700 ms, then read `window.getPickState()`.",
+      "expected": "`cameraPosition` is approximately (-0.6, 1.35, 1.4), `cameraTarget` is approximately (-0.6, 1.2, 0.4), and `selected` is \"c\". (Tolerance: ±0.02 units per axis; selected exact string match.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Clicking empty space clears `selected` and animates the camera back to position `(0, 1.2, 2)` with look-at `(0, 1, 0)` over the same 0.5 s.",
+      "action": "After T05, dispatch a synthetic `click` at NDC (0.99, 0.99), wait 700 ms, then read `window.getPickState()`.",
+      "expected": "`cameraPosition` is approximately (0, 1.2, 2), `cameraTarget` is approximately (0, 1, 0), and `selected` is `null`. (Tolerance: ±0.02 units per axis; selected must be null.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "The existing `spin_frame`, `plus_btn` and `minus_btn` raycast bindings must still fire (in particular `spin_frame` stays bound to `mouseup` and `mousedown`, as in the baseline), and the render loop must keep drawing both `scene` and `HUDScene`.",
+      "action": "Inspect the live `EventHook` instance for registered handlers on `spin_frame`, `plus_btn` and `minus_btn`, confirming `spin_frame` still has a `mouseup` handler; if the GLB assets loaded, project the `spin_frame` mesh and dispatch a synthetic `mouseup` (not `click`) to confirm `rollers.isRolling` flips to true. Then wrap `renderer.render` in a counting spy and sample one animation frame.",
+      "expected": "All three named bindings remain registered, `spin_frame` still toggles the rolling state on `mouseup` when the mesh is present, and each frame still calls `renderer.render(scene, camera)` followed by `renderer.render(HUDScene, HUDCamera)`. (Tolerance: Boolean; binding presence and the `mouseup` registration are exact, the rolling-state flip is boolean, and the render spy must record exactly one call per scene per frame.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

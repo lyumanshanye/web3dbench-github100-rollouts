@@ -1,0 +1,16 @@
+Build a self-contained Three.js browser app called “Gantry G-code Playback Bench” that simulates a small 3-axis CNC machine from a text G-code program. Use the provided clean starter (one HTML page plus an ES module entry; Three.js is already available locally). Do not fetch models, textures, fonts, or any network resource at runtime.
+
+Scene and rig: use millimeters and a Y-up world. Map G-code X to world X, G-code Y to world Z, and G-code Z to world Y (vertical). The work area is X 0..200, Z 0..200, Y 0..80. Build a base plate at Y=0, a gantry beam spanning X, a spindle carriage that slides along the beam, and a tool tip whose world position is exactly (gx, gz, gy) for G-code position (gx, gy, gz). The tool tip must visibly follow the interpolated position during playback.
+
+G-code subset: support G0/G1 linear moves with X/Y/Z/F words, G90 absolute mode, G91 relative mode, G4 P dwell, and M3/M4/M5 as no-ops. Ignore blank lines and text after `;`. Default mode is G90 absolute. G0 uses a rapid rate of 3000 mm/min; G1 uses the most recent F value, defaulting to 600 mm/min. Any unsupported command or malformed numeric word must set `error` to a non-empty string, stop playback, and leave the tool at its last valid position.
+
+Playback: advance a virtual clock by `dt = min(rafDelta, 0.05) * speed`, where `speed` is a slider from 1 to 10 and defaults to 4. A move's virtual duration is `distance / (feedRate / 60)` seconds. Interpolate linearly from start to end. When a move completes, if its end G-code Z is <= `cutZ` (default 5 mm), add one blue line segment from the move's start to its end in a cut-trail group and increment `cutCount`. G4 waits P seconds of virtual time. When the queue empties, set `playing` to false.
+
+Controls: Play/Pause, Step, Reset, and the speed slider. Step pauses playback and advances exactly one fixed 1/60 s virtual tick. Reset sets G-code position to (0,0,0), `lineIndex` to 0, `cutCount` to 0, clears the cut trail, sets `playing` to false, and clears `error`.
+
+State: expose `window.simState()` returning `{x, y, z, lineIndex, cutCount, playing, error}`. Coordinates are G-code millimeters rounded to 3 decimals. `lineIndex` is the number of non-empty, non-comment G-code lines that have completed. Initial state is position (0,0,0), lineIndex 0, cutCount 0, playing false, error null. Use this fixture for validation:
+G90
+G0 X0 Y0 Z10 F3000
+G1 X50 Y0 Z2 F600
+G1 X50 Y50 Z2 F600
+G0 X0 Y0 Z10

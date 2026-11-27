@@ -1,0 +1,15 @@
+{
+  "id": "a7cb6356-1662-5193-a79e-1304ca9f2849",
+  "sample_id": "editing-366798c45833",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Slope-aware terrain vertex banding with an inspection hook",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "dgreenheck/threejs-vibecode-rpg",
+  "seed_id": null,
+  "source_url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c"
+}

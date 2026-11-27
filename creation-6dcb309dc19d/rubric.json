@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-6dcb309dc19d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a capsule character standing on a flat ground plane with maybe five colored pillars scattered around",
+      "action": "Load the page and inspect the live scene graph.",
+      "expected": "The scene contains one ground plane, one capsule-shaped character mesh, and five distinct pillar meshes with visibly different colors.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the character should move relative to wherever the camera is looking",
+      "action": "Orbit the camera about 90 degrees with a drag, then hold W for one second.",
+      "expected": "The character moves along the camera's horizontal forward direction rather than along a fixed world axis. (Tolerance: qualitative (direction follows camera forward, not world +Z))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "let me drag with the mouse to swing around it; please clamp the up/down tilt so it never flips over or goes under the ground",
+      "action": "Drag horizontally to orbit the camera around the character, then drag vertically far upward and far downward.",
+      "expected": "Horizontal drag changes the camera yaw around the character; vertical drag changes pitch and stops before the camera flips over or dips below the ground, while the camera keeps looking at the character. (Tolerance: qualitative (horizontal drag changes yaw; vertical drag clamps pitch; no flip; camera stays above ground))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a pillar should highlight it and show its name in a small status line",
+      "action": "Click a pillar, then click empty ground.",
+      "expected": "The clicked pillar gets a visible highlight and its name appears in the status line; clicking ground removes the highlight and clears the text.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add an R reset key that puts the character back at the start and the camera behind it again.",
+      "action": "Move the character and orbit the camera, then press R.",
+      "expected": "The character returns to its starting position and the camera returns behind it at the default orientation. (Tolerance: qualitative (matches initial pose))",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

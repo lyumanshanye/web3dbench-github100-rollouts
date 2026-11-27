@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-fdc3457a3a91",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "click a face on the cage and have it highlight and show which face I picked (0–5) in a small status line",
+      "action": "Load the page, click the center of one visible cage face, then inspect the highlighted face and status text.",
+      "expected": "Exactly one cage face is highlighted and the status line reports an integer face index from 0 through 5.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "The camera should orbit with the mouse and zoom with the wheel.",
+      "action": "Drag the pointer across the canvas, then use the mouse wheel; compare camera position and distance before and after.",
+      "expected": "Dragging changes the camera's orbit position around the cage; wheel input changes camera distance; the scene remains rendered.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "switch between showing the cage, the smooth surface, or both",
+      "action": "Use the mode control to cycle cage-only, smooth-only, and both; inspect visible scene objects after each change.",
+      "expected": "Cage-only hides the smooth mesh, smooth-only hides the cage wireframe, and both shows both.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "At level 0 the smooth surface should just match the cage with the same 8 corner vertices; each higher level should strictly increase the smooth mesh's vertex count (Catmull–Clark on a cube gives 8, 26, 98, and 386), and at level 3 the smooth mesh's bounding-box diagonal should be at most 0.95× the cage's bounding-box diagonal.",
+      "action": "Set the smoothing level to 0, then step through 1, 2, and 3; after each change read the smooth mesh's vertex count from the scene graph and compute its bounding-box diagonal, comparing it against the cage's bounding-box diagonal.",
+      "expected": "Level 0 smooth mesh has 8 vertices at the cage corners; vertex counts strictly increase with each level (8 → 26 → 98 → 386 for Catmull–Clark); at level 3 the smooth mesh's bounding-box diagonal is at most 0.95× the cage's bounding-box diagonal. (Tolerance: vertex counts must be strictly increasing; level-3 bounding-box diagonal ratio ≤ 0.95)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Keep everything local—no model files, textures, or external network calls",
+      "action": "Open the browser network panel, reload the page, and exercise the mode and smoothing controls; inspect the URL and host of every request.",
+      "expected": "Only same-origin requests for the page itself and the local Three.js and OrbitControls files appear; no external/remote hosts, model files, or textures are requested.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

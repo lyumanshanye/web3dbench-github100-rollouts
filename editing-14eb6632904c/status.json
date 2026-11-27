@@ -1,0 +1,15 @@
+{
+  "id": "a9f4b9c1-4492-5dac-9239-49bcbe2d462f",
+  "sample_id": "editing-14eb6632904c",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Ground grid, hover tile inspector, and traffic wrap fix for the looping city",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "liemhy-dev/looping_city",
+  "seed_id": null,
+  "source_url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
+}

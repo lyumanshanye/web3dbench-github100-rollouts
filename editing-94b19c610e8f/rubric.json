@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-94b19c610e8f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "when I click a piece of furniture, that object gets a visible highlight and a small on-screen label pops up with the name of whatever I clicked",
+      "action": "Project a known room mesh's world position to screen coordinates with the orthographic camera, dispatch a pointerdown/click at that point, then read window.getSelectedName() and the DOM label text.",
+      "expected": "window.getSelectedName() returns the clicked mesh's name, a visible label element shows that same name, and the selected mesh's material or an added outline object visibly differs from its pre-click state.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "Clicking empty space clears the highlight and hides the label.",
+      "action": "After a successful selection, dispatch a click at a screen point whose orthographic ray hits no room mesh, then re-read window.getSelectedName() and the label element.",
+      "expected": "window.getSelectedName() returns null, the label element is hidden or empty, and the previously highlighted mesh returns to its original material/outline state.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "the cursor should turn into a pointer whenever it's over something clickable",
+      "action": "Dispatch pointermove over a mesh's projected screen position, then over an empty screen region, and read the canvas computed cursor style each time.",
+      "expected": "The canvas cursor is 'pointer' while over a pickable mesh and reverts to the default cursor over empty space.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "hit-testing has to use that same camera, not the leftover perspective one",
+      "action": "Choose a screen point where the orthographic ray and the perspective ray from the unused camera hit different meshes, click it, and compare the selected name against the mesh under the orthographic ray.",
+      "expected": "The selected object matches the mesh under the orthographic camera's ray, confirming the raycast is built from the rendered camera rather than the perspective camera.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Don't break the existing mouse-follow room rotation or theme toggle.",
+      "action": "Toggle the theme and move the mouse horizontally across the canvas after adding picking, then observe body theme classes and the room's yaw.",
+      "expected": "The light/dark theme classes still switch on <body> and the room's yaw still responds to horizontal mouse movement as before.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getSelectedName",
+      "signature": "window.getSelectedName()",
+      "description": "Returns the name of the currently selected room mesh, or null when nothing is selected.",
+      "returns": "string | null"
+    }
+  ]
+}

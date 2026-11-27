@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-3f70545fcbdf",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The layer switch must reuse the same globe and Earth mesh instance, keep exactly one canvas, and not start another requestAnimationFrame loop; the texture should just swap on the existing Earth sphere, comparing texture URLs after normalizing them to absolute URLs.",
+      "action": "Instrument requestAnimationFrame to count scheduled callbacks, record the live DAT.Globe and Earth mesh identities plus canvas count and Earth texture URL, click the 'Cloud Fraction' layer icon, wait 500 ms, then re-check all values.",
+      "expected": "The same DAT.Globe and Earth mesh instances remain, canvas count stays 1, no additional requestAnimationFrame loop is started, and the Earth material's texture URL, normalized to absolute form, equals the Cloud Fraction textureImg normalized to absolute form. (Tolerance: exact instance identity; canvas count exactly 1; exactly one recurring RAF chain; normalized texture URLs must match exactly)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "a small pin sitting right on the surface on the Earth's local +X side at the equator",
+      "action": "Traverse the live scene for an object named surfacePin; read its parent and local position.",
+      "expected": "surfacePin is a child of the Earth mesh and its local position is (200, 0, 0) within 1 unit on each axis, i.e. on the local +X equator at radius 200. (Tolerance: ±1.0 unit on each axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "attached to the Earth so it turns with the globe",
+      "action": "Read surfacePin's world position, let the globe auto-rotate for about 1 second, then read it again.",
+      "expected": "The pin's world position changes by more than 0.1 units as the Earth rotates while its local position stays (200,0,0) within 0.01; it is parented to the Earth mesh, not the scene root. (Tolerance: world position changes by more than 0.1 units; local position unchanged within 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "returns `{ canvasCount, layer, pinWorld }`",
+      "action": "Call window.globeState() after selecting the 'Cloud Fraction' layer.",
+      "expected": "Returns an object with canvasCount === 1, layer === 'Cloud Fraction', and pinWorld as a 3-number array within 0.5 units of the pin's live world position. (Tolerance: exact layer string; canvasCount exactly 1; pinWorld components within 0.5 units of the scene value)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "The old controls (drag to spin, wheel/arrow zoom) should keep working",
+      "action": "Simulate a wheel zoom, an arrow-key zoom, and a drag on the globe, then release; inspect camera distance and rotation.",
+      "expected": "Wheel/arrow zoom still changes camera distance within [350, 1000]; drag still changes rotation by more than 0.01 rad and auto-spin resumes after release. (Tolerance: distance stays within [350, 1000]; rotation changes by more than 0.01 rad)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "globeState",
+      "signature": "window.globeState(): { canvasCount: number, layer: string, pinWorld: [number, number, number] }",
+      "description": "Returns the number of live renderer canvases, the selected layer name, and the surfacePin world position.",
+      "returns": "{ canvasCount: number, layer: string, pinWorld: [number, number, number] }"
+    }
+  ]
+}

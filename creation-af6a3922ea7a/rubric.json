@@ -1,0 +1,129 @@
+{
+  "version": "3.0",
+  "task": "creation-af6a3922ea7a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The grid has 63 vertices and 96 triangles.",
+      "action": "Load the app, locate the mesh named `relief`, and read its BufferGeometry position and index attributes.",
+      "expected": "63 position entries, 288 index entries (96 triangles), x extents -4..4, and z extents -3..3. (Tolerance: exact for counts; ±0.01 for extents)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At t=0 the mesh must match A; at t=1 the mesh must match B.",
+      "action": "Call `window.setMorph(0)` and read every vertex y position; then call `window.setMorph(1)` and read them again.",
+      "expected": "At t=0 all 63 y values equal 2*A[i]; at t=1 all 63 y values equal 2*B[i]. (Tolerance: ±0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "band = min(4, floor(h*5)). Use palette ['#2b1d5c','#3b6fb6','#41b6c4','#f2c14e','#e4572e'] for bands 0..4.",
+      "action": "Call `window.setMorph(1)` and `window.logState()`; inspect `bandCounts` and the colors of the peak vertex at row 3, column 5 (B[3][5]) and the center vertex at row 3, column 4 (B[3][4]).",
+      "expected": "bandCounts is [42, 12, 4, 2, 3]; the peak vertex B[3][5] (h=1.0) has color #e4572e and the center vertex B[3][4] (h=0.7) has color #f2c14e. (Tolerance: exact for counts and hex colors)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Use a ShaderMaterial with a per-vertex `aOpacity` attribute set to 0.25 + 0.75*h",
+      "action": "Call `window.setMorph(1)`, find a vertex with h=0 and the peak vertex with h=1, and read their `aOpacity` values.",
+      "expected": "0.25 for h=0 and 1.0 for h=1. (Tolerance: ±0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`window.playMorph()` animates t from its current value to 1 over exactly 2.0 seconds",
+      "action": "Call `window.setMorph(0)`, start `window.playMorph()`, sample `window.logState().t` at about 1.0 s and again after 2.2 s.",
+      "expected": "t is approximately 0.5 at 1.0 s and exactly 1 after 2.2 s. (Tolerance: ±0.1 at midpoint; exact at end)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`window.logState()` returns a JSON object with `t`, `vertexCount`, `triangleCount`, `minY`, `maxY`, and `bandCounts`",
+      "action": "Call `window.setMorph(0.5)` and `window.logState()`; inspect keys and values.",
+      "expected": "Object contains all six keys; vertexCount=63, triangleCount=96, t≈0.5, minY=0, maxY=1.4. (Tolerance: exact for counts; ±0.01 for t and heights)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "`window.resetMorph()` sets t=0 and restores the initial camera position.",
+      "action": "Call `window.setMorph(1)`, move the camera, then call `window.resetMorph()`; read t and camera position.",
+      "expected": "t=0 and camera position is (8, 7, 10). (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setMorph",
+      "signature": "setMorph(t: number): number",
+      "description": "Clamps t to [0,1], updates all relief vertex positions, colors, and opacities, and returns the applied t.",
+      "returns": "number"
+    },
+    {
+      "name": "playMorph",
+      "signature": "playMorph(): void",
+      "description": "Animates the morph parameter from its current value to 1 over exactly 2.0 seconds and leaves t=1."
+    },
+    {
+      "name": "resetMorph",
+      "signature": "resetMorph(): void",
+      "description": "Sets the morph parameter to 0 and restores the initial camera position."
+    },
+    {
+      "name": "logState",
+      "signature": "logState(): object",
+      "description": "Returns a JSON object with t, vertexCount, triangleCount, minY, maxY, and bandCounts.",
+      "returns": "object"
+    }
+  ]
+}

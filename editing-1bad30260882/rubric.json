@@ -1,0 +1,104 @@
+{
+  "version": "3.0",
+  "task": "editing-1bad30260882",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a click at the canvas center yields `(0, 0)`",
+      "action": "Dispatch a pointerdown at the center of the canvas bounding rect and read the marker mesh world position.",
+      "expected": "Marker world position is approximately (0, 0, 0.05). (Tolerance: ±0.01 in x and y)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "a click at 75% width / 25% height yields `(0.5, 0.5)`",
+      "action": "Dispatch a pointerdown at 75% of the canvas rect width and 25% of its height, then read the marker world position.",
+      "expected": "Marker world position is approximately (0.5, 0.5, 0.05). (Tolerance: ±0.02 in x and y)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "positioned at the picked world point with `z = 0.05`",
+      "action": "Inspect the scene graph for a single marker mesh and check its geometry and z position.",
+      "expected": "Exactly one marker mesh exists (ring or sphere, outer radius ≤ 0.05) at z = 0.05; repeated picks move it rather than adding meshes. (Tolerance: outer radius ≤ 0.05; z within ±0.005)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose `window.log_pick()` that returns the most recent pick as `{ x, y }`",
+      "action": "Call window.log_pick() before any pick and after a pick, comparing to the marker position.",
+      "expected": "Returns null before the first pick; after a pick returns { x, y } matching the marker world x/y. (Tolerance: ±0.01 in x and y)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Keep the orthographic camera parameters unchanged",
+      "action": "Read the camera's left, right, top, bottom, and position.z after the change.",
+      "expected": "Camera remains left=-1, right=1, top=1, bottom=-1 with position.z = 1. (Tolerance: exact equality)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "keep the existing animation loop (`terminalText.updateTime`, `renderStaticPass`, `renderer.render`) running",
+      "action": "Observe successive animation frames and confirm the loop still updates time and renders the scene including the marker.",
+      "expected": "terminalText.updateTime is invoked each frame and renderer.render draws the scene with the marker visible.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_pick",
+      "signature": "window.log_pick(): { x: number, y: number } | null",
+      "description": "Returns the most recent picked world coordinates on the z=0 plane, or null before the first pick.",
+      "returns": "{ x: number, y: number } | null"
+    }
+  ]
+}

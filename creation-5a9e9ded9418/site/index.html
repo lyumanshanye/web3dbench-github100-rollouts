@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b10" />
+    <title>Molten — a steerable lava lamp</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-5a9e9ded9418/site/assets/index-CEHkzkaw.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-5a9e9ded9418/site/assets/index-DWy211ql.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage" aria-label="Interactive 3D lava lamp"></div>
+
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Molten</h1>
+          <p>procedural goo &middot; time-locked</p>
+        </div>
+      </header>
+
+      <aside class="readout" aria-live="polite">
+        <div class="readout-item">
+          <span class="readout-label">Blobs</span>
+          <strong id="blob-count">6</strong>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">Merged surface <em>w × h × d</em></span>
+          <div class="dims">
+            <span id="dim-w">0.00</span><i>×</i><span id="dim-h">0.00</span><i>×</i><span id="dim-d">0.00</span>
+          </div>
+          <span class="readout-unit">scene units</span>
+        </div>
+      </aside>
+
+      <div class="hint" aria-hidden="true">
+        <span class="hint-drag"></span>
+        drag to orbit &middot; scroll to zoom
+      </div>
+
+      <section class="console" aria-label="Playback and blob controls">
+        <button id="play-toggle" class="play-button" type="button" aria-label="Pause motion">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="5" width="3.5" height="14" rx="1.25"></rect>
+            <rect x="13.5" y="5" width="3.5" height="14" rx="1.25"></rect>
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.6v12.8a1 1 0 0 0 1.54.84l9.8-6.4a1 1 0 0 0 0-1.68l-9.8-6.4A1 1 0 0 0 8 5.6Z"></path>
+          </svg>
+        </button>
+
+        <div class="timeline">
+          <div class="timeline-head">
+            <label for="scrubber">Timeline</label>
+            <output id="time-readout" for="scrubber">00.00 s</output>
+          </div>
+          <input id="scrubber" class="range scrubber" type="range" min="0" max="60" step="0.01" value="0" aria-label="Scrub through motion" />
+          <div class="ticks" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span><span>60s</span></div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="blob-control">
+          <div class="timeline-head">
+            <label for="blob-slider">Blob count</label>
+            <output id="blob-readout" for="blob-slider">6</output>
+          </div>
+          <input id="blob-slider" class="range" type="range" min="2" max="12" step="1" value="6" aria-label="Number of blobs" />
+          <div class="ticks" aria-hidden="true"><span>2</span><span>7</span><span>12</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

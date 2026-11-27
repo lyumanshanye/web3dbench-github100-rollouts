@@ -1,0 +1,11 @@
+Build “Blockfront Zoning Studio”, a self-contained Three.js single-page app that generates a deterministic 12×12 city block from an integer seed and lets you inspect and rezone individual lots. Use meters, Y-up, and the XZ ground plane; no external models, textures, fonts, or network requests. Start from the clean starter and create all geometry procedurally.
+
+1. Grid and geometry. The base plate is 376 m square centered at the origin at y=0. It contains 12×12 lots with 24 m lot squares separated by 8 m streets, so lot (row r, col c) is centered at x = -176 + 32c and z = -176 + 32r. Each lot has one box building with a 20 m × 20 m footprint centered on the lot, its base at y=0, and height determined by its zone: residential 12–24 m, commercial 24–60 m, industrial 8–16 m. Add a visible street grid and a ground plane.
+
+2. Deterministic generation. Default seed is 1337. Use a seeded PRNG (not Math.random) so the same seed always produces the same zone assignment and the same height for every lot. Assign zones deterministically from the seed and lot index; derive a per-lot random value r in [0,1) and set height = min + (max-min)*r for the lot’s zone. Expose window.log_city_state() returning { seed, selectedLot, buildings: [{ lot, zone, height }] } for all 144 lots, with heights rounded to 3 decimals. selectedLot is null when nothing is selected.
+
+3. Camera and picking. Use a perspective camera with OrbitControls, initially at (420, 320, 420) looking at the origin. Raycast from the pointer against building meshes. Clicking a building selects it, highlights it with a distinct material or outline, and shows its lot index, zone, and height (one decimal) in a HUD. Clicking empty space clears the selection.
+
+4. Zoning edit. With a building selected, pressing Z or clicking “Cycle Zone” cycles residential → commercial → industrial → residential. Recompute only that building’s height from its stored r and the new zone; all other buildings must remain unchanged. The HUD updates immediately.
+
+5. Regeneration and reset. Provide a numeric seed input and a “Regenerate” button. Regenerating with the same seed must reproduce identical zone assignments and heights. A “Reset” button restores seed 1337 and clears any zone overrides. Keep the scene responsive and avoid runtime network access.

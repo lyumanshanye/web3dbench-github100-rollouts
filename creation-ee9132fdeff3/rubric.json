@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "creation-ee9132fdeff3",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create nine upright cylindrical pylons with IDs P1–P9, radius 0.35 m, height 1.2 m, base at y=0, centered at the 3×3 grid x,z ∈ {-4,0,4} in row-major order",
+      "action": "Inspect the live scene graph and measure each pylon mesh's world position, radius, and height.",
+      "expected": "Nine pylon meshes exist with IDs P1–P9 at the specified x,z centers; each has height 1.2 m and radius 0.35 m; the ground plane spans x,z ∈ [-6,6] at y=0. (Tolerance: ±0.01 m for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "CAM-P is a perspective camera at (8,7,10) looking at (0,0.6,0), fov 50°, near 0.1, far 100.",
+      "action": "Read the active camera on load and inspect its position, look direction, fov, near, and far values.",
+      "expected": "The active camera is perspective at (8,7,10), fov 50, near 0.1, far 100, and its view direction points at (0,0.6,0). (Tolerance: ±0.01 for position; ±0.1° for fov)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "CAM-O is an orthographic camera at (0,12,0) looking at (0,0,0) with up (0,0,-1), left/right/top/bottom = ±7, near 0.1, far 50.",
+      "action": "Press “2” or call window.setActiveCamera('orthographic'), then inspect the active camera parameters and the inactive-camera frustum.",
+      "expected": "CAM-O becomes active with position (0,12,0), left/right/top/bottom ±7, near 0.1, far 50, up (0,0,-1), and a wireframe frustum for CAM-P is present. (Tolerance: ±0.01 for position and bounds)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a pylon with the active camera must select it via THREE.Raycaster from the pointer’s normalized device coordinates.",
+      "action": "Call window.setActiveCamera('perspective'), project P5's center (0,0.6,0) to screen coordinates, dispatch a click there, then read window.getPickReport().",
+      "expected": "selectedId is 'P5'; hitPoint is within 0.4 m of (0,0.6,0) and has y in [0,1.2]; the status line contains 'P5'. (Tolerance: ±0.4 m for hitPoint; exact ID)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking empty space clears the selection and removes the pick ray.",
+      "action": "Select P5, then click a screen point that projects to empty ground away from all pylons, and read window.getPickReport().",
+      "expected": "selectedId is null, hitPoint is null, the pick-ray line is removed, and the status line reads “No selection”. (Tolerance: exact nulls and exact status text)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "For each pylon center, project it with the active camera and include the normalized device coordinates in that array.",
+      "action": "Call window.setActiveCamera('perspective') and read ndc[4] for P5; repeat with window.setActiveCamera('orthographic').",
+      "expected": "ndc has length 9; for P5, ndc[4] is [0,0] within 0.01 under both CAM-P and CAM-O because P5's center lies on each camera's view axis. (Tolerance: ±0.01 NDC)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Pressing “R” resets the active camera to CAM-P, clears the selection, and removes the pick ray.",
+      "action": "Select P5, switch to CAM-O, press “R”, then read window.getPickReport().",
+      "expected": "activeCamera is 'perspective', selectedId is null, hitPoint is null, and the status line reads “No selection”. (Tolerance: exact camera name and nulls)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setActiveCamera",
+      "signature": "window.setActiveCamera(name: 'perspective' | 'orthographic'): string",
+      "description": "Switches the active camera and returns the active camera name.",
+      "returns": "string"
+    },
+    {
+      "name": "getPickReport",
+      "signature": "window.getPickReport(): object",
+      "description": "Returns activeCamera, selectedId, hitPoint, and ndc array for the nine pylon centers.",
+      "returns": "object"
+    }
+  ]
+}

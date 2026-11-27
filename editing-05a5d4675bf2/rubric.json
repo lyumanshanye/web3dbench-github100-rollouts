@@ -1,0 +1,119 @@
+{
+  "version": "3.0",
+  "task": "editing-05a5d4675bf2",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Assign `userData.bodyId` to each rendered body mesh using these exact IDs: `sun`, `mercury`, `venus`, `earth`, `moon`, `mars`, `jupiter`, and maintain a lookup from bodyId to mesh.",
+      "action": "Read `window.getPickState().pickableBodyIds`; also verify via `window.getBodyScreenPosition` that each ID returns a non-null position.",
+      "expected": "pickableBodyIds equals the seven IDs in any order; each ID returns non-null from getBodyScreenPosition; Saturn returns null. (Tolerance: exact set equality)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "If the first intersection's object has a `bodyId`, set `selectedBodyId` to that ID; otherwise set it to `null`.",
+      "action": "Call `window.getBodyScreenPosition('earth')`, dispatch pointerdown and pointerup at that CSS pixel, then read `window.getPickState().selectedBodyId`.",
+      "expected": "selectedBodyId === 'earth'. (Tolerance: exact string)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Do not pick on drags larger than 4 pixels.",
+      "action": "First select Earth via `getBodyScreenPosition('earth')` and a click. Then dispatch pointerdown at (100,100), pointermove to `getBodyScreenPosition('mars')`, and pointerup at that Mars position; read `selectedBodyId`.",
+      "expected": "selectedBodyId remains 'earth' (no new pick). (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "linearly animate the camera over 0.6 seconds to `bodyWorld + normalize(camera.position - bodyWorld) * 8`, using the camera position and body world position captured at selection time",
+      "action": "Select Earth, wait 0.7 s, read `getPickState()`; compute distance from camera to bodyWorld and compare target to bodyWorld.",
+      "expected": "distance = 8 ± 0.2; target equals bodyWorld within 0.01 per component. (Tolerance: ±0.2 distance, ±0.01 components)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Pressing `Escape` clears `selectedBodyId` and linearly animates the camera back to `(21, 2, -100)` with target `(0, 0, 0)` over 0.6 seconds",
+      "action": "After selecting Earth, dispatch Escape, wait 0.7 s, read `getPickState()`.",
+      "expected": "selectedBodyId null; bodyWorld null; camera ≈ (21,2,-100) ±0.1; target ≈ (0,0,0) ±0.01. (Tolerance: ±0.1 camera, ±0.01 target)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "where `bodyWorld` is the focus target captured at selection time, or `null` when no body is selected, and `bodies` maps each pickable ID to its live world position",
+      "action": "Select Moon via `getBodyScreenPosition('moon')`, then immediately read `getPickState().bodyWorld` and `bodies.moon`.",
+      "expected": "bodyWorld is within 0.1 of bodies.moon and is not the local offset (1.4,0.4,0). (Tolerance: ±0.1)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "The Moon's world position must continue to change by more than 0.01 in at least one component over a 0.5 second interval as `moonGroup.rotation.y` advances.",
+      "action": "Record `getPickState().bodies.moon` at t0 and t0+0.5 s while no selection is active.",
+      "expected": "positions differ by more than 0.01 in at least one component, proving animation continues. (Tolerance: >0.01 change)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getPickState",
+      "signature": "window.getPickState()",
+      "description": "Returns live selection, camera, target, body world positions, and pickable body IDs as specified.",
+      "returns": "{ selectedBodyId: string|null, camera: [number,number,number], target: [number,number,number], bodyWorld: [number,number,number]|null, pickableBodyIds: string[], bodies: Record<string,[number,number,number]> }"
+    },
+    {
+      "name": "getBodyScreenPosition",
+      "signature": "window.getBodyScreenPosition(bodyId)",
+      "description": "Returns the live CSS-pixel position of the named pickable body relative to the canvas top-left, or null if not pickable.",
+      "returns": "[number, number] | null"
+    }
+  ]
+}

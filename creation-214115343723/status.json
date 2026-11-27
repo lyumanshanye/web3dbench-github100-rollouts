@@ -1,0 +1,17 @@
+{
+  "id": "f3e064b9-2998-51d7-9782-aca71899114e",
+  "sample_id": "creation-214115343723",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Scan Focus Inspector",
+  "status": "网页生成完成",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "petrbroz/forge-potree-demo",
+  "seed_id": null,
+  "source_url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",
+  "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "skipped_assets": []
+}

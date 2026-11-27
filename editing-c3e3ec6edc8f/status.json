@@ -1,0 +1,17 @@
+{
+  "id": "e784007e-2e7b-54bc-925a-eb912e0b7392",
+  "sample_id": "editing-c3e3ec6edc8f",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Click-to-focus car camera with reset",
+  "status": "网页生成完成",
+  "preview_url": "editing-c3e3ec6edc8f/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "ASouthernCat/simple-muscle-car",
+  "seed_id": null,
+  "source_url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-120dca95ca3d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "yaw should follow the cursor's horizontal position across ±45°",
+      "action": "Dispatch a mousemove event with clientX = window.innerWidth and clientY = window.innerHeight / 2, wait 1 s, then call window.getAstronautState().",
+      "expected": "state.yaw is +45° within 1° and state.rotationY equals +45° in radians within 0.01745 rad. (Tolerance: ±1° / ±0.01745 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "pitch should follow the cursor's vertical position across ±15°",
+      "action": "Dispatch a mousemove event with clientX = window.innerWidth / 2 and clientY = 0, wait 1 s, then call window.getAstronautState().",
+      "expected": "state.pitch is +15° within 1° and state.rotationX equals +15° in radians within 0.01745 rad. (Tolerance: ±1° / ±0.01745 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "add a 'Scale' slider to the existing debug panel",
+      "action": "Inspect the lil-gui panel DOM for a control labeled 'Scale' and read its min, max, and initial value.",
+      "expected": "A slider labeled Scale exists with min 0.5, max 2.0, and initial value 1.0. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "expose a small window.getAstronautState() helper",
+      "action": "Call window.getAstronautState() before and after dispatching a mousemove event with clientX = window.innerWidth * 0.75 and clientY = window.innerHeight * 0.25, waiting 1 s after the event.",
+      "expected": "The function exists and returns an object with numeric yaw, pitch, scale, rotationX, and rotationY fields; yaw and pitch change from their initial values after the non-center mouse movement.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "scales the astronaut from 0.5 to 2.0",
+      "action": "Set the Scale slider to 2.0, read window.getAstronautState().scale and window.astronautGroup.scale.x, then set it to 0.5 and read both again.",
+      "expected": "state.scale and window.astronautGroup.scale.x are 2.0 and 0.5 respectively within 0.01. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getAstronautState",
+      "signature": "window.getAstronautState(): { yaw: number, pitch: number, scale: number, rotationX: number, rotationY: number }",
+      "description": "Returns the astronaut's current yaw and pitch in degrees, uniform scale, and the group's rotation.x/rotation.y in radians.",
+      "returns": "Object with numeric yaw, pitch, scale, rotationX, and rotationY fields."
+    }
+  ]
+}

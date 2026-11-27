@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "editing-5b1b58f67c3b",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Keep exactly three cubes with IDs `cube-0`, `cube-1`, and `cube-2` in creation order.",
+      "action": "Load /vr-draggable, wait for scene initialization, and inspect the scene graph for the three cube meshes.",
+      "expected": "Exactly three cube meshes exist with IDs cube-0, cube-1, cube-2; positions are (-2,1,0), (0,1,0), (2,1,0) and scale is (0.25,0.25,0.25). (Tolerance: 1e-6 for positions and scale)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Thus at `t = 0` the rotations are `0`, `Math.PI / 6`, and `Math.PI / 3` radians.",
+      "action": "Call window.set_animation_time(0), then call window.log_stat() and inspect cube.rotation.y in the live scene.",
+      "expected": "log_stat().t is 0 and rotationY values are 0.000000, 0.523599, 1.047198 (rounded to 6 decimals). (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "after `window.set_animation_time(2)`, the three cubes must have Y rotations `1.0`, `2.0 + Math.PI / 6`, and `3.0 + Math.PI / 3` radians, within `1e-6`.",
+      "action": "Call window.set_animation_time(2), then call window.log_stat() and inspect cube.rotation.y in the live scene.",
+      "expected": "rotationY values are 1.000000, 2.523599, 4.047198 within 1e-6; cube positions and scales are unchanged. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "If `seconds` is not a finite number or is negative, ignore the call and keep the current `t`.",
+      "action": "Set t to 2, call window.set_animation_time(-1) and window.set_animation_time(NaN), then read window.log_stat().",
+      "expected": "t remains 2 and rotations remain 1.000000, 2.523599, 4.047198 within 1e-6. (Tolerance: exact for t; 1e-6 for rotations)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "If `seconds` is greater than `120`, clamp it to `120`.",
+      "action": "Call window.set_animation_time(999), then call window.log_stat().",
+      "expected": "t is 120 and rotationY values are 60.000000, 120.523599, 181.047198 within 1e-6. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "The cubes must still be registered with `useHand()` so pinch grabbing remains available.",
+      "action": "Inspect pages/vr-draggable.vue and the live scene registration; verify each cube is passed to objectEntity(cube) and no animation code overwrites cube.position.",
+      "expected": "All three cubes are registered with useHand and their positions remain at the baseline values after animation time changes. (Tolerance: qualitative for registration; 1e-6 for positions)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "set_animation_time",
+      "signature": "set_animation_time(seconds: number): number",
+      "description": "Sets the virtual animation time t in seconds, ignoring non-finite or negative input and clamping values above 120 to 120; returns the resulting t.",
+      "returns": "number"
+    },
+    {
+      "name": "log_stat",
+      "signature": "log_stat(): { t: number, cubes: Array<{ id: string, rotationY: number }> }",
+      "description": "Returns the current virtual time and the three cube IDs with their Y rotations rounded to 6 decimal places.",
+      "returns": "{ t: number, cubes: Array<{ id: string, rotationY: number }> }"
+    }
+  ]
+}

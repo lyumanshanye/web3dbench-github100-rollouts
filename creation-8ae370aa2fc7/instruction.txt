@@ -1,0 +1,11 @@
+Build a single-page Three.js app called “Dolly Zoom Calibration Bench” that demonstrates a dolly zoom on a procedural city block. Use a clean starter with Three.js available locally; do not load models, images, or network assets. Use meters, Y-up, and a perspective camera.
+
+1. Scene: create exactly 36 box meshes in a 6×6 grid on the XZ plane. Each box has a 1×1 footprint. For column i and row j (both 0–5), set height h = 1 + ((i * 7 + j * 13) % 9) * 0.5, so heights range from 1.0 to 5.0. Place the box center at x = -5 + 2*i, z = -5 + 2*j, y = h/2. Use one shared MeshStandardMaterial or MeshPhysicalMaterial with color 0x7744cb. Add a ground plane at y=0 and a point light.
+
+2. Camera and dolly-zoom math: use a PerspectiveCamera with near 0.1 and far 10000. The look-at target is T = (0, 2, 0). At progress p = 0, the camera is at C0 = (0, 4, 16) and fov = 60°. Define d0 = |C0 - T| and R = d0 * tan(30°). For any p in [0,1], set fov = lerp(60, 15, p) and distance d = R / tan(fov/2). Keep the camera on the ray from T through C0: C = T + normalize(C0 - T) * d. Call camera.updateProjectionMatrix() after changing fov.
+
+3. Controls: add a range input with id “progress”, min 0, max 1, step 0.01, and a text readout showing progress to two decimals. Add a “Play” button that advances progress from its current value to 1 at 0.25 units per second, then stops at 1. Add a “Reset” button that sets progress to 0. The slider and buttons must update the camera immediately.
+
+4. Test API: expose window.setDollyProgress(p), which clamps p to [0,1], updates the slider, readout, and camera, and returns the applied progress. Expose window.logDollyState(), which returns an object with progress, fov in degrees, distance from T to the camera, camera position as {x,y,z}, and screenRadius = distance * tan(fov/2 in radians). The screenRadius must stay within 0.01 of R for all p.
+
+5. Resize: keep the canvas full-window and update camera aspect and renderer size on window resize. Do not use Math.random for geometry; the scene must be identical on every reload.

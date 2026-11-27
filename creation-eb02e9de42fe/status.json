@@ -1,0 +1,17 @@
+{
+  "id": "6bdf24d9-a586-5635-8640-1969a9b2c1ff",
+  "sample_id": "creation-eb02e9de42fe",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Affine Triangle Weaver",
+  "status": "网页生成完成",
+  "preview_url": "creation-eb02e9de42fe/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "nicoptere/FluffyPredator",
+  "seed_id": null,
+  "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

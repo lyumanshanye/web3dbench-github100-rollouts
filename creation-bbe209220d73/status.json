@@ -1,0 +1,17 @@
+{
+  "id": "93b3e076-e04f-5a3d-bd6c-a6a30703ec66",
+  "sample_id": "creation-bbe209220d73",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Spin-and-Pin Globe",
+  "status": "网页生成完成",
+  "preview_url": "creation-bbe209220d73/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "arscan/encom-globe",
+  "seed_id": null,
+  "source_url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

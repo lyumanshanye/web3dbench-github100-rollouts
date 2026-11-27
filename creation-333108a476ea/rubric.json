@@ -1,0 +1,129 @@
+{
+  "version": "3.0",
+  "task": "creation-333108a476ea",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T06",
+    "T07"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a 20 m × 20 m ground plane centered at the origin at y=0, color #20242c.",
+      "action": "Inspect the live scene geometry for the ground plane and the three target panels.",
+      "expected": "Ground plane is 20 by 20 m at y=0; panels are 4 by 3 m with +Z normals centered at P1=(-6,1.5,-4), P2=(0,1.5,-6), and P3=(6,1.5,-4). (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "C1 is at (0,2,8) looking at (0,1.5,0) with fov 50.",
+      "action": "Inspect the four camera objects and their transforms.",
+      "expected": "C1–C4 match the specified positions, look-at targets, and fov values; near=0.1 and far=200. (Tolerance: ±0.01 m and ±0.1°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Expose `window.setCamera(index)` that sets the active camera to the given 0–3 index and returns that index.",
+      "action": "Call window.setCamera(2), then read window.getState().",
+      "expected": "getState().cameraIndex is 2, and C3 remains at (10,3,6) looking at (6,1.5,-4). (Tolerance: exact integer; ±0.01 m for position)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Raycast from the active camera through that NDC against the three panels.",
+      "action": "With camera 0 active, call window.pickAt(0,0).",
+      "expected": "Returns panelId 2 with u≈0.500 and v≈0.375, because the C1 forward ray hits P2 at world (0,1.125,-6). (Tolerance: ±0.01 for u and v)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "If no panel is hit, clear the selection, restore all panel colors, and set the status text to `none`.",
+      "action": "Call window.pickAt(0.9,0.9) from camera 0, then read window.getState().",
+      "expected": "Returns null; selectedPanelId is null; statusText is exactly \"none\". (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "set its material color to #ffffff",
+      "action": "Call window.pickAt(0,0), then read window.getState().",
+      "expected": "selectedPanelId is 2, selectedColor is \"#ffffff\", and statusText is \"P2 u=0.500 v=0.375\". (Tolerance: exact string; ±0.001 for u and v)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "C3 is at (10,3,6) looking at (6,1.5,-4) with fov 45.",
+      "action": "Call window.setCamera(2), then call window.pickAt(0,0).",
+      "expected": "Returns panelId 3 with u≈0.500 and v≈0.500, because the C3 forward ray hits P3 at its center. (Tolerance: ±0.01 for u and v)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "pickAt",
+      "signature": "window.pickAt(ndcX, ndcY)",
+      "description": "Raycasts from the active camera through the given NDC coordinates, updates selection and status text exactly like a pointer click, and returns the hit panel data or null.",
+      "returns": "{panelId: number, u: number, v: number} | null"
+    },
+    {
+      "name": "setCamera",
+      "signature": "window.setCamera(index)",
+      "description": "Sets the active camera to the given 0–3 index and returns that index.",
+      "returns": "number"
+    },
+    {
+      "name": "getState",
+      "signature": "window.getState()",
+      "description": "Returns the current camera index, selected panel id, hit UV coordinates, status text, and selected panel color.",
+      "returns": "{cameraIndex: number, selectedPanelId: number|null, u: number|null, v: number|null, statusText: string, selectedColor: string|null}"
+    }
+  ]
+}

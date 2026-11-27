@@ -1,0 +1,122 @@
+{
+  "version": "3.0",
+  "task": "editing-987fa7318b8a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Calling `diamondSquare()` twice on the same instance with the same seed must return element-wise identical arrays.",
+      "action": "In the browser console run `var b = new TerrainBuilder(64, 64, 64, 500, 50, 7); var r1 = b.diamondSquare(); var r2 = b.diamondSquare();` and compare every cell of the two 65x65 arrays.",
+      "expected": "All 4225 cells match pairwise with no difference above 1e-9, and `b.smoothingFactor` is still 500 after both calls. (Tolerance: 1e-9 absolute per cell)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "every border cell must equal `-50`",
+      "action": "Run `var t = new TerrainBuilder(64, 64, 64, 500, 50, 3).diamondSquare();` and read `t[0][j]`, `t[i][0]`, `t[64][j]` and `t[i][64]` for all `0 <= i, j <= 64`.",
+      "expected": "Every border cell equals exactly -50; no border cell retains a raw fractal value. (Tolerance: exact (0))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "its geometry bounding box Y extent must equal `max - min` of the heightmap within `1e-3`",
+      "action": "Call `window.regenerate(11)`, read `window.terrainStats()`, then call `land.geometry.computeBoundingBox()` and read `land.geometry.boundingBox.max.y - land.geometry.boundingBox.min.y`.",
+      "expected": "The bounding box Y extent equals `stats.max - stats.min` within 1e-3. (Tolerance: 1e-3 absolute)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "The land mesh must stay at position `(0, 0, 0)`",
+      "action": "After `window.regenerate(11)`, read `land.position.x`, `land.position.y`, `land.position.z` and confirm the original 5000x5000 water surface is still a child of the scene.",
+      "expected": "land.position is (0, 0, 0) and the pre-existing water surface mesh remains in the scene graph. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Two calls with the same seed must produce the same `checksum`",
+      "action": "Call `window.regenerate(42)` and record `window.terrainStats().checksum`; call `window.regenerate(42)` again and record it; then call `window.regenerate(43)` and record it.",
+      "expected": "The two seed-42 checksums are identical integers and the seed-43 checksum differs from both. (Tolerance: exact integer equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "leaves the scene child count unchanged",
+      "action": "Record `scene.children.length`, call `window.regenerate(5)` three times, then record `scene.children.length` again.",
+      "expected": "The scene child count is identical before and after the three regenerations. (Tolerance: exact integer equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "`landFraction` is the number of interior cells with height greater than `0` divided by `(segments-1)^2`",
+      "action": "Call `window.terrainStats()` and check the returned object has keys seed, segments, min, max, mean, border, landFraction, checksum; then recompute landFraction from the live heightmap.",
+      "expected": "All eight keys are present, `0 <= landFraction <= 1`, and the reported value matches the recomputed count of interior cells with height > 0 divided by 3969. (Tolerance: 1e-9 absolute)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "terrainStats",
+      "signature": "window.terrainStats()",
+      "description": "Returns a plain object {seed, segments, min, max, mean, border, landFraction, checksum} describing the current heightmap, with min/max/mean/checksum taken over the segments x segments block copied into the mesh.",
+      "returns": "object"
+    },
+    {
+      "name": "regenerate",
+      "signature": "window.regenerate(seed)",
+      "description": "Rebuilds the heightmap in place for the given 32-bit seed, refreshes land geometry vertices and normals, and leaves the scene child count unchanged.",
+      "returns": "void"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "7ff08002-7807-5f4a-98da-04cee0d00813",
+  "sample_id": "creation-d118de08948a",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Bloch Sphere Gate-Sequence Playback",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "Teddy55Codes/BlochSphere",
+  "seed_id": null,
+  "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
+}

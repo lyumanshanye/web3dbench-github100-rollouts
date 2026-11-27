@@ -1,0 +1,78 @@
+{
+  "id": "6e44ad73-bb54-5c77-9a51-14ffc046df02",
+  "sample_id": "creation-e1da0f9097d8",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Pocket Planet Picker",
+  "status": "网页生成完成",
+  "preview_url": "creation-e1da0f9097d8/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 58,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-52-224Z.jpeg",
+          "evidence/page-2026-11-27T19-10-16-089Z.jpeg",
+          "evidence/page-2026-11-27T19-10-46-139Z.jpeg"
+        ],
+        "reason": "All stated requirements were delivered: procedural glowing Sun with five planets, starting overview camera, constant-distance drag orbit, wheel zoom, exact-name status with obvious highlight, eased focus with following orbit target, and empty-space reset to overview.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-23-599Z.jpeg",
+          "evidence/page-2026-11-27T19-11-20-528Z.jpeg",
+          "evidence/page-2026-11-27T19-10-46-139Z.jpeg"
+        ],
+        "reason": "Orbit, zoom, canvas click selection, panel buttons, keyboard activation, repeat selection and empty-space recovery all worked reliably and naturally, with clear status and highlight feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-03-285Z.jpeg",
+          "evidence/page-2026-11-27T19-10-08-175Z.jpeg",
+          "evidence/page-2026-11-27T19-10-23-599Z.jpeg"
+        ],
+        "reason": "Shapes, sizes, spacing, plane alignment, occlusion, perspective and lighting are coherent across overview, oblique, zoomed and focused views; planet selection correctly re-centers the spatial target.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-10-52-023Z.jpeg",
+          "evidence/page-2026-11-27T19-11-03-526Z.jpeg",
+          "evidence/page-2026-11-27T19-11-27-090Z.jpeg"
+        ],
+        "reason": "All standard and repeat flows, both viewport sizes and reload loaded and operated reliably; only a nonblocking favicon 404 appeared in diagnostics.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-52-224Z.jpeg",
+          "evidence/page-2026-11-27T19-11-27-090Z.jpeg",
+          "evidence/page-2026-11-27T19-11-12-354Z.jpeg"
+        ],
+        "reason": "Coherent, purposeful presentation: dark starfield, warm emissive Sun, restrained orbit rings, consistent material palette, legible typography and panel, and selection highlights that clearly improve state understanding.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 15
+  },
+  "source": "ANONYMOUS-U7P4L/BEST",
+  "seed_id": null,
+  "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

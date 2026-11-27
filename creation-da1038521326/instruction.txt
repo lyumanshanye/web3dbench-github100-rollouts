@@ -1,0 +1,18 @@
+Build a self-contained Three.js browser app called “Snap Placement Studio” that recreates the PolySnap idea — pick a spot in a live 3D view and drop a procedural asset there — without any network, model files, or AR hardware. Use the clean starter (a single HTML page plus a module script with Three.js and OrbitControls available locally). Y is up, one unit is one meter, and all geometry is procedural.
+
+1. World and camera. Add a ground plane mesh named `ground` that is 10 m × 10 m, lies at y = 0, and covers x, z ∈ [-5, 5]. Add a 1 m grid helper. Use a PerspectiveCamera with fov 55, near 0.01, far 100, initial position (0, 2.2, 4.5), looking at (0, 0.6, 0). Enable OrbitControls for this default “Orbit” mode.
+
+2. Asset catalog. Define this inline catalog and build each asset as a Group whose main box is named `asset-<id>` and whose box is centered at local y = height/2 so the group origin sits on the ground:
+   - turkey: footprint 0.6 × 0.6, height 0.75, color 0xd98b3a
+   - robot: footprint 0.5 × 0.5, height 1.0, color 0x4a90d9
+   - crate: footprint 0.8 × 0.8, height 0.8, color 0x8a6d3b
+   - beacon: footprint 0.3 × 0.3, height 1.4, color 0x3ad9a0
+   A row of four buttons selects the active asset; “turkey” is active initially.
+
+3. Placement by picking. On pointerdown, raycast from the camera through the pointer. If the first hit is `ground` and the hit point satisfies |x| ≤ 4.5 and |z| ≤ 4.5 and fewer than 8 assets are placed, snap x and z to the nearest 0.25 m and add the active asset at (x, 0, z). If the point is outside the bounds or 8 assets already exist, place nothing and write “out of bounds” or “limit reached” to a status line. Each placement gets a monotonically increasing integer id starting at 1.
+
+4. Selection. Raycast placed assets before the ground. Clicking a placed asset selects it, tints its main box with emissive 0x333333, and shows `id`, `assetId`, and rounded x/z in a side panel; clicking empty ground clears the selection. Selecting an existing asset must never create a new placement.
+
+5. Camera modes. A “Device” button sets the camera to position (0, 1.6, 3.0), lookAt (0, 0.8, 0), fov 60, and disables OrbitControls; an “Orbit” button restores the initial pose and re-enables controls. A “Frame All” button sets the camera to look at the center of the placements' bounding box from 2× its radius away along the (0.6, 0.5, 1) direction; with no placements it restores the initial pose.
+
+6. State logging. Expose `window.log_state()` returning a JSON string with double-quoted keys, e.g. {"mode": "Orbit", "selectedId": null, "placements": [{"id": 1, "assetId": "turkey", "x": 0.0, "z": 0.0}]}, with placements in id order and x/z rounded to 2 decimals. Expose `window.reset_scene()` that removes all placements, clears selection, and restores the initial Orbit camera pose.

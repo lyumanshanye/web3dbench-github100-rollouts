@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090d15'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23ffb547'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%235d9fe0'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%2335a7ff'/%3E%3C/svg%3E" />
+    <title>Depth Luma Reprojection Bench</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-4743b51a9d83/site/assets/index-DH67lOAq.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-4743b51a9d83/site/assets/index-DOf5TZDQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="title-block">
+          <h1>Depth Luma Reprojection Bench</h1>
+          <p class="subtitle">8 × 6 depth grid · interactive point-cloud inspection</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Visible points</span>
+            <strong id="visible-count">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Selected</span>
+            <strong id="selected-summary">None</strong>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="viewport-panel">
+          <div id="viewport">
+            <canvas id="scene" width="800" height="800" aria-label="3D depth point cloud"></canvas>
+            <div class="viewport-hint">Drag to orbit · Scroll to dolly · Click a point to inspect</div>
+            <div class="empty-message" id="empty-message" hidden>No points at this cutoff</div>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Inspection controls">
+          <section class="control-card">
+            <h2>Point cloud</h2>
+            <label for="cutoff">
+              <span>Depth cutoff</span>
+              <output id="cutoff-value">0.99</output>
+            </label>
+            <input id="cutoff" type="range" min="0" max="1" step="0.01" value="0.99" />
+            <div class="range-ends"><span>0.00</span><span>1.00</span></div>
+
+            <label for="point-size">
+              <span>Point size</span>
+              <output id="point-size-value">3 px</output>
+            </label>
+            <input id="point-size" type="range" min="1" max="10" step="1" value="3" />
+            <div class="range-ends"><span>1 px</span><span>10 px</span></div>
+          </section>
+
+          <section class="control-card">
+            <h2>Selected sample</h2>
+            <div id="readout" class="readout">
+              <p class="placeholder">Click a point in the viewport to inspect its cell.</p>
+            </div>
+          </section>
+
+          <section class="control-card legend-card">
+            <h2>Legend</h2>
+            <div class="legend-row"><span class="swatch normal"></span>Depth sample</div>
+            <div class="legend-row"><span class="swatch selected"></span>Selected sample</div>
+            <p class="note">Near depths are warm; far depths are cool.</p>
+          </section>
+
+          <section class="control-card camera-card">
+            <h2>Camera</h2>
+            <button id="reset-camera" type="button">Reset view</button>
+            <p class="note">Orbit target: (0, 0, −1.5)<br />Dolly distance: 1.0–8.0 m</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

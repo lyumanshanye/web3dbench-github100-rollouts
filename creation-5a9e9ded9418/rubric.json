@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-5a9e9ded9418",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "make the motion driven purely by that time value rather than by wall-clock time",
+      "action": "Pause playback, record the merged surface's world-space bounding box, scrub to t = 2.0 s, then scrub to t = 5.0 s and back to t = 2.0 s, and compare the two samples taken at t = 2.0 s.",
+      "expected": "Both samples at t = 2.0 s produce the same bounding-box min/max values and the same vertex count, showing the surface depends only on the scrub time and not on how long the page has been open. (Tolerance: exact: max component difference <= 1e-4 scene units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "Give me a play/pause button and a scrubber",
+      "action": "Press play, let the animation run for about one second, press pause, capture the scrub time and the surface bounding box, wait two seconds of wall-clock time, then capture both again; finally press play again and capture the scrub time after about half a second of running.",
+      "expected": "While paused, the scrub time and the surface bounding box are unchanged between the two captures; after pressing play again the scrub time advances from the captured paused value (and the surface bounding box changes with it), confirming playback resumes from that same time value. (Tolerance: exact: no change in reported time or bounding box beyond 1e-4 while paused; resumed time must increase by more than 0.05 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "a small readout that tells me how many blobs are in the scene and how big the merged surface is",
+      "action": "Read the blob-count value shown in the readout, move the blob slider to a different value, and read the readout again.",
+      "expected": "The readout's blob count always equals the current slider value, and the readout also shows numeric surface size values in scene units. (Tolerance: exact integer match for the blob count)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "showing the merged surface's bounding-box dimensions in scene units as three numbers",
+      "action": "Compute the world-space bounding box of the merged surface mesh from the live scene and compare its width, height and depth against the three size numbers printed in the readout, in the same order.",
+      "expected": "The readout's three size numbers agree with the mesh bounding-box width, height and depth in scene units, and the box is non-degenerate on all three axes. (Tolerance: within 2% or 0.01 scene units, whichever is larger, per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Let me drag to orbit and scroll to zoom",
+      "action": "Drag horizontally across the canvas, then scroll the wheel over the canvas, sampling the camera state before and after each gesture.",
+      "expected": "Dragging changes the camera azimuth around the blob cluster and scrolling changes the camera distance, with the cluster remaining in view after both gestures.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

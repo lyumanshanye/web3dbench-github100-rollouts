@@ -1,0 +1,19 @@
+You are editing the frozen Ionic/Three.js demo at the supplied commit. Keep the existing three-tab flow, the `geometry` input behavior, the red wireframe `MeshBasicMaterial`, and the camera setup. Replace only the frame-count rotation in `src/components/scenegraph/scenegraph.ts` with a deterministic, time-based keyframe animation, and expose a small debug API for verification.
+
+1. Preserve the existing geometry mapping: `box` -> `BoxGeometry(500, 500, 500)`, `cylinder` -> `CylinderGeometry(200, 200, 600)`, and any other value -> `SphereGeometry(400)`. Keep the camera at `PerspectiveCamera(75, aspect, 1, 10000)` with `position.z = 1000`. Do not add lights, textures, or external assets.
+
+2. Add an 8.0-second looping timeline for the existing `mesh`. Use linear interpolation between these keyframes, with rotation in radians, position in world units, and uniform scale:
+   - t=0.0: rotation (0, 0, 0), position (0, 0, 0), scale 1.00
+   - t=2.0: rotation (π/2, π/4, 0), position (0, 80, 0), scale 1.25
+   - t=4.0: rotation (π, π/2, 0), position (0, 0, 0), scale 1.00
+   - t=6.0: rotation (3π/2, 3π/4, 0), position (0, -80, 0), scale 0.75
+   - t=8.0: same as t=0.0
+   At exactly t=8.0, wrap to t=0.0. For any finite input t, wrap with `((t % 8) + 8) % 8`; for non-finite input, ignore the call and leave the current state unchanged.
+
+3. Add `window.setAnimationTime(seconds)` that applies the wrapped timeline time immediately, even when animation is stopped, and updates the mesh transform. Add `window.getAnimationState()` that returns a plain object with `time` (wrapped seconds in [0, 8)), `rotation` ([x,y,z] radians), `scale` ([x,y,z]), `position` ([x,y,z]), and `playing` (boolean). Round no values; return numbers.
+
+4. Make `startAnimation()` time-based: record a start timestamp with `performance.now()`, set `playing` true, and on each `requestAnimationFrame` compute elapsed seconds since start, add it to the timeline time at start, and call the same update path as `setAnimationTime`. `stopAnimation()` must set `playing` false and freeze the current wrapped time; it must not reset the mesh. Starting again resumes from the frozen time, not from zero.
+
+5. Keep renderer sizing behavior in `startAnimation()` using the container's `clientWidth` and `clientHeight`. The animation must remain deterministic: at a given wrapped time, the mesh transform must match the keyframe interpolation within 0.001 for rotation/position and 0.001 for scale, regardless of frame rate. For live timing checks, allow up to 0.15 s of wall-clock drift.
+
+6. Do not change the page templates, tab navigation, or the public `geometry` input. The debug API must be available after the component initializes.

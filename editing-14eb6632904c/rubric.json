@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "editing-14eb6632904c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "add a `THREE.GridHelper` named `groundGrid` at `y = 0`, with 60-unit cell spacing, spanning at least `x, z ∈ [-360, 360]` (e.g., size 720 with 12 divisions), and a distinct center line color.",
+      "action": "Inspect the live scene for an object named `groundGrid`; read its position.y, its size/divisions, its bounding extent in x and z, and the two colors passed to the GridHelper constructor (center line vs. grid line).",
+      "expected": "A GridHelper named `groundGrid` exists at y=0 with 60-unit spacing (size/divisions = 60) and spans at least ±360 in x and z; its center line color differs from its grid line color; it does not cast or receive shadows. (Tolerance: ±0.5 units on position and extent; spacing exact; colors must differ)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Expose `window.log_stat()` returning a JSON-serializable object",
+      "action": "Call `window.log_stat()` and compare its `camera` field to the live camera position; check the presence and types of `tileCount`, `carCount`, `hovered`, and `cars`.",
+      "expected": "`log_stat()` returns an object whose `camera` matches the live camera position, with numeric `tileCount` and `carCount`, `hovered` either null or `{gx, gz}`, and `cars` an array of `{x, z, speed}`. (Tolerance: camera ±0.01 units; structure exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "the z-bound wrap checks currently modify `car.position.x`; change them to modify `car.position.z`",
+      "action": "Inspect the z-bound wrap branches in `render()` and, if cars are loaded, drive a car past z < -320 or z > 160 and observe which coordinate changes.",
+      "expected": "The z-bound branches adjust `car.position.z` (not `car.position.x`) by `LEAP * 2`, keeping thresholds z < -320 and z > 160. (Tolerance: exact coordinate axis; shift = 480 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "compute `gx = Math.round(tile.position.x / 60)` and `gz = Math.round(tile.position.z / 60)`",
+      "action": "Move the pointer over a loaded tile (picking must use the recursive `intersectObjects(tileList, true)` call) and read `log_stat().hovered`; compare gx/gz to the tile's world position divided by 60.",
+      "expected": "When a tile is under the pointer, `hovered` equals `{gx: round(x/60), gz: round(z/60)}` for that tile; when the pointer is off all tiles, `hovered` is null. (Tolerance: exact integers)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Highlight the hovered tile by setting its `scale` to `1.05` on all axes",
+      "action": "Hover a tile and read its scale; move off and read the previously hovered tile's scale.",
+      "expected": "The hovered tile's scale is 1.05 on all axes; the previously hovered tile returns to 1.0. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "each rounded to 3 decimals",
+      "action": "Call `window.log_stat()` and inspect each entry of `cars`; compare `x`, `z`, and `speed` against the live car objects' `position.x`, `position.z`, and `speed`.",
+      "expected": "Every `cars[i].x`, `cars[i].z`, and `cars[i].speed` equals the corresponding live value rounded to exactly 3 decimal places (e.g. 12.346, not 12.3456789). (Tolerance: exact to 3 decimals)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a JSON-serializable snapshot of scene state: camera position, tileCount, carCount, hovered grid coordinates, and per-car positions/speeds rounded to 3 decimals.",
+      "returns": "{ camera: {x, y, z}, tileCount: number, carCount: number, hovered: {gx, gz} | null, cars: Array<{x, z, speed}> }"
+    }
+  ]
+}

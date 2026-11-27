@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-3228676dc849",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "for example the point should end up at world (10,30,-20)",
+      "action": "Load the page with the point file selected by default; read the imported group's rotation.x and the point's world position, taking it either from the Points object's position or from the single vertex of its BufferGeometry transformed by the group matrix.",
+      "expected": "The imported group has rotation.x approximately -1.5708 rad, and the point's world position is (10, 30, -20) within 0.01 units whether it is stored as the Points object's position or as a geometry vertex. (Tolerance: ±0.01 units; ±0.001 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "switching should clear the old sketch and show only the new one",
+      "action": "Use the dropdown to select the line file; count the imported group's children and read the line geometry's endpoint positions in world space.",
+      "expected": "The group contains exactly one line object (THREE.Line or THREE.LineSegments) and no leftover point or arc children; endpoints are (-30, 0, -13) and (31, 0, -42) within 0.01 units. (Tolerance: ±0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "arcs as smooth sampled curves that respect the radius and angles (not a unit circle)",
+      "action": "Select the arc file; sample the arc geometry's points and measure their distance from the world origin plus the first and last point positions.",
+      "expected": "All sampled points lie at radius 5 ±0.05 from the origin; the first point is (5, 0, 0) and the last is (0, 0, -5) within 0.05 units. (Tolerance: ±0.05 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Add a small readout that says how many entities were drawn and what type they were",
+      "action": "Load the mixed fixture containing one valid point `116,1,2,3;` and one unknown type `999,4,5,6;`; read the on-page readout text.",
+      "expected": "The readout reports 1 drawn entity and names the drawn entity type as 116 (point), e.g. '1 drawn (116 point)'. (Tolerance: qualitative; drawn count and type label must match exactly)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "if a line has an unknown type, skip it and count it as skipped instead of crashing",
+      "action": "With the same mixed fixture loaded, inspect the scene graph and check the console for thrown errors.",
+      "expected": "The readout reports 1 skipped entity, the scene contains exactly one Points child and no extra geometry for type 999, and no exception is thrown. (Tolerance: qualitative; skipped count must match exactly)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

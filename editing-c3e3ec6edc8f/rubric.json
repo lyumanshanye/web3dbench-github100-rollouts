@@ -1,0 +1,100 @@
+{
+  "version": "3.0",
+  "task": "editing-c3e3ec6edc8f",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the OrbitControls target should move to that object's world-space bounding-box center (Box3.setFromObject(body).getCenter()), and the camera should end up 5.5 units away from that target while keeping the current viewing direction (new camera position = target + normalize(old camera position - old target) * 5.5)",
+      "action": "In the running app, call window.focusCarPart('车身'), wait up to 0.5 s for the focus to settle, then read controls.target and camera.position.",
+      "expected": "controls.target matches Box3.setFromObject(body).getCenter() within 0.05 units; camera is 5.5 ±0.05 units from target; camera-to-target direction matches the pre-focus direction within 0.02; focus settles within 0.5 s. (Tolerance: 0.05 units; 0.02 direction; settle <= 0.5 s)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "when I click any mesh under the object named '车身'",
+      "action": "Use browser automation to project a descendant mesh of '车身' to screen coordinates and click it, then wait up to 0.5 s for the focus to settle.",
+      "expected": "The click triggers focus; controls.target becomes the body bounding-box center and camera distance is 5.5 ±0.05 after settling within 0.5 s. (Tolerance: 0.05 units; settle <= 0.5 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking empty space (a click that misses the car body) or pressing Escape should reset the camera to the original default view at (-4.47, 3.77, -6.47) with target (0, 0.5, 0), and either should also cancel any in-flight focus.",
+      "action": "After focusing, click a canvas point that misses all car-body meshes; then focus again, wait up to 0.5 s, and press Escape; also start a focus and press Escape immediately.",
+      "expected": "controls.target returns to (0, 0.5, 0) and camera.position returns to (-4.47, 3.77, -6.47) within 0.05 units; reset is immediate on the next frame; an Escape during an in-flight focus cancels it and leaves the default view. (Tolerance: 0.05 units; immediate reset)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keep the existing orbit/zoom limits (minDistance 3.8, maxDistance 19.5, maxPolarAngle Math.PI/2 - Math.PI/36, enablePan false) and don't break the intro or the Space animation.",
+      "action": "Read controls.minDistance, maxDistance, maxPolarAngle, and enablePan after the edit; reload and confirm the intro completes, then press Space and confirm the first glTF animation clip replays.",
+      "expected": "minDistance 3.8, maxDistance 19.5, maxPolarAngle Math.PI/2 - Math.PI/36, and enablePan false remain unchanged; the intro completes and Space replays the animation. (Tolerance: exact numeric equality; animation running)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Also expose window.focusCarPart(name) and window.resetCameraView() so I can test it without hunting for pixels; if the name isn't found, leave the camera unchanged.",
+      "action": "Check typeof window.focusCarPart and window.resetCameraView; call focusCarPart('missing') and compare camera state.",
+      "expected": "Both are functions; focusCarPart('missing') leaves camera position and target unchanged within 0.001. (Tolerance: 0.001 units)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "focusCarPart",
+      "signature": "focusCarPart(name: string): void",
+      "description": "Focus the OrbitControls target on the named object's world-space bounding-box center and place the camera 5.5 units away while preserving the current viewing direction; no-op if the name is not found."
+    },
+    {
+      "name": "resetCameraView",
+      "signature": "resetCameraView(): void",
+      "description": "Immediately restore camera.position to (-4.47, 3.77, -6.47) and controls.target to (0, 0.5, 0)."
+    }
+  ]
+}

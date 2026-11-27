@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "editing-a9ec117f3524",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "open it with `?fixture=1` and have it skip the camera prompt",
+      "action": "Load index.html with the query string ?fixture=1 in a browser with no camera permission granted; wait for the scene to initialize.",
+      "expected": "The page does not call getUserMedia or show a camera-permission prompt; the point-cloud scene and renderer are created, and window.depthcamState() is available. (Tolerance: no prompt; ready within 5 s)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "build the same 640×480 point cloud from a generated depth image",
+      "action": "In fixture mode, read window.depthcamState().pointCount and inspect the scene's point geometry.",
+      "expected": "pointCount is 307200 (640 × 480), matching the baseline point grid. (Tolerance: exact integer)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "a centered rectangle that is half the frame width and half the frame height at depth 0.5",
+      "action": "In fixture mode, read window.depthcamState().visiblePointCount and compare it with the number of vertices whose normalized x and y both fall in the middle half of the frame.",
+      "expected": "visiblePointCount is 76800 (320 × 240), because the background at depth 1.0 is discarded by the shader. (Tolerance: exact integer)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "click on the cloud and see the depth under the cursor; map the click to the 640×480 depth image and show the sampled depth in a small overlay or console",
+      "action": "In fixture mode, dispatch a click at the center of the WebGL canvas, then read window.depthcamState().lastPick.depth and inspect the overlay or console output.",
+      "expected": "lastPick.depth is 0.5, the depth of the centered rectangle at the canvas center, and the overlay or console shows the sampled depth (for example, contains 0.5 or 0.50). (Tolerance: depth ±0.01; displayed value matches within ±0.01)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "camera starts at 0, 0, 500 and looks at 0, 0, -1000), and the normal camera path should still work when `?fixture=1` is absent.",
+      "action": "In fixture mode, read window.depthcamState().cameraPosition and window.depthcamState().cameraLookAt; then load index.html without ?fixture=1 and observe startup.",
+      "expected": "Initial camera position is (0, 0, 500) and cameraLookAt is (0, 0, -1000); without ?fixture=1 the page follows the normal camera path (attempts getUserMedia or shows a camera prompt) and does not enter fixture mode. (Tolerance: position ±0.5 units; lookAt target ±0.5 units; non-fixture path attempts camera acquisition)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "depthcamState",
+      "signature": "window.depthcamState()",
+      "description": "Returns an object with pointCount, visiblePointCount, cameraPosition, cameraLookAt, and lastPick (including depth) for the current fixture-mode scene.",
+      "returns": "object"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "creation-f9a5c51242f4",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "create a mesh named `terrain` from `new THREE.PlaneGeometry(20, 20, 128, 128)`, rotated `-Math.PI / 2` about X.",
+      "action": "Inspect the scene graph for a mesh named `terrain`; read its geometry parameters and rotation.",
+      "expected": "Mesh exists; geometry width=20, height=20, widthSegments=128, heightSegments=128; rotation.x ≈ -1.5708 rad. (Tolerance: width/height ±0.001; segment counts exact; rotation ±0.001 rad.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At `t = 0`, the vertex nearest `(0,0)` must have world Y `0.00`.",
+      "action": "Click Reset to set `uTime` to 0 and pause the loop, then call `window.logTerrainState()` and read `centerHeight` and `vertexCount`.",
+      "expected": "`centerHeight` is 0.00 ±0.01; `vertexCount` is 16641. (Tolerance: centerHeight ±0.01; vertexCount exact.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "advance `uTime` by elapsed seconds.",
+      "action": "Press key `1` to ensure the loop is running, record `centerHeight`, wait 1.0 s, record again.",
+      "expected": "`centerHeight` changes by at least 0.01 between samples. (Tolerance: absolute difference ≥0.01.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keys `1`, `2`, and `3` select presets 0, 1, and 2 respectively, with a 0.6-second eased transition.",
+      "action": "Press key `2`, wait 0.7 s, read camera position and target.",
+      "expected": "Camera position within 0.1 of (12,6,12); camera looks at origin within 0.1. (Tolerance: 0.1 units.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "on a hit, place a small marker sphere at the hit point and show a text readout with `x`, `z`, and `height` rounded to two decimals.",
+      "action": "Click the canvas at a point over the terrain; inspect scene for marker sphere and readout text.",
+      "expected": "Marker sphere exists at raycast hit within 0.05; readout matches /x:\\s*-?\\d+\\.\\d{2}/ etc. (Tolerance: marker position ±0.05; text regex.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "A “Reset” button restores `uTime` to 0, preset 0, default uniforms, and removes the marker, and pauses the animation loop until the next preset key or pointer interaction.",
+      "action": "Change preset and time, click Reset, then call `window.logTerrainState()` while the loop is paused and inspect marker.",
+      "expected": "time 0 ±0.01, preset 0, marker absent, uniforms at defaults. (Tolerance: time ±0.01; preset exact; marker absent.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "logTerrainState",
+      "signature": "window.logTerrainState()",
+      "description": "Returns the current terrain state object with ready, time, preset, vertexCount, and centerHeight.",
+      "returns": "{ ready: boolean, time: number, preset: number, vertexCount: number, centerHeight: number }"
+    }
+  ]
+}

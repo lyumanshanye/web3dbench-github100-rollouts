@@ -1,0 +1,13 @@
+Build a self-contained Three.js browser app called “Dollhouse Picker” from the clean starter. Use Y-up world coordinates, meters, and a full-window WebGL canvas. Do not load remote assets, models, textures, or network resources; create all geometry procedurally.
+
+1. Scene: add a 12 m × 12 m floor plane centered at the origin at y = 0. Add exactly five furniture boxes with these IDs, sizes (width, height, depth), and centers: desk (2.0, 0.8, 1.0) at (2.0, 0.4, -1.0); chair (0.8, 1.0, 0.8) at (2.0, 0.5, 0.2); shelf (1.2, 2.4, 0.5) at (-2.5, 1.2, -2.0); bed (2.0, 0.6, 3.0) at (-2.0, 0.3, 1.5); lamp (0.4, 1.6, 0.4) at (0.0, 0.8, 2.5). Each box must sit on the floor and use its ID as the mesh name. All furniture meshes start with emissive 0x000000.
+
+2. Cameras: create an orthographic camera at (8, 8, 8) looking at (0, 1, 0) with frustum height 10 and aspect from the canvas, and a perspective camera at (8, 6, 8) looking at (0, 1, 0) with fov 45. The orthographic camera is active initially. A “Camera” button and the C key toggle the active camera; only the active camera may render and raycast. Expose window.set_camera_mode(mode), where mode is "ortho" or "persp"; it switches the active camera and returns the active mode. An invalid mode must leave the state unchanged and return the current mode.
+
+3. Picking: on a primary pointer click, raycast from the active camera through the pointer’s normalized device coordinates against the five furniture meshes only. On a hit, set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: <id>”. On empty space, clear the selection and set the status text to “Selected: none”. The status text starts as “Selected: none”. The bed's top face is visible near its back-left corner at (-2.8, 0.6, 0.2). Expose window.log_pick() returning a JSON string with the last pick as {"id": string|null, "point": [x,y,z]|null, "camera": "ortho"|"persp"}; empty picks use null id and null point.
+
+4. Navigation: left-drag orbits the active camera around target (0, 1, 0); wheel zoom changes orthographic frustum height within [4, 20] or perspective distance from the target within [4, 20]. Clamp values at the bounds.
+
+5. Reset: a “Reset” button restores the orthographic camera to its initial position, target, and frustum height, clears the selection and status, and leaves the five furniture boxes unchanged.
+
+Use tolerances of ±0.01 m for authored dimensions, positions, and camera values, and ±0.05 m for reported pick points.

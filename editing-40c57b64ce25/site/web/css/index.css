@@ -1,0 +1,17 @@
+html, body, #app {
+	margin: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#fluid-status {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	padding: 4px 8px;
+	color: #f7e7c6;
+	background: rgba(51, 30, 80, 0.65);
+	font: 12px/1.4 monospace;
+	pointer-events: none;
+	z-index: 1;
+}

@@ -1,0 +1,13 @@
+This project is a small Three.js + Vite demo (`main.js`) that renders a 6×6 grid of boxes and applies a dolly zoom to the camera from a `lil-gui` slider. Extend it in place: keep the existing scene, renderer, resize handling and the constant-ratio dolly-zoom math, and add the following.
+
+1. **Deterministic city block.** Replace the `Math.random()` heights with a deterministic rule so the scene is reproducible. For grid indices `i` (x) and `j` (z) in `0..5`, set `height = 1 + ((i * 7 + j * 13) % 17) / 4` (range 1.0–5.0). Keep the existing placement: `x = 2*i - 5`, `y = -2.5 + height/2`, `z = 2*j - 5`, with a 1×1 footprint. Name each mesh `box-<i>-<j>` and give each mesh its own cloned `MeshPhysicalMaterial` (base color `0x7744cb`, emissive `0x000000`).
+
+2. **Progress API.** Keep the dolly-zoom rule: with `RATIO = |(9,9,9)| * tan(45°)`, for progress `p` set `fov = lerp(90, 0.5, p)` and `distance = RATIO / tan(fov/2 in radians)`, then place the camera at `normalize(9,9,9) * distance` and call `updateProjectionMatrix()`. Expose `window.setProgress(p)` which clamps `p` to `[0,1]`, applies the rule immediately, cancels any running playback, and syncs the GUI slider (`config.progress`). The existing `lil-gui` `progress` control must stay and drive the same update path.
+
+3. **State logging.** Expose `window.log_stat()` returning a plain object `{ progress, fov, distance, ratio }` where `distance = camera.position.length()` and `ratio = distance * tan(degToRad(fov/2))`. Return unrounded numbers.
+
+4. **Click picking.** On `pointerdown`, raycast from the pointer against the 36 boxes. If a box is hit it becomes the selection: its material emissive becomes `0xffaa00` and every other box's emissive returns to `0x000000`. Clicking empty space clears the selection. Expose `window.getSelected()` returning `{ i, j }` for the selected box, or `null`.
+
+5. **Scripted playback.** Expose `window.playDollyZoom(durationMs)` that animates progress linearly from 0 to 1 over `durationMs` using elapsed time in the render loop, updating the camera and the GUI slider each frame, and stops exactly at progress 1. Calling `setProgress` during playback cancels it.
+
+Keep the app runnable with `npm run dev`; do not add dependencies.

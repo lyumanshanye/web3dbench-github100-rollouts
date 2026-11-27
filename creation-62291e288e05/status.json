@@ -1,0 +1,15 @@
+{
+  "id": "d74ee425-996e-55c7-96ad-3e4a4999f9c6",
+  "sample_id": "creation-62291e288e05",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Marker Pose Inspector",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "lbelfield/augmented-reality",
+  "seed_id": null,
+  "source_url": "https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4"
+}

@@ -1,0 +1,113 @@
+{
+  "version": "3.0",
+  "task": "creation-86c53bbd6efb",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Use a PerspectiveCamera with fov 50, initial position (0, 2.2, 6), and lookAt target (0, 1, 0).",
+      "action": "Load the page, read window.getInspectionState(), and inspect the live camera.",
+      "expected": "cameraPosition is [0, 2.2, 6] within 0.01 m, fov is 50, target is [0, 1, 0] within 0.01 m, and yaw is 0 with pitch 0.1974 rad within 0.01 rad. (Tolerance: 0.01 m; 0.01 fov; 0.01 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Select the nearest hit.",
+      "action": "Click the projected screen position of the center weapon's `blade` mesh center, which is unoccluded from the initial camera.",
+      "expected": "selectedWeapon is 'weapon-2', selectedPart is 'blade', and the blade mesh has a non-zero emissive highlight. (Tolerance: exact IDs; emissive > 0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clamp pitch to [-0.2, 1.2] radians.",
+      "action": "Drag vertically 400 CSS pixels up, read pitch, then drag vertically 400 CSS pixels down and read pitch again from window.getInspectionState().",
+      "expected": "pitch never goes below -0.2 or above 1.2 rad, and the camera-target distance stays 6.1188 m within 0.01 m throughout. (Tolerance: 0.01 rad; 0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Horizontal drag changes yaw",
+      "action": "Drag horizontally 200 CSS pixels and read yaw and cameraPosition from window.getInspectionState().",
+      "expected": "yaw changes by more than 0.01 rad from its previous value and the camera-target distance stays 6.1188 m within 0.01 m. (Tolerance: 0.01 rad; 0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "The label's center must stay within 2 CSS pixels of that projected point.",
+      "action": "Select a part, orbit the camera, then resize the window; compare the label's bounding-box center to the projected world position of the selected mesh.",
+      "expected": "the center distance is at most 2 CSS pixels after orbit and again after the window resize. (Tolerance: 2 CSS px)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Clicking empty space clears the selection and hides the label. A drag must not select anything.",
+      "action": "Select a part, click a background pixel away from all weapons, then press on a weapon part, drag 80 CSS pixels, and release.",
+      "expected": "after the background click selectedWeapon and selectedPart are null and the label is hidden; after the drag the selection is still null and no new part is selected. (Tolerance: exact null and hidden)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Add a button with id `reset-view` that restores the initial camera position, target, yaw, and pitch, and clears the selection.",
+      "action": "Orbit and select a part, then click #reset-view and read window.getInspectionState().",
+      "expected": "cameraPosition returns to [0, 2.2, 6] within 0.01 m, target returns to [0, 1, 0] within 0.01 m, yaw returns to 0 and pitch to 0.1974 rad within 0.01 rad, and selection is null. (Tolerance: 0.01 m; 0.01 rad)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getInspectionState",
+      "signature": "window.getInspectionState(): { selectedWeapon: string|null, selectedPart: string|null, cameraPosition: [number, number, number], target: [number, number, number], yaw: number, pitch: number }",
+      "description": "Returns the current inspection selection and camera orbit state for deterministic evaluation.",
+      "returns": "JSON object with selectedWeapon, selectedPart, cameraPosition, target, yaw, and pitch."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called "Terrain LOD Flight Recorder." Use the clean starter and local code only; do not fetch models, textures, map tiles, or other network assets. The app must render a live 3D scene with a perspective camera, lighting, and a procedural terrain. All geometry must be procedural and all state must be deterministic.
+
+1. Create a single terrain mesh named `terrain` spanning x,z in [-20, 20] m with 64x64 segments (65x65 vertices). Set each vertex y to h(x,z) = 2.5*sin(0.18x)*cos(0.15z) + 1.2*sin(0.07(x+z)) + 0.8*cos(0.11x - 0.09z). Build two index ranges in one BufferGeometry: LOD 1 is the full 64x64 grid; LOD 2 is a 16x16 grid sampled from the same height function. Store the high-detail range first and the low-detail range second. Switch LOD only with `geometry.setDrawRange(start, count)`.
+
+2. Animate a deterministic 12-second camera flight that loops. Use linear interpolation between these keyframes: t=0 s position (0, 18, 28); t=4 s (18, 12, 18); t=8 s (0, 10, -28); t=12 s returns to t=0. The camera always looks at (0, 0, 0). Use elapsed seconds modulo 12, not frame count.
+
+3. Choose LOD 1 when the camera's distance to the origin is less than 30 m; otherwise choose LOD 2. Update the active draw range whenever the LOD changes.
+
+4. Place a fixed beacon sphere named `beacon` of radius 0.6 m at map coordinate u=0.25, v=0.75, where x = -20 + 40u and z = -20 + 40v. Its center y must be h(x,z) + 0.6. The beacon must not move during the flight.
+
+5. Add a HUD element with id `hud` that shows the current time to one decimal place, the active LOD number, and the camera distance to the origin to one decimal place. Provide a play/pause button with id `play`, a 0-12 s scrub slider with id `scrub`, and a reset button with id `reset`.
+
+6. Expose `window.setFrame(t)` and `window.getState()`. `setFrame(t)` clamps t to [0,12], pauses playback, updates camera, LOD, beacon, and HUD, and returns the same object as `getState()`. `getState()` returns `{time, lod, camera:[x,y,z], distance, beacon:[x,y,z]}` with numbers rounded to three decimals, where distance is the camera distance to the origin. Reset must call `setFrame(0)`.

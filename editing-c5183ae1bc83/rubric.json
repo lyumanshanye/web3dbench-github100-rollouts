@@ -1,0 +1,99 @@
+{
+  "version": "3.0",
+  "task": "editing-c5183ae1bc83",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "add a small glowing probe that circles the black hole",
+      "action": "Inspect the live scene graph for a new mesh distinct from the existing disc, particle system, and starfield.",
+      "expected": "A dedicated probe mesh exists in the scene, separate from the pre-existing black hole objects.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "in the same flat plane as the disc, one full lap every 8 seconds at a steady radius",
+      "action": "Use window.set_time at several times and read window.log_stat to sample the probe's world position; check the vertical coordinate and the horizontal radius.",
+      "expected": "The probe stays in the disc plane (y near 0) and its distance from the origin stays constant across samples. (Tolerance: |y| <= 0.05 units; radius varies < 2% across samples)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "one full lap every 8 seconds",
+      "action": "Call window.set_time(0) and window.set_time(8), reading window.log_stat at each, and compare the probe positions.",
+      "expected": "After one 8-second lap the probe returns to the same position it had at t=0. (Tolerance: positions match within 0.05 units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "If I jump to the same time twice I should get the exact same numbers, and while time is held (even after waiting several frames) the probe should stay put",
+      "action": "Call window.set_time(3.5) and log_stat, then set_time(0), then set_time(3.5) again and log_stat; compare the two readings. Then call window.set_time(3.5), record log_stat, wait several animation frames (or a few real seconds), and call log_stat again; compare x, y, z, and time.",
+      "expected": "Both readings at t=3.5 are identical, and after waiting the probe's x, y, z, and time are unchanged, showing the animation is a pure function of time and is held while frozen. (Tolerance: exact equality (difference 0) for repeated jumps and for the held reading)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Please keep the existing black hole, disc, particles and distortion looking and behaving the way they do now.",
+      "action": "Load the page and confirm no runtime errors, and that the existing disc, particle system, starfield, and distortion/postprocessing pass remain in the scene and keep animating.",
+      "expected": "No console errors; pre-existing scene objects are still present, their time-driven uniforms keep advancing, and the distortion/postprocessing pass remains active.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "set_time",
+      "signature": "set_time(t: number): void",
+      "description": "Jumps the probe animation clock to t seconds and holds it there; subsequent log_stat() reflects that time."
+    },
+    {
+      "name": "log_stat",
+      "signature": "log_stat(): { x: number, y: number, z: number, time: number }",
+      "description": "Returns/logs the probe's current world position and the current animation time in seconds."
+    }
+  ]
+}

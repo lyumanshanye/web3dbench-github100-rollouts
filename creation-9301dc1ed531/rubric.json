@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-9301dc1ed531",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "When I press on a block, it should highlight and follow my pointer; when I let go, the highlight should turn off and the block should stay where I dropped it.",
+      "action": "Click and hold the center of one block, move the pointer across the canvas, then release.",
+      "expected": "The grabbed block shows a visible highlight while held, its world position changes during the drag, the highlight clears on release, and the block remains at the release position above the tabletop.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Clicking empty space should not grab anything.",
+      "action": "Click and drag on empty canvas space away from all blocks.",
+      "expected": "No block becomes grabbed, highlighted, or moved; the scene state remains unchanged.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "The mouse wheel should push the grabbed block farther away or pull it closer while I’m dragging—scrolling up should push it farther from the camera and scrolling down should pull it closer.",
+      "action": "While holding a block, scroll the mouse wheel up several notches, then scroll down several notches.",
+      "expected": "Scrolling up increases the grabbed block's distance from the camera and scrolling down decreases it, while the block stays grabbed and highlighted.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Please add a reset button that puts all three blocks back in their starting spots.",
+      "action": "Move one or more blocks, then activate the reset button.",
+      "expected": "All three blocks return to their initial starting positions.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "The three colored blocks should sit above the tabletop, and the camera should let me see the whole table and all three blocks.",
+      "action": "Inspect the initial scene before any interaction.",
+      "expected": "Three distinct colored block meshes sit above a visible tabletop, and the initial camera view contains the whole tabletop and all three blocks.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

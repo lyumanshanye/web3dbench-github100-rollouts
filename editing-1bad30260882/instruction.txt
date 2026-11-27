@@ -1,0 +1,9 @@
+This project renders a retro CRT terminal with Three.js using an orthographic camera. Extend the existing scene in `src/index.ts` with a pointer-driven picking system. Do not modify the terminal renderer package or remove existing behavior.
+
+1. **Screen-to-world picking.** On `pointerdown` on the renderer canvas, convert the pointer position to normalized device coordinates using the canvas's `getBoundingClientRect()` (so CSS scaling is handled), then unproject through the existing `THREE.OrthographicCamera` to obtain the world-space point on the `z = 0` plane. Because the camera frustum is `left=-1, right=1, top=1, bottom=-1` at `position.z = 1`, the resulting world coordinates equal the NDC values: a click at the canvas center yields `(0, 0)`, and a click at 75% width / 25% height yields `(0.5, 0.5)`.
+
+2. **Marker.** Add a single marker mesh to the scene (a ring or small sphere with outer radius ≤ 0.05) positioned at the picked world point with `z = 0.05`, so it sits between the terminal text (`z = 0`) and the frame (`z = 0.1`). Each new pick moves the same marker; do not accumulate markers.
+
+3. **Logging.** Expose `window.log_pick()` that returns the most recent pick as `{ x, y }` (world coordinates), or `null` before the first pick.
+
+4. **Preserve the camera and loop.** Keep the orthographic camera parameters unchanged and keep the existing animation loop (`terminalText.updateTime`, `renderStaticPass`, `renderer.render`) running so the marker is drawn every frame.

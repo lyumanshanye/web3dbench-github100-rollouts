@@ -1,0 +1,170 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #070b12;
+  color: #e8f3f7;
+}
+
+* { box-sizing: border-box; }
+
+html, body, .app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+
+body {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(22, 80, 98, 0.22), transparent 52%),
+    #070b12;
+}
+
+.app { position: relative; }
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#scene:active { cursor: grabbing; }
+
+.title-card, .telemetry, .status-bar, .toolbar, .legend {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgba(116, 224, 244, 0.16);
+  background: rgba(8, 16, 25, 0.76);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.title-card {
+  top: 24px;
+  left: 24px;
+  max-width: 420px;
+  padding: 19px 22px 18px;
+  border-radius: 4px 18px 18px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #6ee7f7;
+  font: 600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+}
+
+.title-card p:last-child {
+  margin: 8px 0 0;
+  color: #92a9b4;
+  font-size: 12px;
+}
+
+.telemetry {
+  top: 24px;
+  right: 24px;
+  display: grid;
+  gap: 11px;
+  min-width: 178px;
+  padding: 15px 17px;
+  border-radius: 14px;
+}
+
+.telemetry div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.telemetry span { color: #748c96; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.telemetry strong { color: #cfeef3; font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.status-bar {
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 48px);
+  padding: 13px 17px;
+  border-radius: 12px;
+  color: #c5d8de;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #61e9f7;
+  box-shadow: 0 0 0 4px rgba(97, 233, 247, 0.1), 0 0 14px rgba(97, 233, 247, 0.7);
+}
+
+.legend {
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #8299a3;
+  font: 9px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.legend i {
+  width: 7px;
+  height: 76px;
+  border-radius: 5px;
+  background: linear-gradient(to top, #0000ff, #ff0000);
+  opacity: 0.9;
+}
+
+.toolbar {
+  left: 50%;
+  bottom: 27px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 9px 8px 15px;
+  border-radius: 13px;
+  transform: translateX(-50%);
+}
+
+button {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 1px solid rgba(104, 231, 247, 0.55);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(61, 211, 232, 0.24), rgba(21, 133, 157, 0.22));
+  color: #e3fbff;
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+button:hover { background: rgba(61, 211, 232, 0.32); border-color: #8aeefa; }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 2px solid #8aeefa; outline-offset: 3px; }
+
+.hint {
+  color: #7b929c;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .title-card { top: 14px; left: 14px; padding: 15px 17px; }
+  .title-card p:last-child { display: none; }
+  .telemetry { top: 14px; right: 14px; min-width: auto; padding: 11px 13px; }
+  .telemetry div:not(:first-child) { display: none; }
+  .status-bar { left: 14px; bottom: 14px; padding: 11px 13px; font-size: 10px; }
+  .legend { right: 14px; bottom: 14px; }
+  .toolbar { top: 104px; bottom: auto; padding: 6px; }
+  .hint { display: none; }
+}

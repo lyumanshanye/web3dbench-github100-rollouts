@@ -1,0 +1,110 @@
+{
+  "version": "3.0",
+  "task": "creation-7dc6ce0e3b63",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "For a body with orbital radius R, period T, and phase φ, its angle is θ(t)=2πt/T+φ and its position is (R cos θ, 0, −R sin θ).",
+      "action": "Call window.goto_time(30) and read window.log_stat().",
+      "expected": "ember position is [-18,0,0], quartz is [-30,0,0], nimbus is [44,0,0], and pebble is [-36,0,0] within 0.001 su. (Tolerance: ±0.001 su)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A conjunction is a pair of planets whose absolute angular separation, wrapped to [0,180]°, is ≤5°; include both endpoints.",
+      "action": "Call window.goto_time(20) and inspect window.log_stat().events.",
+      "expected": "The event list contains exactly one event at time 20 for pair [\"ember\",\"nimbus\"] and no other event at 20. (Tolerance: exact pair IDs and time ±0.001 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "List all conjunctions in [0,60] s sorted by time, then by pair ID in alphabetical order.",
+      "action": "Read window.log_stat().events at any time.",
+      "expected": "There are 9 events in this order: 0 ember-nimbus, 0 ember-quartz, 0 nimbus-quartz, 20 ember-nimbus, 30 ember-quartz, 40 ember-nimbus, 60 ember-nimbus, 60 ember-quartz, 60 nimbus-quartz. (Tolerance: exact count and order; times ±0.001 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "use a perspective camera at (0,45,70) looking at the origin with OrbitControls.",
+      "action": "Inspect the live scene camera and controls.",
+      "expected": "A PerspectiveCamera is at (0,45,70) with target (0,0,0) and OrbitControls attached; orbit drag changes camera position without changing body positions. (Tolerance: position ±0.01 su; target ±0.01 su)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Provide play/pause, a time slider, a time readout, and an event list.",
+      "action": "Set the time slider to 12.5 and click play/pause.",
+      "expected": "The time readout shows 12.5 s, the slider value is 12.5, and play/pause toggles the playing flag in window.log_stat() without resetting time. (Tolerance: readout ±0.1 s; playing boolean exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.goto_time(t) to clamp t to [0,60], set the scene and UI, and return the applied time",
+      "action": "Call window.goto_time(-5) and window.goto_time(75).",
+      "expected": "Returns 0 and 60 respectively; log_stat().time matches; no body positions become NaN. (Tolerance: exact clamped values; positions finite)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "goto_time",
+      "signature": "window.goto_time(t: number): number",
+      "description": "Clamp t to [0,60], set animation time, update scene and UI, and return the applied time.",
+      "returns": "number"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): object",
+      "description": "Return deterministic state with time, playing, body positions rounded to 3 decimals, and all conjunction events in [0,60].",
+      "returns": "object"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "a0b62ba2-51a8-560f-943c-c78ddbdcd57d",
+  "sample_id": "editing-e60b7401795e",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Mouse and scripted vertex placement for Okyp's triangle modeler",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "marcteys/okyp",
+  "seed_id": null,
+  "source_url": "https://github.com/marcteys/okyp/tree/21b1fcce0ce6e2f7b66fb34108c9c62fecf63246"
+}

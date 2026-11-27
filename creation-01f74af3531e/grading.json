@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 46,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+        "evidence/page-2026-11-27T19-03-39-706Z.jpeg",
+        "evidence/page-2026-11-27T19-03-46-003Z.jpeg",
+        "evidence/page-2026-11-27T19-04-24-708Z.jpeg"
+      ],
+      "reason": "All explicitly requested visible flows are delivered coherently: the procedural square heightfield, three modes, continuous time updates, play/pause, scrubbing, mode/time readout, vertex-colored relief, and orbitable camera.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-03-50-348Z.jpeg",
+        "evidence/page-2026-11-27T19-04-13-499Z.jpeg",
+        "evidence/page-2026-11-27T19-04-58-244Z.jpeg"
+      ],
+      "reason": "Mode selection, playback, scrubbing, orbiting, keyboard adjustment, and repeated combinations remain reliable with immediate visual and textual feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+        "evidence/page-2026-11-27T19-04-04-344Z.jpeg",
+        "evidence/page-2026-11-27T19-03-46-003Z.jpeg"
+      ],
+      "reason": "The heightfields have consistent scale, coherent relief, convincing occlusion and lighting, and clear parallax in multiple camera views; the geometry serves the terrain-playground purpose throughout.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-05-16-527Z.jpeg",
+        "evidence/page-2026-11-27T19-04-52-317Z.jpeg",
+        "evidence/page-2026-11-27T19-05-03-068Z.jpeg"
+      ],
+      "reason": "Desktop, mobile, keyboard focus, playback, repeated switching, and reload all remained responsive and readable. Requests succeeded apart from a harmless favicon 404.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-03-27-360Z.jpeg",
+        "evidence/page-2026-11-27T19-03-39-706Z.jpeg",
+        "evidence/page-2026-11-27T19-04-46-020Z.jpeg"
+      ],
+      "reason": "The restrained dark composition, strong type hierarchy, mint accent, translucent controls, and elevation-linked color consistently support readability and focus on the changing 3D form.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

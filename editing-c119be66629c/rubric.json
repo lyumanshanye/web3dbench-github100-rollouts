@@ -1,0 +1,117 @@
+{
+  "version": "3.0",
+  "task": "editing-c119be66629c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose the live widget as `window.blochSphere` and add `window.log_stat()`",
+      "action": "Load the page, wait for the first render, and call `window.log_stat()` before any interaction.",
+      "expected": "Returns an object with numeric theta/phi, boolean animating=false, progress=0, and a 3-element unit arrowDirection; `window.blochSphere` is the live instance. (Tolerance: theta/phi ±0.02 rad; arrowDirection length 1 ±0.01)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "animate the state arrow from its current orientation to the new target over exactly 600 ms",
+      "action": "Click the |+⟩ button, then sample `window.log_stat()` at 0 ms, 300 ms, and 650 ms after the click.",
+      "expected": "At 0 ms arrowDirection is near |0⟩ (0,1,0); at 300 ms progress≈0.5 and direction is approximately (0,0.707,0.707); at 650 ms animating=false, progress=1, and direction is the |+⟩ target (0,0,1). (Tolerance: time ±30 ms; direction ±0.09 (covers smoothstep progress 0.425–0.575 at the 300 ms sample))",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Add a `THREE.Line` named `stateTrail` to the scene.",
+      "action": "After clicking |+⟩ and waiting 650 ms, inspect the scene children for `stateTrail`.",
+      "expected": "A THREE.Line named stateTrail exists with exactly 24 position vertices, LineBasicMaterial color 0xff8800 and opacity 0.6, and world-space vertices at radius 16 ±0.1 from the origin. (Tolerance: vertex count exactly 24; radius ±0.1)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If another state or gate is applied while a transition is running, start a new 600 ms transition from the current interpolated arrow orientation",
+      "action": "Click H, wait 200 ms, click T, then sample `window.log_stat()` immediately and again 650 ms after the second click.",
+      "expected": "Immediately after the second click progress resets near 0 and arrowDirection equals the interrupted interpolated direction, not the H target; after 650 ms animating=false and direction matches T applied to H, approximately (0.707,0,0.707). (Tolerance: progress ±0.05; direction ±0.03)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "When a transition completes, set the exact target orientation and `animating=false`.",
+      "action": "Click |1⟩ and wait 700 ms; inspect `window.log_stat()`, `qubitAnchor.rotation.y`, and `qubitArrow.rotation.x`.",
+      "expected": "animating=false, progress=1, arrowDirection=(0,-1,0), theta=π, phi=0; the nested rotations produce the |1⟩ pole. (Tolerance: theta ±0.02 rad; direction ±0.02)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Resetting to a basis state must clear any in-flight animation and trail before starting the new transition.",
+      "action": "Click |+⟩, wait 200 ms, then click |1⟩; within ~30 ms of the second click inspect `window.log_stat()` and the `stateTrail` position attribute, then inspect both again 700 ms after the second click.",
+      "expected": "Immediately after the reset click animating=true, progress≈0, and all 24 trail vertices lie within 0.5 units of the current arrow tip, so no vertex from the interrupted |+⟩ path survives; after 700 ms animating=false, progress=1, arrowDirection=(0,-1,0), and the trail contains only samples from the |1⟩ transition. (Tolerance: progress ±0.05; vertex-to-tip distance ±0.5; direction ±0.03)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Preserve the current sphere wireframe, axis arrows, six basis dots and labels, OrbitControls camera, lil-gui folders, and the α/β/θ/φ info readout.",
+      "action": "Load the page, walk the scene graph and DOM, then click |+i⟩ and read the text content of `#interactive-blochsphere-info`.",
+      "expected": "Scene still contains the three great-circle wireframe LineSegments, six axis ArrowHelpers, and six basis dots each carrying a text sprite; the lil-gui folders and button labels/order are unchanged; OrbitControls still orbits the camera on drag; the info text contains Alpha, Beta, φ: 90° and θ: 90° (or equivalent formatting) with no NaN values. (Tolerance: qualitative; object counts exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns the current qubit angles, animation state, eased progress, and current state-arrow unit direction without mutating the scene.",
+      "returns": "object"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "version": "3.0",
+  "task": "creation-8ae370aa2fc7",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "create exactly 36 box meshes in a 6×6 grid on the XZ plane",
+      "action": "Inspect the scene graph after load; count meshes with BoxGeometry and check positions and heights for i=0,j=0 and i=4,j=4.",
+      "expected": "36 boxes; at (i=0,j=0) height=1.0, center=(-5,0.5,-5); at (i=4,j=4) height=5.0, center=(3,2.5,3). (Tolerance: ±0.001 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At progress p = 0, the camera is at C0 = (0, 4, 16) and fov = 60°.",
+      "action": "Call window.setDollyProgress(0) and read camera state via window.logDollyState().",
+      "expected": "progress=0, fov=60, camera position (0,4,16), distance≈16.1245, screenRadius≈9.3095. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "set fov = lerp(60, 15, p) and distance d = R / tan(fov/2)",
+      "action": "Call window.setDollyProgress(1) and read state via window.logDollyState().",
+      "expected": "fov=15, distance≈70.71, camera position≈(0,10.77,70.16), screenRadius≈9.3095. (Tolerance: ±0.05)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "advances progress from its current value to 1 at 0.25 units per second, then stops at 1",
+      "action": "Set progress to 0, click Play, wait 1.0 s, read progress; continue waiting until 5 s total.",
+      "expected": "After ~1 s progress≈0.25; after 4 s progress=1 and remains 1. (Tolerance: ±0.05 progress; timing ±0.2 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "window.setDollyProgress(p), which clamps p to [0,1]",
+      "action": "Call window.setDollyProgress(-0.5) and window.setDollyProgress(1.5); inspect slider value and readout.",
+      "expected": "Returns 0 and 1 respectively; slider value and readout show 0.00 and 1.00; camera matches endpoints. (Tolerance: exact for clamp; ±0.01 for readout)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "The screenRadius must stay within 0.01 of R for all p.",
+      "action": "Call window.logDollyState() at p=0, 0.25, 0.5, 0.75, 1.0 and compare screenRadius.",
+      "expected": "All screenRadius values equal R≈9.3095 within 0.01. (Tolerance: ±0.01)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setDollyProgress",
+      "signature": "setDollyProgress(p: number): number",
+      "description": "Clamps p to [0,1], updates the slider, readout, and camera, and returns the applied progress.",
+      "returns": "number"
+    },
+    {
+      "name": "logDollyState",
+      "signature": "logDollyState(): object",
+      "description": "Returns progress, fov in degrees, distance from T to the camera, camera position, and screenRadius for the current state.",
+      "returns": "object"
+    }
+  ]
+}

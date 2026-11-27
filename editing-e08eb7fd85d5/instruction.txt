@@ -1,0 +1,13 @@
+Extend the existing React Three Fiber + Spark demo in `src/App.tsx` with a deterministic, camera-driven picking layer while keeping the current butterfly splat composition intact.
+
+1. Preserve the existing scene: keep the `<Canvas>`, `<CameraControls />`, `<SparkRenderer>`, and the `<SplatMesh>` butterfly with its `group` rotation and the `useFrame` y-rotation. The new pickable objects must render and be pickable even if the splat asset fails to load, so guard the splat so a load error does not unmount the rest of the scene.
+
+2. Add five unit-cube pickable objects (BoxGeometry 1×1×1) at these world positions: `A` at (-2, 0, 0), `B` at (0, 0, 0), `C` at (2, 0, 0), `D` at (0, 2, 0), `E` at (0, -2, 0). Give each a stable `id` ('A'..'E') via `userData.id`. Set the camera to `position: [0, 0, 8]`, `fov: 50`, looking at the origin.
+
+3. Implement `window.pickAt(ndcX, ndcY)`: cast a ray from the camera through normalized device coordinates (ndcX, ndcY in [-1, 1]) using `THREE.Raycaster.setFromCamera`, intersect only the five pickable cubes, and return the `id` of the nearest hit, or `null` if none.
+
+4. Implement `window.selectAt(ndcX, ndcY)`: perform the same raycast, set the selected object's material to a highlight color `#ff8800` and reset all others to their base color `#4488cc`, store the selected id, and return it (or `null`).
+
+5. Implement `window.log_stat()`: return a JSON-serializable object `{ selectedId, objects: [{ id, position: [x,y,z], color: '#rrggbb' }], camera: { position: [x,y,z], fov } }` reflecting current state.
+
+6. Clicking the canvas (pointerdown) must call the same selection routine using the pointer's NDC coordinates, so mouse selection and `selectAt` stay consistent.

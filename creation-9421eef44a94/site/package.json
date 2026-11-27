@@ -1,0 +1,12 @@
+{
+  "name": "spiral-cue-wall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic Three.js spiral poster gallery with cue playback.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  }
+}

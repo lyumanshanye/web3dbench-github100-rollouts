@@ -1,0 +1,20 @@
+You are editing the frozen three.js soft-particle demo (index.html, script.js). Keep the existing soft-particle pipeline intact: the two-pass depth pre-render, the RawShaderMaterial and its vertex/fragment shaders, the Fox.glb model with its AnimationMixer, the floor, the lights, OrbitControls, and the Tweakpane panel must all keep working. Only the particle placement becomes deterministic, and you add a small query/control API.
+
+1. Deterministic layout. Replace the Math.random() placement in createParticle() with a golden-angle spiral. For particle index i in [0, N) (N = particle count, default 100), with R = 6 world units on the XZ plane, golden angle G = 2.399963229728653 rad, sizeMin = 1.2 and sizeRange = 2.0:
+- theta = i * G
+- radius = R * Math.sqrt((i + 0.5) / N)
+- px = radius * Math.cos(theta)
+- pz = radius * Math.sin(theta)
+- py = -0.1 - 0.4 * ((i + 0.5) / N)
+- size = sizeMin + sizeRange * ((i + 0.5) / N)
+All four vertices of a quad share the same px, py, pz and the same size. Keep the existing per-quad attribute layout: index (Uint16, itemSize 1) = i repeated 4 times; offset (Float32, 2) = (-1,-1),(1,-1),(1,1),(-1,1); uv (Uint16, 2) = (0,0),(1,0),(1,1),(0,1); position (Float32, 3); size (Float32, 2) = (size, size); color (Float32, 3) with any deterministic per-particle color. The index buffer has 6 indices per quad, [0,1,2, 2,3,0] offset by 4*i.
+
+2. window.getParticleMesh() returns the live particle THREE.Mesh that is added to the scene, and must return the current mesh after any rebuild.
+
+3. window.setParticleCount(n) rebuilds the particle geometry with N = Math.floor(n) clamped to [1, 2000], assigns it to the existing particle mesh (dispose the old geometry), preserves the material and its uniforms, and returns the actual N used. The scene must still contain exactly one particle mesh.
+
+4. window.log_stat() returns null until the particle mesh exists, then an object with: particleCount (N), vertexCount (4N), indexCount (6N); first = {x, y, z, size} for i = 0; last = {x, y, z, size} for i = N-1; centroid = {x, y, z} as the arithmetic mean of all particle positions; maxRadius = the maximum over particles of Math.sqrt(px*px + pz*pz).
+
+5. Preserve the shader animation. The vertex shader must keep moveSpeed = .9 and the mod((uTime + index * 200.) / moveSpeed, 1.) phase; do not change the fragment shader's depth-fade formula.
+
+Tolerances: positions and sizes within 1e-3; counts exact.

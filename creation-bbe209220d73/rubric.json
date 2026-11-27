@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-bbe209220d73",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Please build it as a single local page with Three.js, no network assets or image files — just a procedurally drawn sphere with a faint latitude/longitude grid and a dark space background. Start with four labeled city pins: Vancouver (49.25, -123.10), Tokyo (35.69, 139.69), Sydney (-33.87, 151.21), and Cairo (30.06, 31.25). Each pin should sit on the globe surface at its coordinates and have a short line pointing outward plus a small dot.",
+      "action": "Load the page and inspect the scene graph for the globe mesh, its grid, and pin groups.",
+      "expected": "Exactly four pin groups named pin-vancouver, pin-tokyo, pin-sydney, and pin-cairo exist, each pin's direction from the globe center matches its stated lat/lon within 1 degree angular error, each pin group contains a short outward line plus a small dot, and the scene includes a procedural latitude/longitude grid on the globe. (Tolerance: pin count exactly 4; angular error <= 1 degree; line, dot, and grid present)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "I want to drag to rotate the globe mesh itself (not just orbit the camera)",
+      "action": "Simulate a horizontal pointer drag across the canvas and compare the globe mesh rotation before and after.",
+      "expected": "The globe mesh rotation changes by more than 10 degrees, the scene remains rendered, and no transform becomes NaN; a camera-only orbit without globe mesh rotation does not pass. (Tolerance: > 10 degrees globe mesh rotation; no NaN)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "when I click the sphere it should drop a new pin at that spot (within about two degrees) and show the latitude and longitude in a status line",
+      "action": "Click the canvas center at startup, where 0 latitude and 0 longitude face the camera, then read the status line and inspect the new pin.",
+      "expected": "A new pin is added near the clicked point, and the status line reports latitude and longitude within 2 degrees of 0,0. (Tolerance: <= 2 degrees)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "A Reset button should bring back just the original four pins.",
+      "action": "Add a user pin by clicking the globe, then activate the Reset button.",
+      "expected": "The scene returns to exactly the four original city pins, with no user-added pin remaining. (Tolerance: pin count exactly 4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "no network assets or image files",
+      "action": "Load the page with network monitoring enabled and inspect requested URLs.",
+      "expected": "No external network requests are made for assets, images, models, fonts, or data. (Tolerance: zero external requests)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

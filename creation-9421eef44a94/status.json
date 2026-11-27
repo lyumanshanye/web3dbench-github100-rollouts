@@ -1,0 +1,17 @@
+{
+  "id": "01d5ffd2-f309-583c-81a1-2bb5b8ff36a6",
+  "sample_id": "creation-9421eef44a94",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Spiral Cue Wall",
+  "status": "网页生成完成",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "pchen66/pchen66.github.io",
+  "seed_id": null,
+  "source_url": "https://github.com/pchen66/pchen66.github.io/tree/ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be",
+  "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "skipped_assets": []
+}

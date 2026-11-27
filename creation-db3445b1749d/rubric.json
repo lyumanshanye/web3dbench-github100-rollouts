@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "creation-db3445b1749d",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The floor is a 10 m × 10 m rectangle at y = 0, divided into a 20 × 20 grid of 0.5 m cells.",
+      "action": "Inspect the rendered floor and grid geometry in the live scene.",
+      "expected": "Floor mesh spans x and z from 0 to 10 m at y = 0; grid lines appear at 0.5 m intervals, giving 21 lines per axis. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At t = 0, agent A is at (0.75, 0, 0.75), agent B at (9.25, 0, 1.25), and agent C at (1.25, 0, 9.25).",
+      "action": "Load the app, call window.set_time(0), and read window.log_state().",
+      "expected": "Agent group positions are A (0.75,0,0.75), B (9.25,0,1.25), and C (1.25,0,9.25); group origins are at y = 0. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "At t = 1.0, agent A is at (1.75, 0, 1.75) in run state, agent B at (8.25, 0, 3.25) in run state, and agent C at (3.25, 0, 8.25) in idle state.",
+      "action": "Call window.set_time(1.0) and read window.log_state().",
+      "expected": "A is at (1.75,0,1.75) with state run and segment 2; B is at (8.25,0,3.25) with state run and segment 2; C is at (3.25,0,8.25) with state idle and segment 2. (Tolerance: ±0.01 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "At t = 2.5, agent A is at (3.25, 0, 3.25) in idle state, agent B at (7.25, 0, 7.25) in run state, and agent C at (3.25, 0, 8.25) in idle state.",
+      "action": "Call window.set_time(2.5) and read window.log_state().",
+      "expected": "A is at (3.25,0,3.25) with state idle and segment 4; B is at (7.25,0,7.25) with state run and segment 5; C is at (3.25,0,8.25) with state idle and segment 2. (Tolerance: ±0.01 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking an agent selects it, draws its path as a yellow polyline at y = 0.02, and highlights the agent; clicking empty floor clears the selection.",
+      "action": "Click agent B in the rendered scene, inspect selection and path polyline, then click empty floor.",
+      "expected": "B becomes selected, a yellow polyline at y = 0.02 follows B's path, B is highlighted; empty-floor click clears selected to null.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.set_time(seconds) clamps seconds to [0, 3.0], pauses playback, and updates the scene.",
+      "action": "Call window.set_time(99), read window.log_state(), then call window.set_time(-1) and read again.",
+      "expected": "Time clamps to 3.0 for 99 and to 0.0 for -1; playing is false after each call; scene updates to the clamped time. (Tolerance: ±0.001 s)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "The camera starts at (12, 12, 12) looking at (5, 0, 5) with a 45° vertical field of view. OrbitControls must target (5, 0, 5), with minDistance 6 and maxDistance 30.",
+      "action": "Inspect the initial camera and OrbitControls target in the live scene.",
+      "expected": "Camera position is (12,12,12), target is (5,0,5), fov is 45°, minDistance is 6, and maxDistance is 30. (Tolerance: ±0.01 m and ±0.5°)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "set_time",
+      "signature": "window.set_time(seconds: number): void",
+      "description": "Clamps seconds to [0, 3.0], pauses playback, and updates the scene to the clamped time.",
+      "returns": "void"
+    },
+    {
+      "name": "log_state",
+      "signature": "window.log_state(): object",
+      "description": "Returns a JSON object with time, playing, selected, and agents; each agent entry has id, position rounded to 3 decimals, state, and segment index.",
+      "returns": "object"
+    }
+  ]
+}

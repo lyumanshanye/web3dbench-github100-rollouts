@@ -1,0 +1,17 @@
+{
+  "id": "86300ddf-2b0f-5bb4-9abd-3bd42d2dae31",
+  "sample_id": "editing-c78a99557f16",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Seeded city controls and height scaling",
+  "status": "网页生成完成",
+  "preview_url": "editing-c78a99557f16/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
+  "seed_id": null,
+  "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

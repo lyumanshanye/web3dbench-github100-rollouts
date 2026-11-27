@@ -1,0 +1,15 @@
+{
+  "id": "0266ba53-1d85-5aab-8c55-1c274c7197a9",
+  "sample_id": "editing-5b1b58f67c3b",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Deterministic cube spin animation in VR draggable demo",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "wildy13/three.js",
+  "seed_id": null,
+  "source_url": "https://github.com/wildy13/three.js/tree/972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3"
+}

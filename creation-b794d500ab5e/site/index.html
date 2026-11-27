@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111b19'/%3E%3Cpath d='M8 9h16v14H8z' fill='none' stroke='%23f6c676' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%237fd7c3'/%3E%3C/svg%3E" />
+    <title>Marker Corner Pose Bench</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-b794d500ab5e/site/assets/index-B_M9BuG7.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-b794d500ab5e/site/assets/index-B4U22bd_.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Synthetic vision workbench</p>
+          <h1>Marker Corner Pose Bench</h1>
+        </div>
+        <button id="reset" type="button">Reset pose</button>
+      </header>
+
+      <main class="bench">
+        <section class="panel marker-panel" aria-labelledby="marker-title">
+          <div class="panel-heading">
+            <div>
+              <span class="index">01</span>
+              <h2 id="marker-title">Camera view</h2>
+            </div>
+            <span class="hint">Drag the four corners</span>
+          </div>
+          <div id="marker-stage" class="marker-stage">
+            <canvas id="marker-canvas" width="900" height="700" aria-label="Interactive marker corner editor"></canvas>
+          </div>
+          <div class="real-size">
+            <span class="swatch" aria-hidden="true"></span>
+            Real marker size <strong>95 mm</strong>
+          </div>
+        </section>
+
+        <section class="panel scene-panel" aria-labelledby="scene-title">
+          <div class="panel-heading">
+            <div>
+              <span class="index">02</span>
+              <h2 id="scene-title">Reconstructed scene</h2>
+            </div>
+            <span class="hint">Perspective camera · looking −Z</span>
+          </div>
+          <div id="scene-stage" class="scene-stage">
+            <canvas id="scene-canvas" aria-label="3D scene with grid and box"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <section class="readout" aria-label="Live marker readout">
+        <div class="readout-item">
+          <span class="readout-label">Center</span>
+          <strong id="center-value">450.0, 350.0 px</strong>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">Distance</span>
+          <strong id="distance-value">0.32 mm</strong>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">Angle</span>
+          <strong id="angle-value">0.0°</strong>
+        </div>
+        <div class="readout-item formula">
+          <span class="readout-label">Mapping</span>
+          <code>z = 95 mm ÷ top edge (px)</code>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

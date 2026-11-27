@@ -1,0 +1,15 @@
+{
+  "id": "88854d9f-5e35-50fc-a51b-d26d83d52592",
+  "sample_id": "creation-4d278337486c",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Cube-Face Pano Picker",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "avansel/viewer",
+  "seed_id": null,
+  "source_url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
+}

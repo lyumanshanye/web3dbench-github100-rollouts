@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Scan Focus Inspector</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <canvas id="scene" aria-label="Interactive 3D scan point cloud"></canvas>
+    <header class="title-card">
+      <p class="eyebrow">Survey workspace</p>
+      <h1>Scan Focus Inspector</h1>
+      <p>Drag to orbit · Scroll to zoom · Click a marker to inspect</p>
+    </header>
+    <aside class="telemetry" aria-label="Scene details">
+      <div><span>Frame</span><strong>Y-up · meters</strong></div>
+      <div><span>Points</span><strong>600</strong></div>
+      <div><span>Markers</span><strong>5</strong></div>
+    </aside>
+    <section class="status-bar" aria-live="polite">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="status">Selected: none</span>
+    </section>
+    <div class="legend" aria-label="Point cloud height color scale">
+      <span>3 m</span>
+      <i aria-hidden="true"></i>
+      <span>0 m</span>
+    </div>
+    <footer class="toolbar">
+      <button id="fit-cloud" type="button">Fit Cloud</button>
+      <span class="hint">M1–M5 are pickable survey markers</span>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

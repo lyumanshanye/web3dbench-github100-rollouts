@@ -1,0 +1,29 @@
+.scene {
+  height: 100%;
+  width: 100%;
+  z-index: 3;
+  position: relative;
+
+  &__canvas {
+    height: 100%;
+    width: 100%;
+    position: relative;
+  }
+
+  &__readout {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    font-family: monospace;
+    font-size: 14px;
+    left: 10px;
+    padding: 4px 8px;
+    pointer-events: none;
+    position: absolute;
+    top: 10px;
+  }
+}
+
+.dg.ac {
+  // display: none;
+  z-index: 4 !important;
+}

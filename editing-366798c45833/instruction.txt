@@ -1,0 +1,18 @@
+The project is a Vite + Three.js low-poly world. `src/world/Terrain.js` builds each chunk's terrain mesh and colors it by height alone. Rework that module so terrain shading is slope-aware and the mesh is easy to inspect. Keep `getHeight(x, z)` and the existing chunk-offset noise sampling exactly as they are, and keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`.
+
+1. **Grid resolution.** Build the chunk plane with `CHUNK_SIZE` segments per side instead of `CHUNK_SIZE - 1`, rotated so it lies in the XZ plane with +Y up. Vertex spacing must be 1.0 world unit within 1e-4, so `geometry.attributes.position.count` equals `(CHUNK_SIZE + 1) ** 2` (1681 at the default `CHUNK_SIZE = 40`). Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z; compare coordinate deltas, not Euclidean distance after Y displacement.
+
+2. **Slope query.** Add a public method `getSlope(x, z)` on `Terrain` that estimates terrain gradient magnitude with central differences at step `e = 0.5`: `sx = (getHeight(x + e, z) - getHeight(x - e, z)) / (2 * e)`, `sz = (getHeight(x, z + e) - getHeight(x, z - e)) / (2 * e)`, returning `Math.hypot(sx, sz)`. The returned value must match this formula within 1e-6.
+
+3. **Height + slope color bands.** For each vertex, evaluate these rules in order using the vertex's world position (local vertex plus the chunk world offset) and its height `h`:
+   - `h < WATER_LEVEL * MAX_HEIGHT + 0.2` → `COLORS.dirt` (4.7 at the default `WATER_LEVEL = 0.3` and `MAX_HEIGHT = 15`)
+   - else if `getSlope(worldX, worldZ) > 1.0` → `COLORS.stone`
+   - else if `h > MAX_HEIGHT * 0.7` → `COLORS.stone` (10.5 at the default `MAX_HEIGHT = 15`)
+   - else → `COLORS.grass`
+   Write the result into the `color` attribute as normalized RGB floats (checked within 1e-3 per channel).
+
+4. **Normals.** After displacing vertices and writing colors, call `computeVertexNormals()`; every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count.
+
+5. **Inspection hooks.** Name each terrain mesh `terrain`, keep the most recently built one at `window.__terrainMesh`, expose the live `Terrain` instance at `window.__terrain`, and expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }` for that mesh, where the three band counts sum to `vertices` and `minHeight`/`maxHeight` are exactly the minimum and maximum Y values in the mesh's `position` attribute (within 1e-4).
+
+Declare the band thresholds and the slope step as named constants at the top of the module so they are easy to audit.

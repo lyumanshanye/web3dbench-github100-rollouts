@@ -1,0 +1,17 @@
+{
+  "id": "3ad522a9-94aa-57d1-b77b-22322aeb90d2",
+  "sample_id": "creation-db3445b1749d",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Grid Path Replay Studio",
+  "status": "网页生成完成",
+  "preview_url": "creation-db3445b1749d/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "wass08/r3f-sims-online-part-4",
+  "seed_id": null,
+  "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

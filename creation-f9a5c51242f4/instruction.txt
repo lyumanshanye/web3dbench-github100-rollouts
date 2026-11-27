@@ -1,0 +1,11 @@
+Build a single-page Three.js app called “Contour Valley Bench” from the clean starter. Use only local code and procedural geometry; make no network requests and load no models, textures, or fonts. The scene is Y-up, with a 20-by-20-unit ground centered at the origin.
+
+1. Terrain mesh: create a mesh named `terrain` from `new THREE.PlaneGeometry(20, 20, 128, 128)`, rotated `-Math.PI / 2` about X. Displace each vertex in the vertex shader with `h(x,z,t) = 2.0 * (0.4*V + 0.2*G + 0.2*D)`, where `V = 0.5 + 0.5*cos(z*1.5 + Math.PI)`, `G = sin(0.2*x + 0.1*t) * cos(0.2*z)`, and `D = sin(2.012*x + 0.7*t) * cos(2.012*z - 0.3*t)`. At `t = 0`, the vertex nearest `(0,0)` must have world Y `0.00`. The mesh must contain 16,641 vertices.
+
+2. Contour material: use a `ShaderMaterial` with uniforms `uTime` (default 0), `uContourFrequency` (default 10.0), and `uContourOffset` (default 0.585). In the fragment shader, compute `b = fract(h * uContourFrequency + uContourOffset)`; render white when `b < 0.08` or `b > 0.92`, otherwise render a rainbow color whose hue is `0.55 + 0.1*sin(h*2.0 + uTime*0.05)` and lightness is `0.75`. Keep alpha at 1.0.
+
+3. Animation and presets: in a `requestAnimationFrame` loop, advance `uTime` by elapsed seconds. Provide three camera presets: 0 at `(0,8,18)`, 1 at `(12,6,12)`, and 2 at `(-12,6,12)`, all looking at `(0,0,0)`. Keys `1`, `2`, and `3` select presets 0, 1, and 2 respectively, with a 0.6-second eased transition. Preset 0 is active on load.
+
+4. Picking and reset: raycast from the pointer onto `terrain`; on a hit, place a small marker sphere at the hit point and show a text readout with `x`, `z`, and `height` rounded to two decimals. A “Reset” button restores `uTime` to 0, preset 0, default uniforms, and removes the marker, and pauses the animation loop until the next preset key or pointer interaction. If no terrain is hit, do nothing.
+
+5. State log: expose a top-level `window.logTerrainState()` that returns `{ ready, time, preset, vertexCount, centerHeight }`, where `centerHeight` is the current world Y of the vertex nearest `(0,0)`. Return `{ ready: false }` before the scene is ready.

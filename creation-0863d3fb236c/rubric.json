@@ -1,0 +1,120 @@
+{
+  "version": "3.0",
+  "task": "creation-0863d3fb236c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06",
+    "T07"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a visible polyline named \"wellbore-trajectory\" through all nine station positions in order.",
+      "action": "Inspect the live scene graph for an object named wellbore-trajectory, confirm it is a THREE.Line, and compare the ordered vertices of its geometry position attribute to the nine-station fixture.",
+      "expected": "The object exists as a 3D polyline (THREE.Line, not a tube or DOM overlay) whose nine ordered vertices match the station coordinates within 0.01 m. (Tolerance: 0.01 m per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At md = 1200 the marker must be exactly at (45, -1175, 25).",
+      "action": "Call window.setPlaybackDepth(1200), then read the world position of the object named tool-marker.",
+      "expected": "The marker world position is (45, -1175, 25) m. (Tolerance: 0.01 m per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Pressing Play advances md at 40 m/s of measured depth.",
+      "action": "Call window.setPlaybackDepth(1200), click the Play button, wait 1.0 s of wall-clock time, then call window.getPlaybackState().",
+      "expected": "The reported md is approximately 1240 m, consistent with 40 m/s advancement. (Tolerance: ±3 m after 1.0 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "setPlaybackDepth clamps md to [1200, 1800], updates the marker, slider, and readout, and pauses playback.",
+      "action": "Call window.setPlaybackDepth(1500), then inspect the MD slider value, the readout text, and window.getPlaybackState().playing.",
+      "expected": "The slider value is 1500, the readout is exactly \"MD: 1500.0 m\", and playing is false. (Tolerance: exact text and integer slider value)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose window.setPlaybackDepth(md) and window.getPlaybackState().",
+      "action": "Check that window.setPlaybackDepth and window.getPlaybackState are functions, call getPlaybackState, and verify the returned shape.",
+      "expected": "Both functions exist; getPlaybackState returns numeric md, boolean playing, and marker with numeric x, y, z. (Tolerance: exact type/shape)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "When md reaches 1800, set playing = false and keep the marker at the final station.",
+      "action": "Call window.setPlaybackDepth(1799), click the Play button, wait 0.1 s, then call window.getPlaybackState().",
+      "expected": "playing is false, md is 1800, and the marker is at (300, -1580, 220) m. (Tolerance: 0.01 m and exact boolean)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "At md = 1240 it must be exactly at (57, -1207, 33).",
+      "action": "Call window.setPlaybackDepth(1240), then read the world position of the object named tool-marker.",
+      "expected": "The marker world position is (57, -1207, 33) m, confirming interpolation by measured depth rather than by station index. (Tolerance: 0.01 m per axis)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setPlaybackDepth",
+      "signature": "window.setPlaybackDepth(md: number): void",
+      "description": "Clamps md to [1200, 1800], updates the marker, slider, and readout, and pauses playback."
+    },
+    {
+      "name": "getPlaybackState",
+      "signature": "window.getPlaybackState(): { md: number; playing: boolean; marker: { x: number; y: number; z: number } }",
+      "description": "Returns the live playback state, including current measured depth, playing flag, and marker position."
+    }
+  ]
+}

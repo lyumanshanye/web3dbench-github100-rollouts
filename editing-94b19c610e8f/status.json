@@ -1,0 +1,15 @@
+{
+  "id": "232aa400-f75d-5bc6-a150-c2bd718f5335",
+  "sample_id": "editing-94b19c610e8f",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Click-to-select furniture picking in the orthographic room scene",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "kwb020312/ChobbyRoom",
+  "seed_id": null,
+  "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
+}

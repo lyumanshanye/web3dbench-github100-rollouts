@@ -1,0 +1,104 @@
+{
+  "version": "3.0",
+  "task": "editing-366798c45833",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z",
+      "action": "Read window.__terrainMesh.geometry.attributes.position, count vertices, and measure |Δx| between adjacent vertices along a row and |Δz| between adjacent vertices along a column.",
+      "expected": "position.count === 1681 and adjacent coordinate deltas are exactly 1.0 in X and Z (|Δx| = 1.0 along rows, |Δz| = 1.0 along columns), with the plane lying in XZ and +Y up. (Tolerance: ±1e-4 world units; exact integer count.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add a public method `getSlope(x, z)` on `Terrain`",
+      "action": "Call window.__terrain.getSlope(x, z) at three sample points and compare each result against a manual central-difference computation using window.__terrain.getHeight with e = 0.5.",
+      "expected": "Returned values match Math.hypot((h(x+e,z)-h(x-e,z))/(2e), (h(x,z+e)-h(x,z-e))/(2e)) at every sample point. (Tolerance: 1e-6 absolute.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "else if `getSlope(worldX, worldZ) > 1.0` → `COLORS.stone`",
+      "action": "For every vertex of window.__terrainMesh, recompute world X/Z from the local position plus the mesh's world offset, height h via window.__terrain.getHeight, and slope s via window.__terrain.getSlope, then compare the stored color attribute against the four-band rule in priority order.",
+      "expected": "Each vertex color equals dirt when h < 4.7, stone when s > 1.0, stone when h > 10.5, and grass otherwise, in that priority order, matching the COLORS values. (Tolerance: 1e-3 per color channel.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count",
+      "action": "Iterate geometry.attributes.normal and compute the length of each normal vector.",
+      "expected": "All normal lengths are within 1e-3 of 1.0 and the normal attribute count equals the position attribute count. (Tolerance: 1e-3.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }`",
+      "action": "Call window.log_stat() after the world has loaded and cross-check its fields against window.__terrainMesh geometry.",
+      "expected": "vertices === 1681, dirt + grass + stone === vertices, and minHeight/maxHeight equal the exact minimum and maximum Y of the position attribute within 1e-4. (Tolerance: Exact integer counts; heights within 1e-4.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`",
+      "action": "Inspect window.__terrainMesh.material and read its type and flags.",
+      "expected": "material.isMeshLambertMaterial === true, material.vertexColors === true, and material.flatShading === true. (Tolerance: Exact boolean match.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns band counts and the height range for the most recently built terrain mesh.",
+      "returns": "{ vertices: number, dirt: number, grass: number, stone: number, minHeight: number, maxHeight: number }"
+    }
+  ]
+}

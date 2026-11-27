@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-4a5ff98d6bfc",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a Seed box in the GUI (default 1)",
+      "action": "Load index.html, open the dat.GUI panel, and read the initial value of the Seed widget; also confirm a Paused checkbox and a Step button are present in the panel.",
+      "expected": "A numeric Seed control exists with initial value 1, alongside a Paused checkbox and a Step button. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "it should return { seed, aliveCount, flames }",
+      "action": "Let the simulation run for about 2 seconds, then call window.log_stat() from the page console and inspect the returned value.",
+      "expected": "Returns an object with a numeric seed, a numeric aliveCount, and flames as an array of at most 3 entries, each carrying numeric x, y and z rounded to 3 decimals. (Tolerance: exact key names; numeric values within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "While paused the fire should freeze and nothing should advance on its own.",
+      "action": "Tick the Paused checkbox, call window.log_stat(), wait 1000 ms of wall time, then call window.log_stat() again and compare the two snapshots.",
+      "expected": "The two snapshots are identical: same aliveCount and same flame positions to 3 decimals, showing the simulation did not advance while paused. (Tolerance: exact equality of rounded values)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "so the same seed always replays the same fire",
+      "action": "Reload the page, tick Paused first, set Seed to 7, press restart, immediately call window.log_stat() and record the post-restart snapshot, press Step 60 times, call window.log_stat() and record the final snapshot; reload and repeat the identical sequence, then compare the two final snapshots.",
+      "expected": "Both runs report the same final aliveCount and the same flame positions to 3 decimals, and the final snapshot differs from the post-restart snapshot (at least one flame position differs by more than 0.01 on some axis or aliveCount changes), confirming stepping actually advanced the simulation. (Tolerance: run-to-run positions within 0.001; post-restart difference greater than 0.01 on at least one axis or an aliveCount change)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "60 Steps at TimeScale 1 should match 30 Steps at TimeScale 2",
+      "action": "Reload, tick Paused, set Seed to 7 and TimeScale to 1, press restart, record window.log_stat(), press Step 60 times, and record final A; reload, tick Paused, set Seed to 7 and TimeScale to 2, press restart, record window.log_stat(), press Step 30 times, and record final B; compare final A and final B.",
+      "expected": "Final A and final B have the same aliveCount and flame positions within 0.001, showing each Step advances exactly 1000/60 ms and TimeScale still multiplies that step. (Tolerance: positions within 0.001)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): { seed: number, aliveCount: number, flames: Array<{x: number, y: number, z: number}> }",
+      "description": "Returns a snapshot of the current simulation state: the active seed, the number of live flames, and the world positions of up to the first three flames in spawn order, each coordinate rounded to 3 decimals.",
+      "returns": "Object with numeric seed, numeric aliveCount, and flames as an array of at most 3 {x, y, z} objects."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "11211feb-a225-51b8-b3f7-df9d142909e3",
+  "sample_id": "creation-c7faab044f89",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Terminator Sweep Globe",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "karimbeyrouti/ThreeJSTSGlobe",
+  "seed_id": null,
+  "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
+}

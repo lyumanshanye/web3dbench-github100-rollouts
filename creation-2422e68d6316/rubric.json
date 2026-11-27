@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "creation-2422e68d6316",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Put three simple objects on a shelf — a cube, a sphere, and a cylinder — each with a visible name label or legend",
+      "action": "Inspect the live scene graph and visible labels/legend.",
+      "expected": "Exactly three shelf-object meshes exist (cube, sphere, cylinder), identified by geometry and/or visible label; labels may be sprites, HTML overlays, or additional non-object meshes, and each object has a visible name label or a visible legend names all three. (Tolerance: exact count 3 shelf-object meshes; labels/legend may be extra non-object elements)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "When I click an object, it should become selected (highlight it somehow), and clicking empty space clears the selection.",
+      "action": "Click the sphere mesh, then click an empty background area away from all three objects.",
+      "expected": "The sphere becomes selected with a visible highlight or material change; after the empty click, the highlight and any selected-object label clear, while a static legend may remain.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "The camera should smoothly move to frame just that object, using its bounding box so it fits nicely.",
+      "action": "After selecting the cylinder, wait for the camera transition to settle.",
+      "expected": "The camera target is near the cylinder's bounding-box center and the cylinder is fully visible and comfortably framed in the viewport.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "let me orbit around them with the mouse",
+      "action": "Drag with the mouse across the canvas to orbit the camera around the shelf.",
+      "expected": "The camera orbits around the shelf objects in response to the drag, changing the viewing angle while keeping the shelf in view.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A “Frame All” button should smoothly pull back to show the whole shelf again.",
+      "action": "Click the “Frame All” button after selecting an object.",
+      "expected": "The camera smoothly returns to a view that contains all three shelf objects, and the button is present and usable.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

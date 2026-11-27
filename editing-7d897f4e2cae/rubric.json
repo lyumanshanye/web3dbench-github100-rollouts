@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-7d897f4e2cae",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "click a planet in the solar system and have the camera glide over to it",
+      "action": "Load the app, call window.getFocusState(), choose a planet entry (e.g. the one named Earth) from bodies, click at its x/y, then call getFocusState() again.",
+      "expected": "target equals that body's name; targetPosition is at the body's world position; camera is closer to the body than the baseline overview. (Tolerance: qualitative: target name exact; targetPosition within a small visual tolerance of the body center; camera distance clearly less than baseline overview.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "keeping that planet centered while it keeps orbiting",
+      "action": "After focusing a planet, let the animation loop advance, call getFocusState() twice, and compare targetPosition and the body's screen position.",
+      "expected": "target remains the same body; targetPosition changes as the body orbits; the body's screen position stays near the viewport center. (Tolerance: qualitative: target unchanged; targetPosition changes; body remains near viewport center.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking the Sun or empty space should take me back to the original wide view",
+      "action": "Focus a planet, then click an empty canvas point first; read getFocusState(). Then focus a planet again and click the Sun's screen position from bodies; read getFocusState() after each.",
+      "expected": "After the empty-space click, target is null and camera returns to the original wide overview; after the Sun click, target is null and camera returns to the original wide overview. (Tolerance: qualitative: target null; camera position near the original overview within a reasonable visual tolerance.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "dragging should orbit around that planet instead of the Sun",
+      "action": "Focus a planet, record camera, simulate a drag on the canvas, read camera and target.",
+      "expected": "camera position changes while target remains the focused body. (Tolerance: qualitative: camera position changes; target unchanged.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "don't break the existing speed slider or show-path toggle",
+      "action": "Toggle the existing 'Show path' checkbox and move the 'speed' slider; verify the checkbox and slider DOM state change, and compare body screen positions over a short interval at two speed settings.",
+      "expected": "The 'Show path' checkbox toggles its checked state and the speed slider value changes; changing the speed visibly changes how fast bodies move. (Tolerance: qualitative: existing GUI controls remain functional and speed affects body motion.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getFocusState",
+      "signature": "window.getFocusState()",
+      "description": "Returns the current focus state, the focused body's world position, and pickable body screen positions for evaluation.",
+      "returns": "Object: { target: string|null, camera: [number,number,number], targetPosition: [number,number,number], bodies: Array<{ name: string, x: number, y: number }> }; targetPosition is the focused body's world position, and bodies includes the Sun and every planet."
+    }
+  ]
+}

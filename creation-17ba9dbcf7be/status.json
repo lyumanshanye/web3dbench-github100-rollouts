@@ -1,0 +1,17 @@
+{
+  "id": "ec2d1e15-22ea-556f-9663-3003c83b7979",
+  "sample_id": "creation-17ba9dbcf7be",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Pandemic Pulse Globe",
+  "status": "网页生成完成",
+  "preview_url": "creation-17ba9dbcf7be/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "ladybug-tools/spider-covid-19-viz-3d",
+  "seed_id": null,
+  "source_url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "creation-a533cc7d9cb7",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a sphere named `panoramaSphere` centered at the origin with radius 10, widthSegments 64, heightSegments 32",
+      "action": "Inspect the scene graph for the mesh named panoramaSphere and read its geometry parameters and material.",
+      "expected": "geometry.parameters.radius is 10, widthSegments is 64, heightSegments is 32; material.side equals THREE.BackSide (1) and material.color.getHex() is 0x1e3a5f. (Tolerance: radius ±0.001; integer segment counts exact; color and side exact.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Use (azimuth, elevation) = (180°, 0°), (90°, 0°), and (0°, 30°) for H1, H2, H3 respectively.",
+      "action": "Read the world positions of hotspot-H1, hotspot-H2, and hotspot-H3 at the default radius.",
+      "expected": "H1 is approximately (0, 0, -9.5), H2 is approximately (9.5, 0, 0), and H3 is approximately (0, 4.75, 8.227). (Tolerance: ±0.01 units on each coordinate.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Use a `PerspectiveCamera` with fov 75, near 0.1, far 100, positioned at (0, 0, 0.1) and looking at the origin.",
+      "action": "Inspect the camera and OrbitControls state after initialization.",
+      "expected": "camera.fov is 75, near is 0.1, far is 100, position is (0, 0, 0.1); controls.target is (0, 0, 0); enablePan is false; enableZoom is false; minPolarAngle is 0; maxPolarAngle is Math.PI. (Tolerance: position ±0.001; numeric control values exact.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If a hotspot is hit, set the selection text to its name and set its material color to `0xffcc00`; reset the other two hotspots to `0xffffff`.",
+      "action": "Dispatch a pointer click at the canvas center where hotspot-H1 projects, then read the #selectionText textContent, the #status textContent, and the hotspot material colors.",
+      "expected": "#selectionText textContent is exactly 'hotspot-H1'; #status still contains the radius and segment-count readout; hotspot-H1 material color is 0xffcc00; hotspot-H2 and hotspot-H3 remain 0xffffff. (Tolerance: exact string and exact color values.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "When checked, set `controls.autoRotate = true` and `controls.autoRotateSpeed = 2.0`; when unchecked, set `controls.autoRotate = false`.",
+      "action": "Toggle the Auto-rotate checkbox on and off and inspect the controls object.",
+      "expected": "checked: controls.autoRotate is true and controls.autoRotateSpeed is 2.0; unchecked: controls.autoRotate is false. (Tolerance: boolean and numeric values exact.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Changing radius must rebuild `panoramaSphere` and `wireOverlay` and reposition all hotspots to radius `radius - 0.5` using the same spherical coordinates; `wireOverlay` radius must always be `radius + 0.01`.",
+      "action": "Set the radius range input to 12, dispatch an input/change event, then read sphere geometry and hotspot-H1 position.",
+      "expected": "panoramaSphere geometry radius is 12; wireOverlay geometry radius is 12.01; hotspot-H1 z is approximately -11.5; hotspot-H2 x is approximately 11.5; hotspot-H3 y is approximately 5.75 and z is approximately 9.959. (Tolerance: radii ±0.01; hotspot coordinates ±0.01.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Add range inputs for radius (5 to 15, step 0.5), widthSegments (16 to 128, step 8), and heightSegments (8 to 64, step 8).",
+      "action": "Inspect the three range inputs by id.",
+      "expected": "radiusInput has min=5, max=15, step=0.5; widthInput has min=16, max=128, step=8; heightInput has min=8, max=64, step=8. (Tolerance: exact attribute values.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

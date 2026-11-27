@@ -1,0 +1,13 @@
+Build a self-contained Three.js browser page called “Frost Refraction Bench” using the clean starter. Do not load models, images, textures, fonts, or network resources; all geometry and noise must be procedural.
+
+1. Render a background scene of five solid-colored boxes (one central box 1.2×1.2×1.2 at origin, four satellite boxes 0.6×0.6×0.6 at (±2, 0.4, ±1.5)) into a WebGLRenderTarget sized to the canvas. Then draw a full-screen quad with `new THREE.PlaneGeometry(2, 2)` and a custom ShaderMaterial that samples that render target. The quad must cover the viewport exactly.
+
+2. In the fragment shader, generate a procedural normal perturbation with a GLSL value-noise function (hash + smooth interpolation) at two UV scales: 3.0 and 11.0. Mix the two noise gradients 0.65/0.35, normalize the result, and use it as the ice normal N. No image textures are allowed.
+
+3. Refract the background: V = normalize(vec3(uv - 0.5, 1.0)); R = refract(-V, N, 1.0/1.31); sample the background at uv + R.xy * thickness. `thickness` is a uniform with default 0.06 and range 0.0–0.2. Compute Fresnel with F0 = ((1.31-1)/(1.31+1))^2 and F = F0 + (1-F0)*pow(1-max(dot(N, -V), 0.0), 5.0); mix the refracted color with the unrefracted color by clamp(F * 0.8, 0.0, 1.0).
+
+4. Maintain a frost mask from up to 8 paint stamps. Each stamp has (u, v, radius, age). On pointer down or drag on the canvas, add a stamp at the pointer UV with radius 0.18 and age 0. If a ninth stamp is added, discard the oldest stamp. Each frame add dt (elapsed seconds) to every age. The mask at any UV is the maximum over stamps of `(1.0 - smoothstep(radius*0.35, radius, d)) * exp(-0.002 * age) * interior`, where d is the aspect-corrected distance (multiply u by aspect before subtracting) and interior = smoothstep(0.0, 0.12, min(u, 1-u, v, 1-v)). The mask mixes the final color toward vec3(0.82, 0.92, 1.0) and multiplies the normal perturbation by (1.0 + 0.5 * mask).
+
+5. Add a tilt slider with range -1..1 and default 0. It rotates the view vector around Y by tilt * 0.35 radians before refraction. Add a “Clear” button that removes all stamps and resets tilt to 0.
+
+6. Expose two top-level functions: `window.add_stamp(u, v)` adds a stamp at the given UV with radius 0.18 and age 0; `window.log_frost_state()` returns a JSON object `{ stampCount, tilt, thickness, maskAtCenter }`, where `maskAtCenter` is the CPU-computed mask at UV (0.5, 0.5) using the same formula and current stamp ages, rounded to 4 decimal places. The page must make no network requests after load.

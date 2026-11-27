@@ -1,0 +1,121 @@
+{
+  "version": "3.0",
+  "task": "creation-2c87a5cc2053",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T07"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one group `assembly` at the origin containing exactly three named meshes",
+      "action": "Load the page, call `window.log_state()`, and inspect the scene graph for meshes named `plate`, `tower`, and `boss`.",
+      "expected": "Exactly three pickable meshes exist with centers (0,0.1,0), (-0.9,0.9,0), (0.9,0.6,0) and sizes (3,0.2,2), (0.6,1.4,0.6), (0.7,0.8,0.7). (Tolerance: ±0.01 m per center and size component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "If a part is hit, set `selectedId` to its name, set that mesh's material `emissive` to 0x333300, reset all other parts' emissive to 0x000000, and show `Selected: <id>` in a status element with id `status`.",
+      "action": "Project the center of `tower` to CSS pixels, dispatch pointerdown and pointerup at that point, then read `window.log_state()` and the `#status` text.",
+      "expected": "`selectedId` is `tower`, `lastPick.id` is `tower`, `#status` contains `Selected: tower` (it may also contain a `Screen: ...` line), and only the tower material has emissive 0x333300. (Tolerance: ±2 CSS pixels for the click point; `#status` substring must contain `Selected: tower`; emissive values exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "The framing distance is `d = 1.4 * e / (2 * tan(fovRad / 2))`, where `fovRad = 50 * PI / 180`.",
+      "action": "Click `#frame`, then read `window.log_state().camera`.",
+      "expected": "Camera target is (0,0.8,0); distance from target is 4.5035 m; position direction is normalize(0.6,0.5,0.8) = (0.5367,0.4472,0.7155). (Tolerance: ±0.02 m distance; ±0.01 per direction component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "On window resize, update renderer size, `camera.aspect`, and `camera.updateProjectionMatrix()`.",
+      "action": "Resize the viewport to 800×600 CSS pixels and read `window.log_state().camera.aspect`.",
+      "expected": "`camera.aspect` is 800/600 = 1.3333 and the projection matrix reflects the new aspect. (Tolerance: ±0.001 aspect)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "If no part is hit, clear `selectedId`, reset all emissive values, set `lastPick = null`, and show `No selection`.",
+      "action": "Click a canvas corner that does not intersect any part, then read `window.log_state()` and `#status`.",
+      "expected": "`selectedId` is null, `lastPick` is null, all emissive values are 0x000000, and `#status` is `No selection`.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose `window.frame_assembly()` to run the framing rule from requirement 2",
+      "action": "Move the camera with an orbit drag, call `window.frame_assembly()`, and read `window.log_state().camera`.",
+      "expected": "Camera returns to the same framed position and target as T03. (Tolerance: ±0.02 m distance; ±0.01 per direction component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "When a part is picked, project the exact raycast intersection point to CSS pixels using the camera's projection: `ndc = point.clone().project(camera)`, `x = (ndc.x * 0.5 + 0.5) * canvas.clientWidth`, `y = (-ndc.y * 0.5 + 0.5) * canvas.clientHeight`. Show `Screen: <x>,<y>` rounded to the nearest integer in the status element. Store the hit as `lastPick = { id, point, screen }`.",
+      "action": "Pick `tower` by clicking its projected center, then read `window.log_state().lastPick`; project `lastPick.point` with the camera projection and compare to `lastPick.screen` and the `#status` text.",
+      "expected": "`lastPick.screen` matches the projection of `lastPick.point` within ±1 CSS pixel, and `#status` contains `Screen: <x>,<y>` with integer values matching the rounded projection. (Tolerance: ±1 CSS pixel for `lastPick.screen`; exact integer match for the `Screen:` status values)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "frame_assembly",
+      "signature": "window.frame_assembly()",
+      "description": "Recomputes the assembly AABB and applies the framing rule from requirement 2.",
+      "returns": "void"
+    },
+    {
+      "name": "log_state",
+      "signature": "window.log_state()",
+      "description": "Returns the current camera, selection, part, and last-pick state for deterministic inspection.",
+      "returns": "object"
+    }
+  ]
+}

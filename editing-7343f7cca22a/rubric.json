@@ -1,0 +1,114 @@
+{
+  "version": "3.0",
+  "task": "editing-7343f7cca22a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "compute its world-space bounding box with `new THREE.Box3().setFromObject(group)`",
+      "action": "Load `line.iges`, wait for the load callback, then call `window.getModelStats()` and read `originalBounds`.",
+      "expected": "`originalBounds.min` ≈ [-30.133802, 0, -42.651436] and `originalBounds.max` ≈ [31.404655, 0, -13.591600] (world space after the loader's -π/2 X rotation). (Tolerance: ±0.01 on each coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "uniformly scale it so the largest bounding-box dimension becomes exactly `100` world units",
+      "action": "With `line.iges` loaded, call `window.getModelStats()` and inspect `normalizedBounds` and `scale`.",
+      "expected": "`normalizedBounds.max[0] - normalizedBounds.min[0]` = 100 ± 0.5; bounding-box center = (0,0,0) ± 0.01; `scale` ≈ 1.625 ± 0.01. (Tolerance: ±0.5 on span, ±0.01 on center and scale)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If the largest dimension is `0` (degenerate geometry such as a single point), use scale `1` and only recenter.",
+      "action": "Load `point.iges`, call `window.getModelStats()`, and inspect `scale` and `normalizedBounds`.",
+      "expected": "`scale` = 1; `normalizedBounds.min` and `normalizedBounds.max` both equal [0,0,0] ± 0.001; `entityCount` = 1. (Tolerance: ±0.001 on coordinates)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Add a `Fit view` button to the existing `lil-gui` panel. When pressed, place the camera at `distance = 2.5 * 100 = 250` units from the origin along the normalized direction `(0, 1, 1)`, i.e. `camera.position.set(0, 250 / Math.sqrt(2), 250 / Math.sqrt(2))`, and set `controls.target` to `(0,0,0)`. Call the same fit routine automatically after every successful load.",
+      "action": "After `line.iges` loads, read `camera.position` and `controls.target`; then locate the `lil-gui` control labeled `Fit view`, invoke it, and read them again.",
+      "expected": "Both after load and after pressing `Fit view`, `camera.position.length()` = 250 ± 1; normalized direction ≈ (0, 0.707107, 0.707107) ± 0.01; `controls.target` = (0,0,0) ± 0.01. (Tolerance: ±1 on distance, ±0.01 on direction and target)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Switching the IGES file through the dropdown must discard the previous Group, reset `getModelStats()` to the new file, and re-run normalization and fit.",
+      "action": "Load `point.iges`, switch the dropdown to `line.iges`, then call `window.getModelStats()` and count loaded Groups in the scene.",
+      "expected": "`fileName` ends with `line.iges`; `entityCount` = 1; `normalizedBounds` x-span = 100 ± 0.5; exactly one loaded IGES Group remains in the scene. (Tolerance: ±0.5 on span; exact count)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "returning a plain object with exactly these keys: `fileName` (the URL string passed to `load`), `entityCount` (number of direct children of the loaded Group), `originalBounds` (`{ min: [x,y,z], max: [x,y,z] }` in world space before normalization), `normalizedBounds` (`{ min: [x,y,z], max: [x,y,z] }` after normalization), and `scale` (the uniform scale factor applied). All numbers must be finite and rounded to 6 decimal places.",
+      "action": "Load `line.iges`, call `window.getModelStats()`, and inspect `Object.keys(stats)`, `Object.keys(stats.originalBounds)`, `Object.keys(stats.normalizedBounds)`, and every numeric value.",
+      "expected": "Keys are exactly `fileName`, `entityCount`, `originalBounds`, `normalizedBounds`, `scale`; bounds objects have exactly `min` and `max` arrays of length 3; every number is finite and satisfies `Number(value.toFixed(6)) === value`. (Tolerance: exact on keys and array lengths; exact on 6-decimal rounding)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Do not mutate the original geometry buffers; apply the transform to the Group's `position` and `scale`.",
+      "action": "Load `line.iges`, then inspect the loaded Group's child geometry position attribute and the Group's own `position`/`scale`.",
+      "expected": "The child `BufferGeometry` position attribute still contains the fixture's local endpoints (-30.13380241394043, 13.59160041809082, 0) and (31.40465545654297, 42.65143585205078, 0) within ±0.001; no translation or scale is baked into the attribute, while the Group's `position`/`scale` carry the normalization. (Tolerance: ±0.001 on buffer values; ±0.001 on group transform)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getModelStats",
+      "signature": "window.getModelStats(): { fileName: string, entityCount: number, originalBounds: { min: number[], max: number[] }, normalizedBounds: { min: number[], max: number[] }, scale: number }",
+      "description": "Returns the current IGES load statistics after normalization.",
+      "returns": "Object with fileName, entityCount, originalBounds, normalizedBounds, and scale."
+    }
+  ]
+}

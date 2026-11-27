@@ -1,0 +1,121 @@
+{
+  "version": "3.0",
+  "task": "creation-eb02e9de42fe",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "create a non-indexed `THREE.IcosahedronGeometry(1.0, 1)` (80 triangular faces)",
+      "action": "Load the page, call window.weaveStats(), and inspect the scene graph for a mesh named distribution.",
+      "expected": "faceCount is 80 and a visible distribution mesh exists. (Tolerance: exact integer)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`maxAlignmentError` must be at most `1e-4`",
+      "action": "Call window.setWeaveMode('matrix'), then call window.weaveStats().",
+      "expected": "mode is 'matrix' and maxAlignmentError <= 1e-4. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "at least one face must have `maxAlignmentError` greater than `0.01`",
+      "action": "Call window.setWeaveMode('trs'), then call window.weaveStats().",
+      "expected": "mode is 'trs' and maxAlignmentError > 0.01. (Tolerance: 0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Set `frustumCulled = false` on the instanced mesh and name it `weave`.",
+      "action": "Inspect the scene graph for the instanced mesh and read its frustumCulled property.",
+      "expected": "A mesh named weave exists, has 80 instances, and frustumCulled is false. (Tolerance: exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "use a perspective camera at `(3.2, 2.4, 3.6)` looking at `(0,0,0)`",
+      "action": "Read the active camera position and the OrbitControls target.",
+      "expected": "Camera position is (3.2, 2.4, 3.6) within 1e-3 and orbit target is (0,0,0). (Tolerance: 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "expose `window.weaveStats()` returning a JSON object with `{ mode, faceCount, maxAlignmentError, sampleMatrix, sampleNormal }`",
+      "action": "Call window.weaveStats() and parse the returned JSON.",
+      "expected": "The object has the five named fields; sampleMatrix has 16 numbers and sampleNormal has 3 numbers. (Tolerance: exact keys)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "add a button `#mode-toggle` that switches between `matrix` and `trs`",
+      "action": "Click #mode-toggle and call window.weaveStats() before and after.",
+      "expected": "The mode changes between matrix and trs and the rendered mesh updates without a page reload.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "weaveStats",
+      "signature": "window.weaveStats()",
+      "description": "Returns deterministic inspection data for the current weave mode.",
+      "returns": "JSON object with mode, faceCount, maxAlignmentError, sampleMatrix, sampleNormal"
+    },
+    {
+      "name": "setWeaveMode",
+      "signature": "window.setWeaveMode(mode)",
+      "description": "Sets the weave mode to 'matrix' or 'trs' and updates the rendered mesh.",
+      "returns": "void"
+    }
+  ]
+}

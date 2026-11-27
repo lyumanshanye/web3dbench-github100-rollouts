@@ -1,0 +1,21 @@
+You are extending the existing Three.js metaball demo (index.html, js/app.js, js/MarchingCubes.js). Keep the current scene, materials, OrbitControls, dat.GUI folders, and the per-ball placement formulas in updateCubes unchanged. Add a deterministic simulation timeline and a state-inspection API.
+
+1. Startup decoupling. The animation loop and the metaball simulation must start during init(), not inside the JSONLoader success callback. Reveal #container (display: block) in init() as well. If assets/models/meta_stand_geo.json fails to load, log a warning and keep running; the stand is optional decoration.
+
+2. Fixed timestep. Replace the clock.getDelta()-driven accumulator with a fixed simulation tick of dt = 1/60 seconds. Each tick advances the global time by dt * speed * 0.5. While unpaused, each rendered frame advances exactly one tick.
+
+3. Pause. Add paused (default false) to metaController and a paused checkbox in the "Metaballs" GUI folder. While paused, the render loop must not advance time but must keep rendering.
+
+4. State API. Expose three globals:
+   - window.resetSimulation() — sets time = 0, paused = true, clears the field, and rebuilds it.
+   - window.simulateSteps(n) — advances exactly n fixed ticks (ignoring paused), rebuilds the field, and returns the new time rounded to 6 decimals.
+   - window.log_stat() — returns a plain JSON-serializable snapshot: { time, speed, numBlobs, resolution, isolation, paused, ballCount, balls, bounds, camera }.
+     - time is rounded to 6 decimals; resolution is meta.resolution; isolation is meta.isolation.
+     - ballCount is the number of balls added in the last field rebuild; balls is an array of { x, y, z, worldX, worldY, worldZ } in ball order.
+     - Field-space x, y, z are the raw addBall arguments in [0,1]. World space uses the metaball object's baseline transform (position (0, 700, 0), uniform scale 700): worldX = (2x - 1) * 700, worldY = 700 + (2y - 1) * 700, worldZ = (2z - 1) * 700.
+     - bounds is the world AABB of the metaball object: min = (-700, 0, -700), max = (700, 1400, 700).
+     - camera is { x, y, z } of camera.position.
+
+5. Camera reset. metaController.cameraReset() must set camera.position to (0, 0, 5000), set controls.target to (0, 0, 0), and call controls.update().
+
+6. Zero blobs. When numBlobs is 0, add no balls; log_stat().ballCount must be 0 and balls must be [].

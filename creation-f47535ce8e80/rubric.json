@@ -1,0 +1,102 @@
+{
+  "version": "3.0",
+  "task": "creation-f47535ce8e80",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Show four frame groups named `frame-base_link`, `frame-arm_base`, `frame-arm_tip`, and `frame-tool`, each with a small RGB axis triad.",
+      "action": "Inspect the scene graph after load; verify the four named groups exist, each contains an axis triad, and `frame-tool` contains `payload`.",
+      "expected": "All four groups are present with the stated names; `frame-arm_base` is a child of `frame-base_link`, `frame-arm_tip` is a child of `frame-arm_base`, `frame-tool` is a child of `frame-arm_tip`, and `payload` is a child of `frame-tool`. (Tolerance: exact names; hierarchy exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`arm_base` is a child of `base_link` at local (0, 0, 0.5) and yaws about Z from 0° at t=1.0s to 90° at t=2.0s (linear in degrees).",
+      "action": "Call `window.setReplayTime(2.0)` and read the world position of `frame-tool` (or `payload`).",
+      "expected": "`frame-tool` world position is (0, 0.4, 1.4) within 0.01 m, derived from the 90° yaw and the stated local offsets. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`tool` is a child of `arm_tip` at local (0, 0, 0.3), with a small box named `payload` attached there.",
+      "action": "Call `window.setReplayTime(1.5)` and read the world position of `payload`.",
+      "expected": "`payload` world position is approximately (0.2828, 0.2828, 1.4) within 0.01 m, using 45° yaw at t=1.5s. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a frame's triad selects that frame and highlights it; clicking empty space clears the selection.",
+      "action": "Click the `frame-arm_tip` triad, then click empty space; read `window.getReplayState().selectedFrame` after each click.",
+      "expected": "After the first click `selectedFrame` is `frame-arm_tip` and that group is visibly highlighted; after the second click `selectedFrame` is null and no frame is highlighted.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Reset returns to t=0, stops playback, and clears selection.",
+      "action": "Start playback, advance past t=0, select a frame, then press Reset; read `window.getReplayState()`.",
+      "expected": "`time` is 0, `playing` is false, and `selectedFrame` is null. (Tolerance: exact)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getReplayState",
+      "signature": "window.getReplayState(): { time: number; playing: boolean; selectedFrame: string | null }",
+      "description": "Returns the current timeline time in seconds, whether playback is active, and the selected frame group name or null.",
+      "returns": "object"
+    },
+    {
+      "name": "setReplayTime",
+      "signature": "window.setReplayTime(seconds: number): void",
+      "description": "Jumps the timeline to the given time in seconds, clamped to [0, 2], and updates the scene immediately.",
+      "returns": "void"
+    }
+  ]
+}

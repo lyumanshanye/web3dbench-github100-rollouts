@@ -1,0 +1,11 @@
+You are extending the `looping_city` three.js demo (three.js r93, global scripts, no build step). The app places glTF city tiles on a 60-unit grid at `(x*60, 0, z*60)`, wraps the camera and cars by `LEAP = 240`, and animates cars with a forward raycast. Keep the existing tile grid, MapControls pan-only configuration, camera wrap thresholds (`x > 130`, `x < -120`, `z > 130`, `z < -120`), and car simulation intact except where changed below.
+
+1. Procedural ground grid. In `initCity()`, add a `THREE.GridHelper` named `groundGrid` at `y = 0`, with 60-unit cell spacing, spanning at least `x, z ∈ [-360, 360]` (e.g., size 720 with 12 divisions), and a distinct center line color. It must not cast or receive shadows. Add it to the scene.
+
+2. Hover tile inspector. Store each loaded `gltf.scene` in a module-level array (e.g. `tileList`). Reuse the existing `raycaster` and `mouse` vector. Each frame in `render()`, after `raycaster.setFromCamera(mouse, camera)`, call `raycaster.intersectObjects(tileList, true)` (recursive, so the child meshes of each glTF scene are tested). When a tile is hit, compute `gx = Math.round(tile.position.x / 60)` and `gz = Math.round(tile.position.z / 60)` and store them in a module-level `hovered = { gx, gz }`; when nothing is hit, set `hovered = null`. Highlight the hovered tile by setting its `scale` to `1.05` on all axes, and reset the previously hovered tile to `1.0` when it is no longer hovered.
+
+3. State logger. Expose `window.log_stat()` returning a JSON-serializable object `{ camera: {x, y, z}, tileCount, carCount, hovered, cars: [{x, z, speed}] }`. `camera` is the live camera position; `tileCount` is the number of tile scenes added to the scene; `carCount` is `carList.length`; `hovered` is the current hovered object or `null`; `cars` lists each car's `position.x`, `position.z`, and `speed`, each rounded to 3 decimals.
+
+4. Fix the car wrap bug. In `render()`, the z-bound wrap checks currently modify `car.position.x`; change them to modify `car.position.z`. Preserve the thresholds (`z < -320`, `z > 160`) and the `LEAP * 2` shift. Do not change the x-bound checks.
+
+5. Preserve behavior. Do not alter the camera wrap thresholds, `LEAP`, the `cluster` grid, or the MapControls configuration.

@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-c7faab044f89",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a sphere of radius 200 with at least 32 width segments and 24 height segments",
+      "action": "Inspect the live scene graph and locate the globe sphere mesh.",
+      "expected": "One sphere mesh centered at the origin with radius 200 and at least 32 width segments and 24 height segments. (Tolerance: radius within 0.5 units; width segments >= 32; height segments >= 24)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "place each marker at x = 200 cosφ cosλ, y = 200 sinφ, z = 200 cosφ sinλ, then offset it 4 units outward along its normalized position",
+      "action": "Read marker A's world position from the live scene after the globe group is at identity rotation.",
+      "expected": "Marker A is at approximately (126.99, 159.65, -0.22) in world units. (Tolerance: each coordinate within 0.5 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A marker is in daylight when dot(n, s(t)) > 0",
+      "action": "Call window.setTime(6) and read window.getState().",
+      "expected": "sunDir is [0,0,1]; markers C and D have daylight true and scale 1.0; markers A, B, E, and F have daylight false and scale 0.6. (Tolerance: daylight booleans exact; scale within 0.01)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Use a raycaster on pointer clicks to select a marker.",
+      "action": "Click marker C in the live scene and inspect the status panel and selected marker scale.",
+      "expected": "Marker C is selected; the status panel shows label C, latitude -33.9, and longitude 151.2; the selected marker scale is 1.3. (Tolerance: label exact; lat/lon within 0.1 degrees; scale within 0.01)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "The initial state is paused at 0 seconds.",
+      "action": "Load the app and read window.getState() plus the timeline controls before interacting.",
+      "expected": "getState().time is 0, the range slider value is 0, and the app is paused. (Tolerance: time exactly 0; slider value exactly 0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.getState() to return a JSON object with keys time, sunDir, and markers",
+      "action": "Call window.setTime(6), then call window.getState() and inspect the returned object.",
+      "expected": "The object has time, sunDir, and markers; markers has six entries in A–F order; sunDir is [0,0,1]. (Tolerance: sunDir components within 0.001; marker ids exact)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setTime",
+      "signature": "window.setTime(seconds: number): void",
+      "description": "Sets the deterministic timeline to the given second value, clamped to [0,24), and updates the sun direction and marker states immediately.",
+      "returns": "void"
+    },
+    {
+      "name": "getState",
+      "signature": "window.getState(): { time: number; sunDir: [number, number, number]; markers: Array<{ id: string; lat: number; lon: number; daylight: boolean; scale: number }> }",
+      "description": "Returns the current timeline time, sun direction, and marker states in A–F order.",
+      "returns": "JSON object with time, sunDir, and markers"
+    }
+  ]
+}

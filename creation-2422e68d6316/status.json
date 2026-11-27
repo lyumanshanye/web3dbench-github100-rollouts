@@ -1,0 +1,15 @@
+{
+  "id": "b373a21b-cecd-50d2-b17f-475ef6b0a7ed",
+  "sample_id": "creation-2422e68d6316",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Model Shelf Camera Inspector",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "pschatzmann/jupyterlab-viewer-3d",
+  "seed_id": null,
+  "source_url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5"
+}

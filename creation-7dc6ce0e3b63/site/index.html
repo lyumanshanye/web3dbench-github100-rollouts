@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b16" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b16'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e8b66a'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='4.5' fill='none' stroke='%23e8b66a' transform='rotate(-25 16 16)'/%3E%3C/svg%3E" />
+    <title>Orbit Cadence Studio</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-7dc6ce0e3b63/site/assets/index-bTgqkHyt.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-7dc6ce0e3b63/site/assets/index-Dfhn4gMD.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Orbital simulation of ember, quartz with pebble, and nimbus around helios"></canvas>
+      <div class="vignette"></div>
+
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Orbit Cadence Studio home">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span>
+            <strong>Orbit Cadence</strong>
+            <small>STUDIO</small>
+          </span>
+        </a>
+        <div class="scenario">
+          <span class="live-dot"></span>
+          <span>HELIOS SYSTEM</span>
+          <span class="scenario-separator">/</span>
+          <span>REFERENCE LOOP</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-copy" aria-labelledby="title">
+          <p class="eyebrow"><span>01</span> ORBITAL MECHANICS</p>
+          <h1 id="title">Every orbit<br />tells a story.</h1>
+          <p class="intro">
+            A deterministic view of three planets and one moon, composed in real time.
+            Watch their paths intersect in the quiet geometry of the helios system.
+          </p>
+        </section>
+
+        <section class="readout-panel" aria-label="Current simulation time">
+          <p class="eyebrow"><span>02</span> SIMULATION CLOCK</p>
+          <div class="clock-wrap">
+            <span class="clock" id="clock">00.0</span>
+            <span class="clock-unit">SEC</span>
+          </div>
+          <div class="clock-rule"><i id="clock-progress"></i></div>
+          <div class="clock-extents">
+            <span>00.0</span>
+            <span>60.0 S</span>
+          </div>
+        </section>
+
+        <aside class="system-panel" aria-label="System bodies">
+          <div class="panel-heading">
+            <span>SYSTEM BODIES</span>
+            <span>ORBITAL RADIUS</span>
+          </div>
+          <div class="body-row star-row">
+            <span class="body-swatch star-swatch"></span>
+            <span class="body-name">helios <small>STAR</small></span>
+            <span class="body-value">CENTRE</span>
+          </div>
+          <div class="body-row">
+            <span class="body-swatch ember-swatch"></span>
+            <span class="body-name">ember <small>PLANET I</small></span>
+            <span class="body-value">18 su</span>
+          </div>
+          <div class="body-row">
+            <span class="body-swatch quartz-swatch"></span>
+            <span class="body-name">quartz <small>PLANET II · pebble</small></span>
+            <span class="body-value">30 su</span>
+          </div>
+          <div class="body-row">
+            <span class="body-swatch nimbus-swatch"></span>
+            <span class="body-name">nimbus <small>PLANET III</small></span>
+            <span class="body-value">44 su</span>
+          </div>
+          <div class="panel-note">
+            <span class="note-icon">i</span>
+            <span>Orbits are coplanar. Angles measured counter-clockwise from +X.</span>
+          </div>
+        </aside>
+
+        <section class="events-panel" aria-labelledby="events-title">
+          <div class="events-heading">
+            <div>
+              <p class="eyebrow"><span>03</span> CONJUNCTIONS</p>
+              <h2 id="events-title">Celestial encounters</h2>
+            </div>
+            <span class="event-total" id="event-total">08 EVENTS</span>
+          </div>
+          <p class="events-description">
+            Angular separation ≤ 5° · 60-second window · ordered by event midpoint
+          </p>
+          <ol class="event-list" id="event-list"></ol>
+        </section>
+
+        <section class="transport" aria-label="Playback controls">
+          <button class="play-button" id="play" type="button" aria-label="Pause simulation" aria-pressed="true">
+            <span class="pause-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="transport-main">
+            <div class="transport-labels">
+              <span id="play-status">PLAYING</span>
+              <span>SPEED 1.0×</span>
+            </div>
+            <input id="timeline" type="range" min="0" max="60" step="0.1" value="0" aria-label="Simulation time in seconds" />
+            <div class="transport-ticks" aria-hidden="true">
+              <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60 s</span>
+            </div>
+          </div>
+          <button class="reset-button" id="reset" type="button" aria-label="Reset simulation to zero seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M19 9a8 8 0 0 0-13.6-3.2L4 7M5 15a8 8 0 0 0 13.6 3.2L20 17"/></svg>
+            <span>RESET</span>
+          </button>
+        </section>
+      </main>
+
+      <div class="orbit-key" aria-hidden="true">
+        <span><i class="key-line"></i> ORBIT PATH</span>
+        <span><i class="key-dot"></i> CONJUNCTION</span>
+      </div>
+
+      <footer class="footer">
+        <span>SCENE UNITS / SU</span>
+        <span class="footer-center">Y-UP · XZ ORBITAL PLANE</span>
+        <span>ORBIT CADENCE © 2026</span>
+      </footer>
+    </div>
+  </body>
+</html>

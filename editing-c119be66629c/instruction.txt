@@ -1,0 +1,11 @@
+Extend the existing Interactive Bloch Sphere demo so every qubit state change is animated deterministically. Preserve the current sphere wireframe, axis arrows, six basis dots and labels, OrbitControls camera, lil-gui folders, and the α/β/θ/φ info readout. Do not replace the existing Qubit/Gates math.
+
+1. Expose the live widget as `window.blochSphere` and add `window.log_stat()` that returns a plain object `{theta, phi, animating, progress, arrowDirection}`. `theta` and `phi` are the qubit angles in radians from `Qubit.polarCoordinates()` (the target state after a click); `arrowDirection` is the current state-arrow tip direction as a unit `[x,y,z]` array; `progress` is 0 before a transition, 1 after completion, and otherwise the eased progress. `log_stat()` must not mutate the qubit or scene.
+
+2. When `setState(state)` or `applyGate(gate)` changes the qubit, animate the state arrow from its current orientation to the new target over exactly 600 ms. Use smoothstep easing `s = t*t*(3-2*t)` with `t = clamp(elapsed/600, 0, 1)`. At `t=0` the arrow must equal the pre-change orientation; at `t=1` it must equal the target orientation computed by the existing `polarCoordinates()` and nested Y/X rotation scheme. No CSS transitions.
+
+3. If another state or gate is applied while a transition is running, start a new 600 ms transition from the current interpolated arrow orientation, not from the previous target, and reset `progress` to 0. When a transition completes, set the exact target orientation and `animating=false`.
+
+4. Add a `THREE.Line` named `stateTrail` to the scene. During each transition, sample the arrow tip position at `i * 25` ms for `i = 0..23` (24 vertices) and update the line geometry. Clear the trail at the start of every transition by resetting all 24 vertices to the current arrow tip position. The line must use `LineBasicMaterial` with color `0xff8800` and opacity `0.6`, and must be hidden before the first transition. The trail vertices must lie at the arrow tip radius (16 units from the origin), not at the sphere radius.
+
+5. Keep the existing GUI labels and button order. The info readout must continue to show α, β, φ and θ in degrees. Resetting to a basis state must clear any in-flight animation and trail before starting the new transition.

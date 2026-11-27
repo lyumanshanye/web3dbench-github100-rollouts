@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a10" />
+    <link rel="icon" href="/web3dbench-github100-rollouts/creation-d573f37470f5/site/assets/favicon-C3w2NqFC.svg" type="image/svg+xml" />
+    <title>Rally Replay</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-d573f37470f5/site/assets/index-BXmsI61D.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-d573f37470f5/site/assets/index-BKBAIK6i.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="arena" aria-label="Rally Replay 3D arena"></canvas>
+
+      <header class="hud">
+        <div>
+          <p class="eyebrow">Deterministic court</p>
+          <h1>Rally Replay</h1>
+        </div>
+        <div class="status" data-playing="false" role="status">
+          <span class="status-dot"></span>
+          <span id="status-label">Paused</span>
+        </div>
+      </header>
+
+      <aside class="telemetry" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Loop time</span>
+          <strong><span id="time-value">0.00</span><small> s</small></strong>
+          <div class="timeline"><span id="timeline-fill"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Bricks hit</span>
+          <strong><span id="hits-value">0</span><small> / 3</small></strong>
+          <div class="brick-pips" aria-label="Brick hit indicators">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="controls">
+        <button id="play-button" type="button" aria-label="Play replay">
+          <span class="button-icon play-icon"></span>
+          <span class="button-label">Play</span>
+        </button>
+        <button id="step-button" type="button" aria-label="Advance 0.1 seconds">
+          <span class="button-icon step-icon"></span>
+          <span class="button-label">Step <small>+0.1 s</small></span>
+        </button>
+        <p class="control-hint"><kbd>Space</kbd> play / pause <span></span> <kbd>S</kbd> step</p>
+      </footer>
+    </main>
+
+  </body>
+</html>

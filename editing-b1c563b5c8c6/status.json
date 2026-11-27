@@ -1,0 +1,15 @@
+{
+  "id": "dafe264c-35d5-59cc-aac5-03d06d178733",
+  "sample_id": "editing-b1c563b5c8c6",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Deterministic path-following animation with an offline fixture and debug API",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "wass08/r3f-sims-online-part-4",
+  "seed_id": null,
+  "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
+}

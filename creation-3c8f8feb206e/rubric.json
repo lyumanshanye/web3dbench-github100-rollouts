@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "creation-3c8f8feb206e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Put six colored pillars on a flat ground plane, spread out so they don't overlap",
+      "action": "Inspect the live scene graph and count pillar meshes; compare their XZ positions and ground contact.",
+      "expected": "Exactly six pillar meshes are present, each with a distinct XZ position, no overlapping footprints, and bases resting on the ground plane. (Tolerance: exact count; distinct XZ positions; no overlap (qualitative))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "let me orbit around the whole scene",
+      "action": "Dispatch a pointer drag on the canvas, sample the camera position before and after, and verify OrbitControls are active.",
+      "expected": "The camera position changes continuously around the scene target while the target remains near the scene center, confirming orbitability. (Tolerance: camera position changes; target stable within floating-point tolerance)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When I hover a pillar it should light up or get an outline, and the highlight should clear when I move the pointer away. Please use real raycasting against the pillar meshes, not invisible HTML buttons.",
+      "action": "Project a pillar's center to screen space, move the pointer over it, inspect the pillar's material or outline state and the DOM for overlay hit targets, then move the pointer away.",
+      "expected": "The hovered pillar becomes visually distinct (emissive/color change or outline) while other pillars do not, the highlight clears when the pointer leaves, and picking uses raycasting against pillar meshes with no HTML overlay hit targets.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "When I click it the camera should glide over to frame that pillar nicely, looking at its center.",
+      "action": "Click a pillar, sample camera position and target over several frames, and call window.getCameraState() to inspect selectedId.",
+      "expected": "The camera moves continuously rather than jumping, its target converges to the clicked pillar's center, and selectedId matches the clicked pillar. (Tolerance: target equals pillar center within floating-point tolerance; motion spans multiple frames (qualitative))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking empty space should take me back to the overview I start with, meaning the camera position and target captured at page load. I'd also like a small `window.getCameraState()` helper that returns the camera position, the point it's looking at, and the id of the selected pillar (or null).",
+      "action": "Capture the initial camera position and target at page load, focus a pillar, click an empty area of the canvas, wait for the camera to settle, and call window.getCameraState().",
+      "expected": "The selection clears to null, the camera returns to the initial overview position and target captured at page load, and the helper returns an object containing position, target, and selectedId. (Tolerance: position and target match the initial overview within floating-point tolerance; selectedId exact null)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getCameraState",
+      "signature": "window.getCameraState(): { position: {x:number,y:number,z:number}, target: {x:number,y:number,z:number}, selectedId: string|null }",
+      "description": "Returns the current camera position, the look-at target, and the selected pillar id (or null).",
+      "returns": "Object with position, target, and selectedId fields."
+    }
+  ]
+}

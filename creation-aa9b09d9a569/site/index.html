@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071421" />
+    <meta name="description" content="A deterministic orbit replay of eight global relay hotspots." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2722%27 fill=%27%230b2437%27 stroke=%27%23ffb347%27 stroke-width=%273%27/%3E%3Cellipse cx=%2732%27 cy=%2732%27 rx=%2715%27 ry=%276%27 fill=%27none%27 stroke=%27%236da4c4%27 stroke-width=%272%27 transform=%27rotate(-30 32 32)%27/%3E%3Ccircle cx=%2743%27 cy=%2721%27 r=%274%27 fill=%27%23ffb347%27/%3E%3C/svg%3E" />
+    <title>Hotspot Orbit Replay</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-aa9b09d9a569/site/assets/index-CTTff2FQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-aa9b09d9a569/site/assets/index-D6E7aqzR.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive globe with eight geographic hotspots"></canvas>
+
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Global relay network</p>
+          <h1>Hotspot <em>Orbit</em> Replay</h1>
+        </div>
+      </header>
+
+      <aside class="legend" aria-label="Controls legend">
+        <span><kbd>Drag</kbd> orbit</span>
+        <span><kbd>Scroll</kbd> zoom</span>
+        <span><i class="legend-dot"></i> hotspot</span>
+      </aside>
+
+      <section id="details" class="details" aria-live="polite" aria-hidden="true">
+        <button id="close-details" class="close" type="button" aria-label="Close hotspot details">×</button>
+        <p class="eyebrow">Selected hotspot</p>
+        <div class="detail-heading">
+          <span id="detail-id" class="detail-id">H1</span>
+          <h2 id="detail-title">New York</h2>
+        </div>
+        <p id="detail-description" class="detail-description">East coast hub</p>
+        <div class="detail-rule"></div>
+        <p class="detail-coordinates" id="detail-coordinates">40.7° N &nbsp; 74.0° W</p>
+      </section>
+
+      <section class="timeline" aria-label="Replay timeline">
+        <button id="play-toggle" class="play-toggle" type="button" aria-label="Pause replay">
+          <span id="play-icon" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-body">
+          <div class="timeline-head">
+            <span>Orbit replay <b>12s loop</b></span>
+            <output id="time-output" for="time-slider">0.0s</output>
+          </div>
+          <input id="time-slider" type="range" min="0" max="12" step="0.1" value="0" aria-label="Replay time" />
+          <div class="ticks" aria-hidden="true">
+            <span>0</span><span>3</span><span>6</span><span>9</span><span>12s</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint" id="hint">Select a beacon to identify its relay node</p>
+    </main>
+  </body>
+</html>

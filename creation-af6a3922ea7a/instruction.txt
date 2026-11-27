@@ -1,0 +1,14 @@
+Build a standalone Three.js browser app called 'Relief Morph Bench' from the clean starter; do not copy or modify the provenance repository. Use local code and procedural geometry only; do not fetch images, models, or remote services. Work in meters with Y up.
+
+1. Scene and mesh. Add a perspective camera at (8, 7, 10) looking at (0, 0.8, 0), orbit controls, an ambient light, and a directional light. Create one indexed BufferGeometry named `relief` from a 9-column by 7-row grid spanning x = -4..4 and z = -3..3. The grid has 63 vertices and 96 triangles. Map each scalar value h in [0,1] to y = 2*h. Keep the mesh centered at the origin in XZ.
+
+2. Data and morph. Use these two 7x9 row-major grids (rows run from z=-3 to z=3, columns from x=-4 to x=4):
+A = [[0,0,0,0,0,0,0,0,0],[0,0.1,0.2,0.3,0.2,0.1,0,0,0],[0,0.2,0.5,0.8,0.5,0.2,0.1,0,0],[0,0.3,0.7,1.0,0.7,0.3,0.1,0,0],[0,0.2,0.5,0.8,0.5,0.2,0.1,0,0],[0,0.1,0.2,0.3,0.2,0.1,0,0,0],[0,0,0,0,0,0,0,0,0]]
+B = [[0,0,0,0,0,0,0,0,0],[0,0,0,0.1,0.2,0.3,0.2,0.1,0],[0,0,0.1,0.2,0.5,0.8,0.5,0.2,0],[0,0,0.1,0.3,0.7,1.0,0.7,0.3,0],[0,0,0.1,0.2,0.5,0.8,0.5,0.2,0],[0,0,0,0.1,0.2,0.3,0.2,0.1,0],[0,0,0,0,0,0,0,0,0]]
+A morph parameter t in [0,1] linearly interpolates each vertex height: h = (1-t)*A[i] + t*B[i]. At t=0 the mesh must match A; at t=1 the mesh must match B.
+
+3. Palette and opacity. Color each vertex by quantizing its current h into five equal bands: band = min(4, floor(h*5)). Use palette ['#2b1d5c','#3b6fb6','#41b6c4','#f2c14e','#e4572e'] for bands 0..4. Use a ShaderMaterial with a per-vertex `aOpacity` attribute set to 0.25 + 0.75*h, so low areas are more transparent than peaks. The material must render vertex colors and per-vertex alpha.
+
+4. Controls and deterministic animation. Provide a range input for t (0..1, step 0.01) and a Play button. `window.setMorph(t)` clamps t to [0,1], updates all vertex positions, colors, and opacities, and returns the applied t. `window.playMorph()` animates t from its current value to 1 over exactly 2.0 seconds using requestAnimationFrame and performance.now(), then leaves t=1. `window.resetMorph()` sets t=0 and restores the initial camera position. `window.logState()` returns a JSON object with `t`, `vertexCount`, `triangleCount`, `minY`, `maxY`, and `bandCounts` (counts of vertices in each of the five bands).
+
+5. UI state. Show the current t with two decimals and the current min/max height. The app must remain responsive and deterministic; no random values.

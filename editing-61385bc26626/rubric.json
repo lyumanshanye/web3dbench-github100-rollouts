@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "editing-61385bc26626",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05",
+    "T07"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "particleCount (N), vertexCount (4N), indexCount (6N)",
+      "action": "Load the page, wait until window.log_stat() returns a non-null object, and read particleCount, vertexCount, indexCount.",
+      "expected": "particleCount === 100, vertexCount === 400, indexCount === 600. (Tolerance: exact integer equality)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "first = {x, y, z, size} for i = 0",
+      "action": "Read log_stat().first for the default N=100 and compare against the golden-angle formula at i=0.",
+      "expected": "x ≈ 0.4243, y = -0.102, z = 0, size = 1.21. (Tolerance: abs diff <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "maxRadius = the maximum over particles of Math.sqrt(px*px + pz*pz)",
+      "action": "Read log_stat().last and log_stat().maxRadius for N=100.",
+      "expected": "last.size = 3.19, last.y = -0.498, maxRadius ≈ 5.9850 and <= 6. (Tolerance: abs diff <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "centroid = {x, y, z} as the arithmetic mean of all particle positions",
+      "action": "Read log_stat().centroid for N=100.",
+      "expected": "centroid.y = -0.3 (mean of -0.1 - 0.4*(i+0.5)/N over i=0..99). (Tolerance: abs diff <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "rebuilds the particle geometry with N = Math.floor(n) clamped to [1, 2000]",
+      "action": "Call window.setParticleCount(50), then read the return value and window.log_stat().",
+      "expected": "returns 50; vertexCount === 200; indexCount === 300; first.x = 0.6, first.y = -0.104, first.size = 1.22. (Tolerance: counts exact; positions/sizes abs diff <= 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "clamped to [1, 2000]",
+      "action": "Call window.setParticleCount(0), window.setParticleCount(5000), window.setParticleCount(12.7) and read each return value.",
+      "expected": "returns 1, 2000, and 12 respectively. (Tolerance: exact integer equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "window.getParticleMesh() returns the live particle THREE.Mesh",
+      "action": "Call window.getParticleMesh() and compare its geometry attribute counts to log_stat(); call log_stat() twice and compare.",
+      "expected": "mesh.geometry.attributes.position.count === 4 * log_stat().particleCount; two consecutive log_stat() calls are deeply equal (deterministic, no Math.random). (Tolerance: exact equality)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

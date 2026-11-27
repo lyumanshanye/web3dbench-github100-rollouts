@@ -1,0 +1,115 @@
+{
+  "version": "3.0",
+  "task": "creation-7af49c13f4d1",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "build a cylinder body with radius 0.35 m, height 1.2 m, 48 radial segments",
+      "action": "Inspect the live can body geometry in the Three.js scene.",
+      "expected": "Cylinder radius is 0.35 m, height is 1.2 m, and radialSegments is 48. (Tolerance: ±0.001 m; segment count exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The can group rotation.y is 0 rad. The camera is a PerspectiveCamera at (0, 0.9, 4.0) with fov 35, looking at (0, 0.6, 0).",
+      "action": "Load the page and read the initial can rotation and camera state.",
+      "expected": "Can rotation.y is 0 rad; camera position is (0, 0.9, 4.0); fov is 35; lookAt target is (0, 0.6, 0). (Tolerance: ±0.01 m; fov ±0.1°; rotation ±1e-6 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Animate the can group rotation.y from its current value to current + delta * 16π radians over exactly 1.0 s",
+      "action": "Click Next once, wait 1.0 s, then call window.getCarouselState().",
+      "expected": "index is 1, name is \"Grape Goodness\", canRotationY is 16π within 1e-6 rad, and backgroundHex is #572981. (Tolerance: ±1e-6 rad; exact strings)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Previous and Next buttons change the active index by -1 or +1 modulo 5.",
+      "action": "From the initial state, click Previous once, wait 1.0 s, then call window.getCarouselState().",
+      "expected": "index is 4, name is \"Watermelon Crush\", canRotationY is -16π within 1e-6 rad, and backgroundHex is #4B7002. (Tolerance: ±1e-6 rad; exact strings)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "At p = 0.25 the camera must be (4.0, 1.05, 0) within 0.01 m",
+      "action": "Set the timeline range input to 0.25 and read the camera position.",
+      "expected": "cameraPosition is [4.0, 1.05, 0] within 0.01 m. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "expose a top-level window.getCarouselState() function that returns an object with index (number), name (string), canRotationY (number, radians), cameraPosition ([x,y,z] numbers), timelineProgress (number), and backgroundHex (string).",
+      "action": "Call window.getCarouselState() at initial state and during a flavor animation.",
+      "expected": "The returned object has all six fields with the specified types and live values. (Tolerance: exact field names and types)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "a Reset button restores index 0, can rotation.y = 0, camera to (0, 0.9, 4.0), timeline input to 0, and all colors to #710523.",
+      "action": "Start a Next animation, click Reset mid-animation, then call window.getCarouselState().",
+      "expected": "index is 0, canRotationY is 0, cameraPosition is (0, 0.9, 4.0), timelineProgress is 0, backgroundHex is #710523, and no further rotation occurs. (Tolerance: exact values; ±0.01 m)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getCarouselState",
+      "signature": "window.getCarouselState(): { index: number; name: string; canRotationY: number; cameraPosition: [number, number, number]; timelineProgress: number; backgroundHex: string }",
+      "description": "Returns the live carousel state, including the active flavor, can rotation, camera position, timeline progress, and background color.",
+      "returns": "Object with live carousel state fields."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "version": "3.0",
+  "task": "creation-d1799722ff34",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build each rib as a chain of 24 box segments, using one Mesh per segment.",
+      "action": "Load the default state and count meshes whose geometry is BoxGeometry with height 0.18 m and depth 0.22 m.",
+      "expected": "Exactly 120 rib segment meshes at default (5 ribs x 24 segments); each segment's BoxGeometry height is 0.18 m and depth is 0.22 m. (Tolerance: Count exact; dimensions +/-0.001 m.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Place rib i at z = (i - (ribCount - 1) / 2) * ribSpacing for i = 0 ... ribCount - 1.",
+      "action": "Inspect the world Z positions of all rib segment meshes at default and collect the distinct values.",
+      "expected": "The 120 rib segment meshes occupy five distinct world z values: -1.2, -0.6, 0.0, 0.6, and 1.2 m, with 24 segments at each value. (Tolerance: +/-0.001 m.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Set the camera to (span * 0.9, rise * 1.2, span * 1.1) looking at (0, rise * 0.45, 0).",
+      "action": "Read camera.position and the OrbitControls target at default.",
+      "expected": "Camera position (7.2, 3.6, 8.8) m and look-at target (0, 1.35, 0) m at default. (Tolerance: +/-0.01 m.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a rib segment must raycast against the rib meshes, highlight the selected rib by changing its material color to 0xffb347, and show \"Rib <index>\" in a status element.",
+      "action": "Project the center of rib 2's middle segment to screen coordinates, dispatch a pointerdown/click at that point, then read selectedRib, status text, and material color.",
+      "expected": "After clicking the middle segment of rib 2, selectedRib is 2, status text is \"Rib 2\", and all rib-2 segment materials use color 0xffb347 while other ribs do not. (Tolerance: Index and color exact; status text exact.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "At probe time t seconds, use u = (t mod 4) / 4 and the same centerline formula.",
+      "action": "Set the probe-time slider to 1.0 s, turn the animation toggle off, and read probePosition from window.getSceneState().",
+      "expected": "With probe time set to 1.0 s at default span 8 and rise 3, probePosition is (-2.0, 2.25, 0.0) m. (Tolerance: +/-0.01 m.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose window.getSceneState() returning a JSON object with span, rise, ribCount, ribSpacing, deckWidth, selectedRib (null when none), and probePosition {x,y,z} in world coordinates.",
+      "action": "Change the controls, turn the animation toggle off, set probe time to 2.0 s, call window.getSceneState(), and compare the returned JSON.",
+      "expected": "After setting span=10, rise=4, ribCount=7, ribSpacing=0.5, deckWidth=3.0, turning the animation toggle off, and setting probe time=2.0 s, getSceneState() returns those values, selectedRib=null, and probePosition=(0.0, 4.0, 0.0) m. (Tolerance: Integers exact; floats +/-0.001 m.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getSceneState",
+      "signature": "window.getSceneState(): object",
+      "description": "Returns the current parameter values, selected rib index, and probe world position as a JSON-serializable object without mutating the scene.",
+      "returns": "JSON-serializable object"
+    }
+  ]
+}

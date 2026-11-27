@@ -1,0 +1,79 @@
+{
+  "id": "d8aa456b-1852-5c8b-b936-b2e3f1e64156",
+  "sample_id": "creation-9301dc1ed531",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Tabletop Grab Bench",
+  "status": "网页生成完成",
+  "preview_url": "creation-9301dc1ed531/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 56,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-40-092Z.jpeg",
+          "evidence/page-2026-11-27T19-09-33-801Z.jpeg",
+          "evidence/page-2026-11-27T19-09-23-373Z.jpeg"
+        ],
+        "reason": "The core grab, move, wheel-depth, empty-space, reset, and procedural tabletop flows work, but the explicitly requested highlight does not turn off after release.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-44-414Z.jpeg",
+          "evidence/page-2026-11-27T19-09-16-061Z.jpeg",
+          "evidence/page-2026-11-27T19-10-13-331Z.jpeg",
+          "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+        ],
+        "reason": "Grab, pointer following, wheel depth control, invalid empty-space rejection, repeated reset, and reload all work. The persistent post-release outline makes the final transition and highlight state unreliable, though the overall sequence remains usable.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-01-987Z.jpeg",
+          "evidence/page-2026-11-27T19-09-07-053Z.jpeg",
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg"
+        ],
+        "reason": "Block shape, tabletop placement, camera perspective, depth scaling, occlusion, and shadows are coherent in desktop views. The narrow viewport crops the subject, a local key-view defect.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+          "evidence/page-2026-11-27T19-09-56-277Z.jpeg",
+          "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+        ],
+        "reason": "App resources load, WebGL is available, repeated drag and reset cycles work, and reload recovers cleanly. Mobile framing is materially cropped, and the favicon 404 is nonblocking.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-34-567Z.jpeg",
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+          "evidence/page-2026-11-27T19-10-13-331Z.jpeg"
+        ],
+        "reason": "The compact instruction, restrained controls, warm tabletop, colored blocks, and soft shadows create a coherent workbench expression. The narrow layout loses composition and the outline state is misleading after drop.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
+  "source": "extraymond/aframe-mouse-dragndrop",
+  "seed_id": null,
+  "source_url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

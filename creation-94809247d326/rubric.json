@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-94809247d326",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "For a Cube, use BoxGeometry(width, length, depth).",
+      "action": "Set timeline to 0.5 via window.setTimeline(0.5) and inspect object A.",
+      "expected": "A is visible and its BoxGeometry has x-size 3, y-size 2, z-size 1. (Tolerance: ±0.001 on dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Place it at x = -6 + 4 * index (index 0 for A, 1 for B, 2 for C, 3 for D), y = 2 + 1.5 * sin(pi * u), z = 0.",
+      "action": "Set timeline to 2.0 via window.setTimeline(2.0) and inspect object B.",
+      "expected": "B is visible at x=-2, y≈3.061, z=0; rotation.x≈0.5, rotation.y≈1.571. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A record is visible only when t >= start and t < start + duration; at exactly start + duration it is hidden.",
+      "action": "Set timeline to 4.0 via window.setTimeline(4.0) and inspect all four records.",
+      "expected": "A is hidden; B, C, and D are visible. (Tolerance: exact boolean)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "perspective camera at (0, 8, 24) looking at (0, 2, 0), with 50° vertical FOV, near 0.1, and far 200.",
+      "action": "Inspect the live camera after load.",
+      "expected": "Camera position is (0,8,24), target is (0,2,0), fov=50, near=0.1, far=200. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Expose window.getGalleryState() to return {t, playing, objects} where objects is sorted by id",
+      "action": "Call window.setTimeline(2.0), then call window.getGalleryState().",
+      "expected": "State has t=2, playing=false, objects sorted A,B,C,D with visible flags A=true, B=true, C=true, D=false and rounded numeric arrays. (Tolerance: exact keys and order; ±0.001 numeric)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Playback advances t by real elapsed seconds, loops to 0 after 8, and pauses at the current t.",
+      "action": "Start playback from t=0, wait briefly, press pause, then inspect the slider and getGalleryState().",
+      "expected": "t increases while playing and remains unchanged after pause; playback loops to 0 after reaching 8. (Tolerance: qualitative; pause must hold the same t)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setTimeline",
+      "signature": "window.setTimeline(t: number): number",
+      "description": "Clamp t to [0,8], update the scene immediately, and return the clamped timeline value.",
+      "returns": "number"
+    },
+    {
+      "name": "getGalleryState",
+      "signature": "window.getGalleryState(): { t: number, playing: boolean, objects: Array<{ id: string, visible: boolean, position: number[], rotation: number[], scale: number[] }> }",
+      "description": "Return the current timeline, playback state, and per-record visible transforms sorted by id with numbers rounded to 3 decimals.",
+      "returns": "object"
+    }
+  ]
+}

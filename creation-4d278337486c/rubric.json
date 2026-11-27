@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-4d278337486c",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10)",
+      "action": "Inspect the live scene graph and verify there are six face meshes named f, b, l, r, u, d, each a 20×20 plane at the specified axis position with its front side facing the origin.",
+      "expected": "Six named face meshes exist at z=±10, x=±10, y=±10; each plane is 20×20 and inward-facing. (Tolerance: exact names and positions; plane size within 0.01 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°.",
+      "action": "Load the page and call window.get_state(); read yaw, pitch, and fov.",
+      "expected": "yaw=0, pitch=0, fov=70. (Tolerance: exact numeric equality)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`)",
+      "action": "Call window.set_view(0,0,70), then read window.get_state().lastPick.",
+      "expected": "lastPick is `f-2-2` because the center ray hits the front face at UV (0.5,0.5). (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4))",
+      "action": "Call window.set_view(180,0,70), then read window.get_state().lastPick.",
+      "expected": "lastPick is `b-2-2` because the center ray hits the back face at UV (0.5,0.5). (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo.",
+      "action": "Call window.set_view(400,100,200), then read window.get_state().",
+      "expected": "yaw=40, pitch=85, fov=100. (Tolerance: exact numeric equality)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face)",
+      "action": "Inspect each face's grid geometry and count line segments/vertices, not line objects; a single LineSegments object per face is acceptable.",
+      "expected": "Each face's grid geometry contains 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face, 60 total); line color differs from face color. (Tolerance: exact segment count; one LineSegments object per face allowed; line color differs from face color)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "set_view",
+      "signature": "set_view(yaw: number, pitch: number, fov: number): void",
+      "description": "Sets camera yaw, pitch, and fov with yaw modulo normalization and pitch/fov clamping, then immediately re-runs center picking.",
+      "returns": "void"
+    },
+    {
+      "name": "get_state",
+      "signature": "get_state(): { yaw: number, pitch: number, fov: number, lastPick: string }",
+      "description": "Returns the current camera yaw, pitch, fov, and the last face/tile pick string.",
+      "returns": "object"
+    }
+  ]
+}

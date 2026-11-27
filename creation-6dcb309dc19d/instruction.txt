@@ -1,0 +1,5 @@
+Can you build me a little third-person playground in Three.js? I want a capsule character standing on a flat ground plane with maybe five colored pillars scattered around, all made from simple procedural shapes — no downloaded models or textures, and it should run offline.
+
+I'd like to steer with WASD or the arrow keys, and the character should move relative to wherever the camera is looking. The camera should sit behind and above the character, follow smoothly, and let me drag with the mouse to swing around it; please clamp the up/down tilt so it never flips over or goes under the ground.
+
+Clicking a pillar should highlight it and show its name in a small status line, and clicking empty ground should clear that. Add an R reset key that puts the character back at the start and the camera behind it again. Keep it all in one page and make the controls feel responsive.

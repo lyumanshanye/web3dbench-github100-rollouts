@@ -1,0 +1,5 @@
+Hey! This is my little 3D room portfolio — a Three.js scene where the whole room is one imported model, and the camera that actually draws everything is the orthographic one. Right now the room just sits there and follows my mouse a bit, but I'd love to actually poke at it.
+
+What I want: when I click a piece of furniture, that object gets a visible highlight and a small on-screen label pops up with the name of whatever I clicked. Clicking empty space clears the highlight and hides the label. While moving the mouse, the cursor should turn into a pointer whenever it's over something clickable.
+
+Please make the clicking line up with what I actually see — the scene is drawn with the orthographic camera, so hit-testing has to use that same camera, not the leftover perspective one. Also expose window.getSelectedName() so I can check what's currently picked (null when nothing is). Don't break the existing mouse-follow room rotation or theme toggle.

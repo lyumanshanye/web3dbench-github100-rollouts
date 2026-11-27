@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "editing-40c57b64ce25",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Press R to start recording my stirring and press R again to stop",
+      "action": "Dispatch several synthetic mousemove events across the canvas, press R, move the pointer a few more times, press R again, then call window.log_stat().",
+      "expected": "log_stat().mode is 'idle' after the second R press and log_stat().recorded is greater than 0, showing the stirring was captured. (Tolerance: recorded > 0; mode compared as an exact string)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "Press P to play the recording back on a loop, and press C to wipe the recording and reset the playback frame to 0. During playback, inject the recorded splats in the same order each loop so lastSplat follows the recorded sequence, and when playback reaches the end restart the playback frame at 0.",
+      "action": "Record a short known sequence of pointer moves (e.g., three distinct positions), press P, and sample window.log_stat() on several consecutive animation frames until the frame wraps; compare lastSplat samples across the wrap. Then press C and call window.log_stat().",
+      "expected": "log_stat().mode is 'playing', log_stat().frame advances between samples, and after reaching log_stat().recorded the frame restarts at 0 so the replay loops; the lastSplat samples across the wrap follow the known recorded splat order. After pressing C, log_stat().recorded === 0 and log_stat().frame === 0. (Tolerance: frame is a non-negative integer; loop detected when a later sample is 0 after a positive frame; lastSplat compared to the known recorded order within 1e-3; recorded and frame compared exactly to 0)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "please use a fixed 1/60 second step for the replay instead of the real frame time",
+      "action": "While playback is running, read log_stat().step from two samples taken at different real frame intervals.",
+      "expected": "log_stat().step equals 1/60 (0.016666...) in both samples and does not change with real elapsed time. (Tolerance: abs(step - 1/60) <= 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "a little emitter orbits around in 3D above the canvas",
+      "action": "Press A to enable auto mode, then sample window.log_stat() on two frames separated by at least 200 ms.",
+      "expected": "log_stat().mode is 'auto', emitter.position is a 3-element array that changes between samples, emitter.uv stays within [0,1] on both axes, and lastSplat matches emitter.uv. (Tolerance: position change > 1e-3 on at least one axis; uv in [0,1] with 1e-6 slack; lastSplat vs uv within 1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Keep the existing GUI and mouse stirring working.",
+      "action": "Load the page, inspect the dat.GUI panel, then move the pointer without recording and read window.log_stat().lastSplat before and after the move.",
+      "expected": "The dat.GUI panel still exposes curlStrength, radius, densityDissipation, velocityDissipation, pressureDissipation and the color folder, and lastSplat updates after the pointer move.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): object",
+      "description": "Returns a JSON-serializable snapshot of the new state: mode ('idle' | 'recording' | 'playing' | 'auto'), frame (playback frame index), step (replay timestep in seconds), recorded (number of recorded splats; 0 after C), emitter ({ position: [x,y,z], uv: [u,v] }), and lastSplat ([u,v] of the most recently injected splat).",
+      "returns": "object"
+    }
+  ]
+}

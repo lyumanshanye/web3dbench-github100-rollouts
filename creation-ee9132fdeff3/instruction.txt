@@ -1,0 +1,11 @@
+Build a single-page Three.js application called “Frustum Picking Range” from the clean starter. Use meters, Y-up, and a ground plane at y=0 covering x,z ∈ [-6,6]. Do not load remote assets or use a physics library.
+
+1. Create nine upright cylindrical pylons with IDs P1–P9, radius 0.35 m, height 1.2 m, base at y=0, centered at the 3×3 grid x,z ∈ {-4,0,4} in row-major order: P1(-4,-4), P2(0,-4), P3(4,-4), P4(-4,0), P5(0,0), P6(4,0), P7(-4,4), P8(0,4), P9(4,4). Give each pylon a distinct material color and a visible ID label made from procedural geometry or a canvas texture generated locally.
+
+2. Provide two cameras. CAM-P is a perspective camera at (8,7,10) looking at (0,0.6,0), fov 50°, near 0.1, far 100. CAM-O is an orthographic camera at (0,12,0) looking at (0,0,0) with up (0,0,-1), left/right/top/bottom = ±7, near 0.1, far 50. CAM-P is active on load. Pressing “1” activates CAM-P and pressing “2” activates CAM-O. Draw a wireframe frustum for the inactive camera using its projection and world-inverse matrices.
+
+3. Clicking a pylon with the active camera must select it via THREE.Raycaster from the pointer’s normalized device coordinates. Raycast only against the nine pylon meshes; the ground is not pickable. On a hit, highlight the pylon, show its ID in a DOM status line, and draw a pick ray from the ray origin to the hit point. For CAM-P the ray origin is the camera position; for CAM-O it is the unprojected near-plane point. Clicking empty space clears the selection and removes the pick ray.
+
+4. Expose window.setActiveCamera(name) where name is "perspective" or "orthographic"; it switches the active camera and returns the active camera name. Expose window.getPickReport() returning a JSON object with activeCamera, selectedId (or null), hitPoint (or null, rounded to 3 decimals), and ndc: an array of nine [x,y] pairs, one per pylon center in P1–P9 order, projected by the active camera and rounded to 3 decimals. For each pylon center, project it with the active camera and include the normalized device coordinates in that array.
+
+5. Pressing “R” resets the active camera to CAM-P, clears the selection, and removes the pick ray. The status line must read “No selection” after reset or after an empty-space click.

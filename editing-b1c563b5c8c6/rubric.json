@@ -1,0 +1,123 @@
+{
+  "version": "3.0",
+  "task": "editing-b1c563b5c8c6",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "moves toward `path[pathIndex]` at a constant 2.0 grid cells per second",
+      "action": "Load the client with no Socket.IO server, wait for the offline fixture, call `window.setAutoAdvance(false)`, then `window.setCharacterPath(\"local\", [[2,2],[12,2]])`, then `window.advanceSimulation(1.0)` and read the returned array.",
+      "expected": "One entry with id \"local\", `gridPosition` approximately [4.0, 2.0], `pathIndex` equal to 1, `pathLength` equal to 2, and `clip` equal to \"Run\". (Tolerance: gridPosition within +/-0.05 grid cells on each axis; pathIndex and pathLength exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "When `pathIndex === path.length`, the character stops exactly on the last waypoint",
+      "action": "From a fresh page load with no server, wait 2 s for the offline fixture, call `window.setAutoAdvance(false)`, `window.setCharacterPath(\"local\", [[2,2],[12,2]])`, then `window.advanceSimulation(5.5)` and read the returned array.",
+      "expected": "`gridPosition` approximately [12.0, 2.0] (clamped at the final waypoint, no overshoot), `pathIndex` equal to 2, `pathLength` equal to 2, and `clip` equal to \"Idle\". (Tolerance: gridPosition within +/-0.05 grid cells; pathIndex and clip exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "the character's rotation about world Y is `Math.atan2(dgx, dgy)` radians",
+      "action": "With the offline fixture active, call `window.setAutoAdvance(false)`, `window.setCharacterPath(\"local\", [[2,2],[12,2]])`, `window.advanceSimulation(0.5)`, then read `yaw` from `window.logCharacterState()` and also read the live scene object named `character-local` to compare its world Y rotation.",
+      "expected": "`yaw` is approximately 1.5708 rad (pi/2) for travel along grid +x, and the live object's rotation.y matches the reported `yaw`. (Tolerance: yaw within +/-0.01 rad; live rotation.y within +/-0.01 rad of the reported yaw)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "If no `hello` event has been received within 1.5 s of mount",
+      "action": "Load the client with the Socket.IO server stopped and wait 2.5 s, then inspect the rendered scene and call `window.logCharacterState()`.",
+      "expected": "A floor plane is rendered, exactly one character object named `character-local` exists, and `logCharacterState()` returns a single entry with id \"local\" and `gridPosition` approximately [2.0, 2.0]. (Tolerance: gridPosition within +/-0.05 grid cells; entry count exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "return an array of `{ id, gridPosition: [gx, gy], pathIndex, pathLength, yaw, clip }` for every character",
+      "action": "Call `window.logCharacterState()` with the offline fixture active and inspect the shape of the returned value.",
+      "expected": "The return value is an array; each element has exactly the keys `id`, `gridPosition`, `pathIndex`, `pathLength`, `yaw`, `clip`; `gridPosition` is a two-element numeric array; `pathIndex` and `pathLength` are numbers; `clip` is a string.",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Per-frame advancement must use the frame delta (speed * delta)",
+      "action": "With the offline fixture active and `setAutoAdvance` left at its default, call `window.setCharacterPath(\"local\", [[2,2],[12,2]])`, wait 1000 ms of wall-clock time in a visible tab, then read `gridPosition` from `window.logCharacterState()`.",
+      "expected": "The character has advanced roughly 2.0 grid cells along +x, i.e. `gridPosition[0]` is near 4.0, showing that advancement scales with elapsed time rather than with a fixed per-frame constant. (Tolerance: +/-0.5 grid cells on the x axis)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setCharacterPath",
+      "signature": "setCharacterPath(id: string, path: [number, number][]) => void",
+      "description": "Replace the named character's path with the given grid waypoints and reset its pathIndex to 0.",
+      "returns": "void"
+    },
+    {
+      "name": "setAutoAdvance",
+      "signature": "setAutoAdvance(enabled: boolean) => void",
+      "description": "Enable or disable automatic per-frame advancement of characters by the render loop; defaults to true.",
+      "returns": "void"
+    },
+    {
+      "name": "advanceSimulation",
+      "signature": "advanceSimulation(seconds: number) => CharacterState[]",
+      "description": "Advance every character by the given amount of simulated time using fixed 1/60 s sub-steps, independent of setAutoAdvance, and return the resulting character state array.",
+      "returns": "CharacterState[]"
+    },
+    {
+      "name": "logCharacterState",
+      "signature": "logCharacterState() => CharacterState[]",
+      "description": "Return the current state of every character as { id, gridPosition, pathIndex, pathLength, yaw, clip }.",
+      "returns": "CharacterState[]"
+    }
+  ]
+}

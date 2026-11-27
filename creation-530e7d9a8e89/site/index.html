@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vortex Loom — a deterministic 3D tracer animation through an analytic vortex field." />
+    <title>Vortex Loom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23071117%27/%3E%3Cpath d=%27M7 20c4-8 8-8 9-2s5 4 9-4%27 fill=%27none%27 stroke=%27%2356e6d6%27 stroke-width=%272.5%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-530e7d9a8e89/site/assets/index-CMwg9BNJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-530e7d9a8e89/site/assets/index-Be-blUHG.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D vortex field simulation"></canvas>
+      <header class="hud-title">
+        <p class="eyebrow">Analytic field study</p>
+        <h1>Vortex Loom</h1>
+        <p class="subtitle">Two columns. 240 tracers. One deterministic weave.</p>
+      </header>
+      <aside class="legend" aria-label="Field legend">
+        <span><i class="swatch cyan"></i>Counter-clockwise column</span>
+        <span><i class="swatch amber"></i>Clockwise column</span>
+        <span><i class="swatch domain"></i>4 × 3 × 4 m domain</span>
+      </aside>
+      <div class="controls">
+        <button id="play" type="button" aria-label="Play simulation">
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+          <span id="play-label">Play</span>
+        </button>
+        <div class="timeline">
+          <div class="timeline-head">
+            <label for="time">Timeline</label>
+            <output id="time-value" for="time">0.000 s</output>
+          </div>
+          <input id="time" type="range" min="0" max="6" step="0.016666666666666666" value="0" />
+          <div class="ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 s</span></div>
+        </div>
+        <div class="readouts">
+          <div><span>s₁</span><strong id="s1">1.0000</strong></div>
+          <div><span>s₂</span><strong id="s2">-0.6000</strong></div>
+          <div><span>Lift</span><strong id="lift">0.0000</strong></div>
+          <div><span>Step</span><strong id="step">0 / 360</strong></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

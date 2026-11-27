@@ -1,0 +1,111 @@
+{
+  "version": "3.0",
+  "task": "creation-aa9b09d9a569",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Render a sphere with 64x64 segments and a MeshStandardMaterial color 0x1b3a5c",
+      "action": "Inspect the live scene graph and locate the globe mesh; read its geometry parameters and material color.",
+      "expected": "The globe mesh uses SphereGeometry with radius 5.0 and 64 width/height segments, and its material color is 0x1b3a5c. (Tolerance: radius ±0.01; segment counts exact; color exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "globe group rotation.y = (Math.PI / 6) * t radians",
+      "action": "Call window.set_time(3), then read the globe group's rotation.y and window.log_state().",
+      "expected": "rotationY is 1.571 rad (pi/2) and log_state reports time 3.000 with the same rotationY. (Tolerance: ±0.002 rad; time ±0.001 s)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Marker scale = 1 + 0.35*sin(2*PI*t/3 + index*PI/4), clamped to [0.65, 1.35]",
+      "action": "Call window.set_time(0) and read the eight marker scales in H1..H8 order from window.log_state().",
+      "expected": "Scales are H1 1.000, H2 1.247, H3 1.350, H4 1.247, H5 1.000, H6 0.753, H7 0.650, H8 0.753. (Tolerance: ±0.005 per scale)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "clicking a marker via raycast opens a panel showing its title and description",
+      "action": "Pause playback via the play/pause button, call window.set_time(0), project marker H3 to screen coordinates, dispatch a click there, and inspect the info panel.",
+      "expected": "The panel is visible and contains the title 'Tokyo' and description 'Pacific node'.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "polar angle clamped to [0.15*PI, 0.85*PI] and distance clamped to [8, 20]",
+      "action": "Drag the canvas far upward and downward, then use the mouse wheel to zoom outward and inward beyond the stated limits; read the camera's spherical coordinates.",
+      "expected": "The camera polar angle remains within [0.15pi, 0.85pi] and its distance from the origin remains within [8, 20]. (Tolerance: polar ±0.01 rad; distance ±0.05 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "window.log_state() returning a JSON string with {time, rotationY, markerScales:[...], selectedId}",
+      "action": "Call window.set_time(6), then parse the string returned by window.log_state().",
+      "expected": "The parsed object has time 6.000, rotationY 3.142, selectedId null, and markerScales [1.000, 1.247, 1.350, 1.247, 1.000, 0.753, 0.650, 0.753]. (Tolerance: time ±0.001; rotationY ±0.002; scales ±0.005)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_state",
+      "signature": "window.log_state()",
+      "description": "Returns a JSON string containing time, rotationY, markerScales in H1..H8 order rounded to 3 decimals, and selectedId (null when none).",
+      "returns": "string"
+    },
+    {
+      "name": "set_time",
+      "signature": "window.set_time(seconds)",
+      "description": "Sets the timeline to a clamped value in [0,12] seconds and updates the scene immediately.",
+      "returns": "void"
+    }
+  ]
+}

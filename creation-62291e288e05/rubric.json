@@ -1,0 +1,121 @@
+{
+  "version": "3.0",
+  "task": "creation-62291e288e05",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The marker is a 0.20 m × 0.20 m square plane in its local XY plane with normal +Z.",
+      "action": "Inspect the scene graph and measure the marker plane and the three anchored meshes in marker-local coordinates.",
+      "expected": "Marker plane is 0.20 × 0.20 m with a 0.01 m border and 0.03 m orientation square; core is a 0.08 m cube at (0,0,0.05); ring has radius 0.03 m and tube 0.008 m at (0.06,0.06,0.10); beacon has radius 0.025 m at (-0.06,-0.06,0.12). (Tolerance: ±0.001 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At F3 the marker position is (0.05, 0.10, -0.80) and Euler is (10, -10, 5). At F1, `core`'s world position is about (0.15, 0.0329, -0.8530).",
+      "action": "Call goto_frame(3) and read log_stat(); then call goto_frame(1), click the projected center of core to select it, and read selectedWorld from log_stat().",
+      "expected": "F3 markerPosition is [0.05,0.10,-0.80] and markerEuler is [10,-10,5]; at F1 core selectedWorld is about [0.15,0.0329,-0.8530]. (Tolerance: ±0.001 m and ±0.1°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "At F0 with FOV 50°, `core` projects to (480, 320), `ring` to about (525.8, 274.3), and `beacon` to about (433.2, 366.8).",
+      "action": "At F0 with FOV 50°, select each part or read selectedScreen from log_stat() after selecting it.",
+      "expected": "core screen position is (480,320); ring is (525.8,274.3) ±1 px; beacon is (433.2,366.8) ±1 px. (Tolerance: ±1.0 px)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking the canvas raycasts from the tracking camera through the pointer against `core`, `ring`, and `beacon`; select the nearest hit",
+      "action": "At F0, dispatch pointer clicks at (480,320), (548.6,274.3), (433.2,366.8), and (50,50); read selected from log_stat() after each.",
+      "expected": "Clicks select core, ring, beacon, then null; the selected mesh is highlighted while selected. (Tolerance: exact id; ±2 px hit tolerance)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Play advances one frame every 500 ms in the order 0 → 1 → 2 → 3 → 4 → 5 → 0, with no interpolation.",
+      "action": "Start playback from F0, wait 1.6 s, and read frame from log_stat(); then pause and wait 1.0 s.",
+      "expected": "Frame is 3 at 1.6 s (allow ±1 frame); after pause the frame remains unchanged. (Tolerance: ±1 frame)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose `window.goto_frame(n)` to jump to frame `n` (0–5) and pause, and `window.log_stat()` returning a JSON string with keys",
+      "action": "At F0 select ring, call log_stat(), parse the JSON, and verify keys and values.",
+      "expected": "JSON contains frame=0, playing=false, selected='ring', markerPosition=[0,0,-1], markerEuler=[0,0,0], selectedWorld=[0.06,0.06,-0.90], selectedScreen=[525.8,274.3], fov=50. (Tolerance: exact keys; numeric ±0.001 m / ±1 px)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "The vertical FOV starts at 50° and is adjustable from 30° to 70°.",
+      "action": "Set the FOV slider to 70°, read fov and selectedScreen for ring at F0; then press reset.",
+      "expected": "fov becomes 70 and ring's screen position becomes about (510.5, 289.5); reset returns frame=0, playing=false, selected=null, fov=50. (Tolerance: fov exact; screen ±1 px)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "goto_frame",
+      "signature": "window.goto_frame(n: number): void",
+      "description": "Jump to pose-log frame n (0–5), pause playback, and update the marker and HUD.",
+      "returns": "void"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): string",
+      "description": "Return a JSON string with frame, playing, selected, markerPosition, markerEuler, selectedWorld, selectedScreen, and fov.",
+      "returns": "string"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "06a8fcfa-7958-5bc5-a887-7df592f9f465",
+  "sample_id": "creation-a533cc7d9cb7",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Procedural Panorama Hotspot Inspector",
+  "status": "网页生成完成",
+  "preview_url": "creation-a533cc7d9cb7/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "inannan423/csspano",
+  "seed_id": null,
+  "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2e629299-e973-5272-8ea5-5a0ccfb34c1d",
+  "sample_id": "creation-d1799722ff34",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Parametric Arch Rib Workbench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
+  "seed_id": null,
+  "source_url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
+}

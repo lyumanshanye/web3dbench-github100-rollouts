@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-4135edbff684",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "slowly advances the time-of-day hour on its own",
+      "action": "Start playback via the new play control, wait ~1.5 s of real time, and sample stars.rotation.y before and after.",
+      "expected": "stars.rotation.y changes by a nonzero amount consistent with the hour advancing (roughly 0.26 rad per second at one hour per second). (Tolerance: rotation.y changes by at least 0.05 rad over 1.5 s of playback)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "using the same lat/lng + hour rotation the demo already does",
+      "action": "Pause playback, read window.logSkyState(), and compare its rotationY to degToRad(lng + 360*(hour/24 - 0.5)) using the current lng and hour.",
+      "expected": "The reported rotationY equals the demo's existing rotation formula for the current hour and longitude. (Tolerance: ±0.02 rad)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When I hit pause it should just freeze wherever it is",
+      "action": "Pause playback, record hour and rotationY from window.logSkyState(), wait ~1 s, and re-read.",
+      "expected": "Both the hour and rotationY remain unchanged while paused. (Tolerance: hour exactly equal; rotationY within 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "if the hour runs past 24 it should wrap back around to 0 and keep going",
+      "action": "Set the hour near 23.9, start playback, and sample window.logSkyState() after it passes 24.",
+      "expected": "The hour wraps to a small value in [0, 24) and rotation continues advancing rather than stopping or exceeding 24. (Tolerance: hour stays within [0, 24))",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "add a little play/pause control (a button in the lil-gui panel is fine)",
+      "action": "Inspect the lil-gui panel for a control that toggles playback, and confirm toggling it switches between advancing and frozen hour via window.logSkyState().",
+      "expected": "A visible play/pause control exists and toggling it changes playback state as observed through the hour value.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "logSkyState",
+      "signature": "window.logSkyState(): { hour: number, rotationY: number }",
+      "description": "Returns the current time-of-day hour and the star sphere's current rotation.y in radians, so playback and rotation can be checked deterministically.",
+      "returns": "{ hour: number, rotationY: number }"
+    }
+  ]
+}

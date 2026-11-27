@@ -1,0 +1,114 @@
+{
+  "version": "3.0",
+  "task": "editing-6a95d16cb234",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The terrain therefore has 25 vertices and spans X 0..80, Z 0..80, Y 0..60.",
+      "action": "Load the page, locate the terrain mesh in the scene, and read its geometry vertex count and computed bounding box.",
+      "expected": "The terrain geometry has exactly 25 vertices, and its bounding box is X 0..80, Y 0..60, Z 0..80 (within 1e-3). (Tolerance: vertex count exact; bounding box +/- 0.001 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The vertex for column `c` and row `r` sits at `x = c*20`, `y = HEIGHTS[r][c]*10`, `z = r*20`, and its index is `r*5 + c`.",
+      "action": "Read the terrain geometry's vertices (in r49 `THREE.Geometry` these live in `geometry.vertices`; only if the candidate migrated to `BufferGeometry`, read the position attribute instead) and inspect the vertex at index 12 (column 2, row 2).",
+      "expected": "Vertex index 12 is at (40, 60, 40); vertex index 0 is at (0, 0, 0) and vertex index 24 is at (80, 0, 80). (Tolerance: +/- 0.001 units per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "The total face count must be 32, and every face normal produced by `computeFaceNormals()` must have a positive Y component.",
+      "action": "Count the faces in the terrain geometry and read every face normal after the page has rendered.",
+      "expected": "Exactly 32 faces, and all 32 face normals have a Y component strictly greater than 0 (the minimum observed value is about 0.577 for the steepest cell). (Tolerance: face count exact; normal Y sign strict, magnitude not scored)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "for the 5x5 fixture that is `u = c/4` and `v = r/4`. The first face's UVs are therefore `(0,0)`, `(0,0.25)`, `(0.25,0.25)`.",
+      "action": "Read `geometry.faceVertexUvs[0]` and inspect the first entry, then confirm the array length matches the face count.",
+      "expected": "`faceVertexUvs[0]` has 32 entries; entry 0 is [(0,0), (0,0.25), (0.25,0.25)] in that vertex order, consistent with the general rule u = c/(cols-1), v = r/(rows-1) evaluated at cols = rows = 5. (Tolerance: +/- 0.0001 per UV component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "returns `{ vertexCount, faceCount, minY, maxY }`, where `minY` and `maxY` are world-space Y extents (height * 10)",
+      "action": "Call `window.buildTerrain(HEIGHTS)` from the console with the fixture array and inspect the returned object.",
+      "expected": "Returns `{ vertexCount: 25, faceCount: 32, minY: 0, maxY: 60 }`. (Tolerance: counts exact; minY/maxY +/- 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "accepts a rectangular 2D array (rows = Z, columns = X, at least 2x2), replaces the current terrain geometry on the existing mesh",
+      "action": "Call `window.buildTerrain([[0,0],[0,0]])` and then re-read the live scene mesh's geometry.",
+      "expected": "The call returns `{ vertexCount: 4, faceCount: 2, minY: 0, maxY: 0 }` and the scene mesh now holds a geometry with 4 vertices and 2 faces (the previous 25-vertex geometry is gone). (Tolerance: counts exact; minY/maxY +/- 0.001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "set `camera.position.set(40, 120, 160)` and `camera.lookAt(new THREE.Vector3(40, 0, 40))`",
+      "action": "After load, read the camera position and derive its world forward vector as the negated third column of `camera.matrixWorld`.",
+      "expected": "Camera position is (40, 120, 160) and the forward vector has dot product greater than 0.999 with normalize((0, -120, -120)). (Tolerance: position +/- 0.5 units; direction dot > 0.999 (about 2.6 degrees))",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "buildTerrain",
+      "signature": "window.buildTerrain(heights)",
+      "description": "Rebuilds the terrain mesh from a rectangular 2D height array (rows = Z, columns = X, at least 2x2), using 20-unit cell spacing and height * 10 for world Y, replaces the geometry on the existing mesh, re-renders the scene once, and returns summary statistics.",
+      "returns": "{ vertexCount: number, faceCount: number, minY: number, maxY: number }"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-39bf4fd6927b",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "put the camera inside so dragging the mouse turns my view around the room",
+      "action": "Drag horizontally across the canvas from the center toward the left edge and release.",
+      "expected": "The camera orientation changes while the camera position remains inside the room shell, and the room stays visible.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add three clickable markers — a red one low near the front wall, a green one high above the middle, and a blue one off to the right",
+      "action": "Inspect the live scene from the starting camera and check the marker objects.",
+      "expected": "Three marker objects exist with distinct red, green, and blue materials; the red marker is positioned low near the front wall, the green marker high above the middle, and the blue marker off to the right, and all three are visible from the starting camera inside the room.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "When I click a marker, it should light up and a text line should say which marker I picked; clicking empty space should clear the selection.",
+      "action": "Click each marker in turn, then click an empty part of the room.",
+      "expected": "Each marker click highlights that marker and updates the status text so it identifies the picked marker; clicking empty space removes the highlight and clears the status text.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "I’d also like a small reset button that puts the camera back to its starting view.",
+      "action": "Drag the view away from the starting orientation, then click the reset button.",
+      "expected": "The camera returns to its initial position and orientation, and the room is shown from the starting view again.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Please use Three.js and keep everything local, with no image files, models, or network requests.",
+      "action": "Load the page with the browser network panel open and inspect scene construction.",
+      "expected": "No image, model, or remote asset requests are made; the room and markers are built from procedural Three.js geometry and materials.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "0b3a1472-8441-57cb-83e1-1885ee0e09fc",
+  "sample_id": "editing-120dca95ca3d",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Mouse-driven astronaut rotation and scale control",
+  "status": "网页生成完成",
+  "preview_url": "editing-120dca95ca3d/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "J0SUKE/astronaut-envMap",
+  "seed_id": null,
+  "source_url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

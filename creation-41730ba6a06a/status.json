@@ -1,0 +1,17 @@
+{
+  "id": "2128031b-b1ed-5651-922b-e789b63fbc73",
+  "sample_id": "creation-41730ba6a06a",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Parametric Folded Canopy Bench",
+  "status": "网页生成完成",
+  "preview_url": "creation-41730ba6a06a/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "yomotsu/threejs-examples",
+  "seed_id": null,
+  "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

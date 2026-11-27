@@ -1,0 +1,118 @@
+{
+  "version": "3.0",
+  "task": "creation-878fd8327ed6",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "draw a full-screen quad with `new THREE.PlaneGeometry(2, 2)`",
+      "action": "Inspect the live scene graph and confirm a mesh with PlaneGeometry(2, 2) is rendered as the final full-screen pass.",
+      "expected": "A full-screen quad mesh exists with geometry parameters width=2 and height=2, and it covers the viewport. (Tolerance: exact geometry: width 2, height 2)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`thickness` is a uniform with default 0.06 and range 0.0–0.2.",
+      "action": "Read the ShaderMaterial uniform value, then set it to 0.0 and 0.2 and observe the background refraction offset change.",
+      "expected": "thickness defaults to 0.06; at 0.0 the refracted sample equals the base UV, and at 0.2 the offset is visibly larger. (Tolerance: ±0.005 UV offset)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "On pointer down or drag on the canvas, add a stamp at the pointer UV with radius 0.18 and age 0.",
+      "action": "Click the canvas center, then call window.log_frost_state() and inspect stampCount and maskAtCenter.",
+      "expected": "stampCount becomes 1 and maskAtCenter is 1.0000 at the center immediately after the click, because d=0 makes (1.0 - smoothstep(radius*0.35, radius, d)) = 1 and age=0 makes exp(-0.002 * age) = 1. (Tolerance: stampCount exactly 1; maskAtCenter ±0.0001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Each frame add dt (elapsed seconds) to every age.",
+      "action": "Add a stamp at the center, wait 2.0 seconds, then call window.log_frost_state() and compare maskAtCenter to the initial value.",
+      "expected": "maskAtCenter decays to approximately exp(-0.004) = 0.9960 of its initial value, using the exp(-0.002 * age) factor with age=2.0. (Tolerance: ±0.01 absolute)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "The page must make no network requests after load.",
+      "action": "Open the browser network panel, reload the page, and interact with the canvas, slider, and Clear button.",
+      "expected": "No network requests are issued after the initial document and local module load. (Tolerance: zero requests)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`window.log_frost_state()` returns a JSON object `{ stampCount, tilt, thickness, maskAtCenter }`",
+      "action": "Call window.log_frost_state() and inspect the returned value directly as an object; do not JSON.parse it.",
+      "expected": "The returned value is an object (not a string) containing exactly the keys stampCount, tilt, thickness, and maskAtCenter with numeric values. (Tolerance: exact key set)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Mix the two noise gradients 0.65/0.35, normalize the result, and use it as the ice normal N.",
+      "action": "Inspect the fragment shader source for two noise scales (3.0 and 11.0) and the 0.65/0.35 mix weights.",
+      "expected": "The shader contains both noise scales and mixes them with weights 0.65 and 0.35 before normalizing. (Tolerance: exact weights 0.65 and 0.35)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "add_stamp",
+      "signature": "window.add_stamp(u: number, v: number): void",
+      "description": "Adds a frost paint stamp at normalized UV (u, v) with radius 0.18 and age 0; discards the oldest stamp if already 8."
+    },
+    {
+      "name": "log_frost_state",
+      "signature": "window.log_frost_state(): { stampCount: number, tilt: number, thickness: number, maskAtCenter: number }",
+      "description": "Returns a JSON-serializable object (not a string) snapshot of the frost state, with maskAtCenter computed on the CPU at UV (0.5, 0.5) using the same mask formula and rounded to 4 decimals."
+    }
+  ]
+}

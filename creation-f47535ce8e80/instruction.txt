@@ -1,0 +1,7 @@
+I'd like a small Three.js “TF Replay” page for checking a recorded robot frame tree. Use a clean local starter, procedural geometry only, and no network assets. Z is up and one unit is one meter.
+
+Show four frame groups named `frame-base_link`, `frame-arm_base`, `frame-arm_tip`, and `frame-tool`, each with a small RGB axis triad. `base_link` is fixed at the origin. `arm_base` is a child of `base_link` at local (0, 0, 0.5) and yaws about Z from 0° at t=1.0s to 90° at t=2.0s (linear in degrees). `arm_tip` is a child of `arm_base` at local (0.4, 0, 0.6). `tool` is a child of `arm_tip` at local (0, 0, 0.3), with a small box named `payload` attached there. Keep all other rotations identity.
+
+Add a 0–2 second timeline with a scrub slider, a play/pause button, and a reset button. Playback runs at 1x and stops at 2.0s (no looping). Scrubbing updates the scene immediately. Clicking a frame's triad selects that frame and highlights it; clicking empty space clears the selection. Reset returns to t=0, stops playback, and clears selection.
+
+For checking, expose `window.getReplayState()` returning `{time, playing, selectedFrame}` and `window.setReplayTime(seconds)` to jump the timeline (clamped to 0–2s). Also make the camera orbitable so I can look at the tree from different angles.

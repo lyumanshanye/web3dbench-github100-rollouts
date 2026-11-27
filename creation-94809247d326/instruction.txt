@@ -1,0 +1,14 @@
+Build a single-page Three.js app called “Gallery Record Reel” from the clean starter. It must run offline with procedural geometry only: no models, textures, fonts, remote data, or network calls. Use a Y-up world and a perspective camera at (0, 8, 24) looking at (0, 2, 0), with 50° vertical FOV, near 0.1, and far 200. Add an ambient light plus one directional light so every shape is visible.
+
+Render four records from this inline fixture, in this order:
+[
+  {"id":"A","shapeType":"Cube","length":2,"width":3,"depth":1,"color":"#e05a5a","start":0,"duration":4},
+  {"id":"B","shapeType":"Torus","length":2.5,"width":0.6,"depth":1.2,"color":"#5aa9e0","start":1,"duration":4},
+  {"id":"C","shapeType":"Cube","length":1.5,"width":1.5,"depth":1.5,"color":"#7ed07e","start":2,"duration":3},
+  {"id":"D","shapeType":"Torus","length":1.8,"width":0.4,"depth":0.8,"color":"#e0c45a","start":3,"duration":4}
+]
+For a Cube, use BoxGeometry(width, length, depth). For a Torus, use TorusGeometry(length, width, Math.max(8, Math.round(depth * 10)), 100). Give each mesh a MeshStandardMaterial with its record color and no transparency.
+
+Use a global timeline t in seconds over [0, 8]. A record is visible only when t >= start and t < start + duration; at exactly start + duration it is hidden. For a visible record, let u = (t - start) / duration. Place it at x = -6 + 4 * index (index 0 for A, 1 for B, 2 for C, 3 for D), y = 2 + 1.5 * sin(pi * u), z = 0. Set rotation.x = 0.5 * sin(2 * pi * u) and rotation.y = 2 * pi * u. Keep scale at (1,1,1). Hidden records must not be rendered.
+
+Provide a play/pause button and a range slider for t from 0 to 8 with step 0.1. Playback advances t by real elapsed seconds, loops to 0 after 8, and pauses at the current t. Scrubbing updates the scene immediately. Expose window.setTimeline(t) to clamp t to [0,8], update the scene, and return the clamped value. Expose window.getGalleryState() to return {t, playing, objects} where objects is sorted by id and each entry has {id, visible, position:[x,y,z], rotation:[x,y,z], scale:[x,y,z]}. Use numbers rounded to 3 decimals in that JSON.

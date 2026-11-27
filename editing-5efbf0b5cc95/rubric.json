@@ -1,0 +1,119 @@
+{
+  "version": "3.0",
+  "task": "editing-5efbf0b5cc95",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "height = 1 + ((i * 7 + j * 13) % 17) / 4",
+      "action": "Load the page, then read the 36 meshes named `box-<i>-<j>` and inspect each geometry's height parameter and world position.",
+      "expected": "`box-0-0` height 1.0 at (-5, -2.0, -5); `box-1-0` height 2.75 at (-3, -1.125, -5); `box-0-1` height 4.25 at (-5, -0.375, -3); `box-2-2` height 2.5 at (-1, -1.25, -1). All 36 boxes present. (Tolerance: ±0.001 on height and each position component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Expose `window.setProgress(p)` which clamps `p` to `[0,1]`",
+      "action": "Call `window.setProgress(0)` and read camera fov and position length; then call `window.setProgress(1)` and read them again; then call `window.setProgress(2)` and `window.setProgress(-1)` and re-read.",
+      "expected": "At p=0: fov 90, distance 15.5885, position (9,9,9). At p=1: fov 0.5, distance ≈ 3572.59. Out-of-range inputs clamp to the p=1 and p=0 states respectively. (Tolerance: fov ±0.001; distance ±0.01 at p=0 and ±0.5 at p=1)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "ratio = distance * tan(degToRad(fov/2))",
+      "action": "Call `window.setProgress` with 0.25, 0.5 and 0.75 and read `window.log_stat()` after each call.",
+      "expected": "`log_stat()` returns an object with keys progress, fov, distance, ratio; `ratio` equals 15.5885 at every progress value, confirming the constant screen-space radius is preserved. (Tolerance: ratio ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "its material emissive becomes `0xffaa00`",
+      "action": "Project the world center of `box-2-2` (at (-1,-1.25,-1)) to screen pixels with the current camera, dispatch a `pointerdown` at that pixel, then read `window.getSelected()` and the emissive hex of every box material.",
+      "expected": "`getSelected()` returns `{ i: 2, j: 2 }`; `box-2-2` material emissive is 0xffaa00 and all other boxes have emissive 0x000000. A subsequent pointerdown on empty canvas returns `null` and resets all emissives to 0x000000. (Tolerance: exact index match; exact emissive hex values)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "animates progress linearly from 0 to 1 over `durationMs`",
+      "action": "Call `window.playDollyZoom(1000)`, sample `window.log_stat().progress` at ~500 ms and again at ~1200 ms after the call.",
+      "expected": "Progress is about 0.5 at the midpoint sample and exactly 1 at the later sample, with fov 0.5 and distance ≈ 3572.59 once playback finishes. (Tolerance: mid-run progress ±0.15; final progress exactly 1; final fov ±0.001)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "syncs the GUI slider (`config.progress`)",
+      "action": "Call `window.setProgress(0.4)` and read the lil-gui `progress` controller value together with `window.log_stat()`.",
+      "expected": "The GUI slider value reads 0.4 and `log_stat()` returns progress 0.4, fov 54.2, distance ≈ 30.46, ratio 15.5885. (Tolerance: progress ±0.001; fov ±0.01; distance ±0.05; ratio ±0.01)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setProgress",
+      "signature": "window.setProgress(p: number): void",
+      "description": "Clamp p to [0,1], apply the dolly-zoom rule immediately (fov, camera distance, projection matrix), cancel any running playback, and sync the lil-gui progress slider."
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): { progress: number, fov: number, distance: number, ratio: number }",
+      "description": "Return the current progress, camera fov, camera distance (position length) and the invariant ratio = distance * tan(degToRad(fov/2)), unrounded."
+    },
+    {
+      "name": "getSelected",
+      "signature": "window.getSelected(): { i: number, j: number } | null",
+      "description": "Return the grid indices of the currently picked box, or null when nothing is selected."
+    },
+    {
+      "name": "playDollyZoom",
+      "signature": "window.playDollyZoom(durationMs: number): void",
+      "description": "Animate progress linearly from 0 to 1 over durationMs using elapsed render-loop time, updating camera and GUI slider each frame and stopping exactly at progress 1."
+    }
+  ]
+}

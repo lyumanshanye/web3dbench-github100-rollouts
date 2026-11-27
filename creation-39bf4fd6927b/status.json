@@ -1,0 +1,87 @@
+{
+  "id": "a1731a1e-9f2d-521d-a2cf-60072045ab1c",
+  "sample_id": "creation-39bf4fd6927b",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Procedural Room Lookaround",
+  "status": "网页生成完成",
+  "preview_url": "creation-39bf4fd6927b/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 50,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+          "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+          "evidence/page-2026-11-27T19-07-40-705Z.jpeg",
+          "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+          "evidence/page-2026-11-27T19-07-09-903Z.jpeg",
+          "evidence/page-2026-11-27T19-07-16-050Z.jpeg"
+        ],
+        "reason": "All requested flows are present and coherent: an interior drag-look room with floor/four walls/ceiling, three correctly positioned colored clickable markers, highlighted labels, empty-space clearing, and camera reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+          "evidence/page-2026-11-27T19-07-40-705Z.jpeg",
+          "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+          "evidence/page-2026-11-27T19-07-02-212Z.jpeg",
+          "evidence/page-2026-11-27T19-07-09-903Z.jpeg",
+          "evidence/page-2026-11-27T19-07-16-050Z.jpeg",
+          "evidence/page-2026-11-27T19-07-54-871Z.jpeg"
+        ],
+        "reason": "Marker selection, switching, clearing, drag rotation, and reset all gave clear feedback and worked repeatedly without recovery problems.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+          "evidence/page-2026-11-27T19-07-25-346Z.jpeg",
+          "evidence/page-2026-11-27T19-07-34-613Z.jpeg",
+          "evidence/page-2026-11-27T19-07-40-705Z.jpeg"
+        ],
+        "reason": "The room shell, furnishings, marker elevations, lighting, and perspective remain spatially consistent across multiple rotated views.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+          "evidence/page-2026-11-27T19-07-47-208Z.jpeg",
+          "evidence/page-2026-11-27T19-07-54-871Z.jpeg",
+          "evidence/page-2026-11-27T19-08-16-157Z.jpeg",
+          "evidence/page-2026-11-27T19-08-34-177Z.jpeg"
+        ],
+        "reason": "Both tested layouts render, reload, and retain usable controls; repeated drags and marker interactions were stable, with no console errors and only local resources.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-06-47-935Z.jpeg",
+          "evidence/page-2026-11-27T19-07-47-208Z.jpeg"
+        ],
+        "reason": "The warm minimalist composition, restrained typography, and color-coded markers form a coherent expression, though the large overlay can partially obscure the room and the green marker competes with the ceiling light in the opening view.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 14
+  },
+  "source": "sdf963963a/pano",
+  "seed_id": null,
+  "source_url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

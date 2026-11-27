@@ -1,0 +1,17 @@
+{
+  "id": "476eb832-c856-5bf2-94a3-334ef97ba9d2",
+  "sample_id": "editing-3f70545fcbdf",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Reuse the globe and add a surface pin",
+  "status": "网页生成完成",
+  "preview_url": "editing-3f70545fcbdf/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "umangbhalodiya/ThreeJs-3d-Globe",
+  "seed_id": null,
+  "source_url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

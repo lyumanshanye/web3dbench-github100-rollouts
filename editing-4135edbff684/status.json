@@ -1,0 +1,17 @@
+{
+  "id": "fd326cf3-f77e-5fee-bb53-9589c34ea162",
+  "sample_id": "editing-4135edbff684",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Add a deterministic sky time-lapse play/pause to the star map demo",
+  "status": "网页生成完成",
+  "preview_url": "editing-4135edbff684/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "mathiasbno/three-starmap",
+  "seed_id": null,
+  "source_url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

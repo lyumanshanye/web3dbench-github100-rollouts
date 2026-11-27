@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-dd8cb7cd3814",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "four vertical bars for fps, draw calls, triangles, and entities, plus a small title plate above them",
+      "action": "Inspect window.scene for a group named stats-board; verify it contains four mesh children named bar-fps, bar-calls, bar-triangles, bar-entities and a mesh named title-plate; verify each bar mesh's geometry is BoxGeometry; verify title-plate is above the bars; verify stats-board is in front of camera-rig along the camera's forward direction.",
+      "expected": "stats-board exists with exactly four named bar meshes and one title-plate mesh; each bar mesh uses BoxGeometry; title-plate is above the bars; stats-board is in front of camera-rig. (Tolerance: exact object names; BoxGeometry type; positive forward placement)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The tallest bar should be 1.5 units tall and the others should scale in proportion; all bars should rise from the same base line.",
+      "action": "Read each bar mesh's world-space bounding-box Y extent and minimum Y; compare to fixture values 60, 45, 72, 30.",
+      "expected": "bar-triangles height is 1.5 ±0.02; bar-fps ≈1.25, bar-calls ≈0.9375, bar-entities ≈0.625; all four bottom Y values match within 0.02. (Tolerance: ±0.02 units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Start in camera mode, where the board is parented to camera-rig and sits in front of it; press M to switch to world mode, where it is parented to the scene and stays put, and press M again to switch back. When you switch to world mode, keep the board's world position unchanged; when you switch back to camera mode, it should follow camera-rig again.",
+      "action": "Check stats-board.parent is camera-rig initially; record stats-board world position; dispatch a keydown event with key 'm' or 'M' on window; check parent is scene and world position is unchanged within 0.02; move camera-rig and verify stats-board world position stays fixed; dispatch M again; check parent is camera-rig and, after moving camera-rig, stats-board world position follows camera-rig.",
+      "expected": "Initial parent camera-rig; after first M parent scene with unchanged world position and fixed world placement when camera-rig moves; after second M parent camera-rig and board follows camera-rig movement. (Tolerance: ±0.02 units for world-position preservation)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Press H to hide/show the board.",
+      "action": "Record stats-board.visible; dispatch a keydown event with key 'h' or 'H'; check visible flips; dispatch again; check it flips back.",
+      "expected": "H toggles stats-board.visible between true and false on each press. (Tolerance: boolean visibility)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Put the scene, camera, and renderer on window so I can poke at it.",
+      "action": "Check window.scene, window.camera, and window.renderer are defined and are Three.js Scene, Camera, and WebGLRenderer instances.",
+      "expected": "window.scene, window.camera, and window.renderer all exist with the expected Three.js object types. (Tolerance: exact existence and type)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

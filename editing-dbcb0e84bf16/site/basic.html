@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>InstancedGeometry basic example</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <style> body {
+        color: #ffffff;
+        font-family: Monospace;
+        font-size: 13px;
+        text-align: center;
+        font-weight: bold;
+        background-color: #000000;
+        margin: 0px;
+        overflow: hidden;
+    }
+    </style>
+</head>
+<body>
+
+<script id="vertexShader" type="x-shader/x-vertex">
+        precision highp float;
+        uniform mat4 modelViewMatrix;
+        uniform mat4 projectionMatrix;
+        uniform float time;
+        uniform mat3 normalMatrix;
+
+        //'blueprint'
+        attribute vec3 position;
+
+        //instances
+        attribute vec3 translation;
+        attribute vec4 rotation;
+        attribute vec3 scale;
+
+        // transforms the 'blueprint' geometry with instance attributes
+        vec3 transform( inout vec3 position, vec3 T, vec4 R, vec3 S ) {
+            //applies the scale
+            position *= S;
+            //computes the rotation where R is a (vec4) quaternion
+            position += 2.0 * cross( R.xyz, cross( R.xyz, position ) + R.w * position );
+            //translates the transformed 'blueprint'
+            position += T;
+            //return the transformed position
+            return position;
+        }
+        //re-use position for shading
+        varying vec3 vPos;
+        void main() {
+
+            //collects the 'blueprint' coordinates and pulses them
+            vec3 pos = position * ( 1.0 + 0.5 * sin( time * 2.0 ) );
+            //transform it
+            transform( pos, translation, rotation, scale );
+            //project to get the fragment position
+            gl_Position = projectionMatrix * modelViewMatrix * vec4( pos, 1.0 );
+            //just to render something :)
+            vPos = pos;
+
+        }
+    </script>
+
+<script id="fragmentShader" type="x-shader/x-fragment">
+        precision highp float;
+        varying vec3 vPos;
+        void main() {
+            gl_FragColor = vec4( normalize( vPos ), 1. );
+        }
+    </script>
+
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script>
+
+    var scene, camera, renderer, controls;
+    var GRID = 8;
+    var COUNT = GRID * GRID * GRID;
+    var SPACING = 40;
+    var startTime = 0;
+    // created at page load so the clock starts from zero
+    var timeUniform = { type: 'f', value: 0 };
+
+    function init3D(){
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera( 60, window.innerWidth / window.innerHeight, 1, 10000 );
+        renderer = new THREE.WebGLRenderer({antialias:true});
+        renderer.setClearColor( new THREE.Color( 0x101010 ));
+        renderer.setSize( window.innerWidth, window.innerHeight );
+        renderer.setPixelRatio( window.devicePixelRatio );
+        document.body.appendChild( renderer.domElement );
+        controls = new THREE.OrbitControls( camera, renderer.domElement );
+        window.addEventListener( 'resize', onResize );
+        onResize();
+
+    }
+
+    function onResize() {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize( w, h );
+    }
+
+    window.onload = function(){
+
+        init3D();
+
+        var mesh = getInstances( COUNT );
+        scene.add( mesh );
+        window.instancedMesh = mesh;
+
+        camera.position.set( 0, 0, 520 );
+        controls.target.set( 0, 0, 0 );
+        controls.update();
+
+        window.log_stat = function(){
+            var translation = mesh.geometry.getAttribute( 'translation' ).array;
+            var bboxMin = [ Infinity, Infinity, Infinity ];
+            var bboxMax = [ -Infinity, -Infinity, -Infinity ];
+            for ( var j = 0; j < COUNT; j++ ){
+                for ( var axis = 0; axis < 3; axis++ ){
+                    var value = translation[ j * 3 + axis ];
+                    if ( value < bboxMin[ axis ] ) bboxMin[ axis ] = value;
+                    if ( value > bboxMax[ axis ] ) bboxMax[ axis ] = value;
+                }
+            }
+            return {
+                count: COUNT,
+                grid: GRID,
+                spacing: SPACING,
+                bboxMin: bboxMin,
+                bboxMax: bboxMax,
+                time: mesh.material.uniforms.time.value
+            };
+        };
+
+        startTime = performance.now();
+        update();
+
+    };
+
+    function getInstances( count ){
+
+        //creates an instancedBufferGeometry
+        var geometry = new THREE.InstancedBufferGeometry();
+
+        //a vertex buffer for the 'blueprint' representing a single triangle
+        var blueprint = [];
+        for ( var i = 0; i < 3; i++){
+            var a = Math.PI / 180 * 120 * i;
+            blueprint.push( Math.cos( a ), Math.sin( a ), 0 );
+        }
+
+        //assign the positions as a 'regular' BufferAttribute
+        var attribute = new THREE.BufferAttribute( new Float32Array( blueprint ), 3);
+        geometry.addAttribute( 'position', attribute );
+
+        //and that's it for the 'blueprint' ; all instances will share these data
+        //we can add more ; normals and uvs are very often used to shade the mesh.
+        //now for the InstancedBufferAttributes, what makes each instance different.
+
+        //we create InstancedBufferAttribute, properties of each instance
+        var translation = new Float32Array( count * 3 );
+        var rotation = new Float32Array( count * 4 );
+        var scale = new Float32Array( count * 3 );
+
+        //fill each instance from its index on a centred 8x8x8 lattice
+        for ( i = 0; i < count; i++ ){
+
+            var ix = i % GRID;
+            var iy = Math.floor( i / GRID ) % GRID;
+            var iz = Math.floor( i / ( GRID * GRID ) );
+            var offset = i * 3;
+            var rotationOffset = i * 4;
+
+            translation[ offset ] = ( ix - ( GRID - 1 ) / 2 ) * SPACING;
+            translation[ offset + 1 ] = ( iy - ( GRID - 1 ) / 2 ) * SPACING;
+            translation[ offset + 2 ] = ( iz - ( GRID - 1 ) / 2 ) * SPACING;
+
+            //rotate every instance about the world Y axis
+            var theta = ( i / count ) * 2 * Math.PI;
+            rotation[ rotationOffset ] = 0;
+            rotation[ rotationOffset + 1 ] = Math.sin( theta / 2 );
+            rotation[ rotationOffset + 2 ] = 0;
+            rotation[ rotationOffset + 3 ] = Math.cos( theta / 2 );
+
+            //uniform scale cycling through 1, 1.25, 1.5 and 1.75
+            var instanceScale = 1 + 0.25 * ( i % 4 );
+            scale[ offset ] = instanceScale;
+            scale[ offset + 1 ] = instanceScale;
+            scale[ offset + 2 ] = instanceScale;
+
+        }
+
+        //assign the InstancedBufferAttributes to the geometry
+        geometry.addAttribute( 'translation', new THREE.InstancedBufferAttribute( translation, 3, 1 ) );
+        geometry.addAttribute( 'rotation', new THREE.InstancedBufferAttribute( rotation, 4, 1 ) );
+        geometry.addAttribute( 'scale', new THREE.InstancedBufferAttribute( scale, 3, 1 ) );
+
+        // create a material
+        var material = new THREE.RawShaderMaterial( {
+            vertexShader: document.getElementById( 'vertexShader' ).textContent,
+            fragmentShader: document.getElementById( 'fragmentShader' ).textContent,
+            side:THREE.DoubleSide,
+            uniforms: {
+                time: timeUniform
+            }
+        } );
+        return new THREE.Mesh( geometry, material );
+    }
+
+    function update() {
+        requestAnimationFrame(update);
+        if ( window.instancedMesh ){
+            window.instancedMesh.material.uniforms.time.value = ( performance.now() - startTime ) / 1000;
+        }
+        controls.update();
+        renderer.render( scene, camera );
+    }
+
+</script>
+
+</body>
+</html>

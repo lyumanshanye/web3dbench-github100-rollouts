@@ -1,0 +1,17 @@
+{
+  "id": "2a0b6476-9caf-51e7-9cda-2963066d9d7e",
+  "sample_id": "creation-35ea2d1165b5",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Dollhouse Picker",
+  "status": "网页生成完成",
+  "preview_url": "creation-35ea2d1165b5/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "kwb020312/ChobbyRoom",
+  "seed_id": null,
+  "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

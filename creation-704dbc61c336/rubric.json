@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-704dbc61c336",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "five procedural soda-can proxies (simple cylinders with colored bands, no models or textures)",
+      "action": "Load the page and inspect the live scene graph and network panel.",
+      "expected": "Exactly five can groups are present, each built from procedural cylinder geometry; no external model or texture requests are made.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "the whole group should travel 4 units along a 75° diagonal on the XZ plane, toward +X and -Z",
+      "action": "Set the timeline to 6.0 s and read one can's world position relative to its t=0 start position.",
+      "expected": "Displacement is approximately (0.518, 0, -1.932) units, i.e. half of 4 units along (cos75°, 0, -sin75°). (Tolerance: ±0.05 units per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Each can should spin exactly one full turn about its own Y axis per loop",
+      "action": "Set the timeline to 3.0 s and read a can's local rotation.y.",
+      "expected": "rotation.y is approximately π/2 rad (1.571), modulo 2π, because 3/12 of a full turn has elapsed. (Tolerance: ±0.05 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Give me play/pause, a scrub slider for the 0–12s timeline, and a reset button, plus a small readout of the current time and whether it's playing; reset must return the timeline to 0 s and restore both positions and rotations.",
+      "action": "Pause at 3.0 s, wait 1 s, then scrub to 6.0 s, then press reset; observe the status readout while playing, paused, and after reset.",
+      "expected": "Pausing freezes the can positions and rotations; scrubbing to 6.0 s produces the T02 displacement; reset returns the timeline to 0 s and restores both positions and rotations; the readout shows the current time in seconds and a playing/paused state that matches the controls.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "At 12 s the timeline wraps to 0 and all cans snap back to their start positions and rotations.",
+      "action": "Let the timeline play to 12.0 s (or scrub to 12.0 s), then read the timeline time and each can's world position and rotation.y.",
+      "expected": "The timeline wraps to 0 s and every can's world position and local rotation.y match the t=0 start values. (Tolerance: ±0.05 units and ±0.05 rad)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

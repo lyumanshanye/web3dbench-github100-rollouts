@@ -1,0 +1,17 @@
+{
+  "id": "05d6b2f9-e21f-5d76-8cee-3cb4bc963863",
+  "sample_id": "creation-f9a5c51242f4",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Contour Valley Bench",
+  "status": "网页生成完成",
+  "preview_url": "creation-f9a5c51242f4/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "brunosimon/experiment-holographic-terrain",
+  "seed_id": null,
+  "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

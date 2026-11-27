@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "editing-c78a99557f16",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a seed box and a Regenerate button",
+      "action": "Load the page and locate the seed input and Regenerate button in the overlay panel; enter 12345 and click Regenerate.",
+      "expected": "The panel is visible over the canvas, the seed input accepts 12345, and clicking Regenerate does not reload the page. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "type a seed and get the same city back when I use the same seed",
+      "action": "Set seed 12345, click Regenerate, call window.citySignature() and parse it; set seed 999, click Regenerate; set seed 12345 again, click Regenerate, and call and parse window.citySignature() again.",
+      "expected": "The first and third JSON strings are identical, while the second JSON string differs. Parsing any of them yields a JSON array of exactly 1600 entries; every entry has numeric x, z, width, depth, and height, and the entry order is stable across runs. (Tolerance: exact string equality; 1600 entries; numeric fields)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "a height slider from 0.5× to 1.5× that stretches the buildings up or down without changing their footprints, so the 1.5× height should be three times the 0.5× height",
+      "action": "Set the height slider to 0.5, use window.cityBuildings if present (otherwise traverse window.cityScene for building box meshes), and record their world-space bounding boxes; set the slider to 1.5 and record them again.",
+      "expected": "For every building, the x/z extents stay within 1% of the 0.5-slider values, while the y extent at 1.5 is about 3× the y extent at 0.5. (Tolerance: x/z ±1%; y ratio 3.0 ±5%)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keep the cars",
+      "action": "In window.cityScene, find a car mesh and record its position at two consecutive animation frames.",
+      "expected": "At least one car mesh position changes between consecutive frames and the car remains on a street lane.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "camera controls as they are.",
+      "action": "Simulate a left-button drag on the canvas and compare the camera position before and after.",
+      "expected": "The camera position changes after the drag and the scene remains orbitable.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "citySignature",
+      "signature": "window.citySignature(): string",
+      "description": "Returns a JSON string containing an array of exactly 1600 entries, each with numeric x, z, width, depth, and height in a stable order for deterministic comparison.",
+      "returns": "string"
+    }
+  ]
+}

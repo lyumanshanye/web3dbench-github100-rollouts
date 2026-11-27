@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "creation-b794d500ab5e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "drag the four corners of a square marker around a flat camera view and watch a 3D box follow it",
+      "action": "Drag one corner of the marker to a new position in the 2D view and observe the 3D box.",
+      "expected": "The box's world position changes in the live 3D scene and remains visible; it is not a static overlay.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "make the box's distance from the camera go up when the marker looks smaller and down when it looks bigger",
+      "action": "Drag the four corners inward to shrink the marker, then outward to enlarge it, and compare the distance readout and box depth.",
+      "expected": "Shrinking the marker increases the reported distance and moves the box farther from the camera; enlarging it does the opposite, consistent with distance = 95 / on-screen top-edge length.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If I tilt the marker, the box should rotate around Z to match, with the Z angle derived from the marker's top edge (the edge from the first corner to the second corner).",
+      "action": "Drag the first or second corner so the top edge tilts in the 2D view, then inspect the box's rotation.",
+      "expected": "The box's rotation around Z changes in the same direction as the top edge's tilt, not just its position.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Add a reset button that puts the corners, the box, and the readout back to the starting values",
+      "action": "Move several corners, click the reset button, and inspect the corners, box pose, and readout.",
+      "expected": "The four corners return to the initial square, the box returns to its starting pose, and the readout shows the initial center, distance, and angle.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "expose window.getMarkerState() returning the corners, center, distance, and angle",
+      "action": "Call window.getMarkerState() from the browser console after moving a corner.",
+      "expected": "It returns an object containing the current four corners, center, distance, and angle values consistent with the visible scene and readout.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getMarkerState",
+      "signature": "window.getMarkerState()",
+      "description": "Returns the current synthetic marker state for inspection.",
+      "returns": "object with corners, center, distance, angle"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cb4d9952-2a12-5c3a-a07e-f07d705e3e0c",
+  "sample_id": "creation-0863d3fb236c",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Wellbore Depth Playback Console",
+  "status": "网页生成完成",
+  "preview_url": "creation-0863d3fb236c/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "equinor/videx-3d",
+  "seed_id": null,
+  "source_url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

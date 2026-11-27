@@ -1,0 +1,87 @@
+{
+  "version": "3.0",
+  "task": "editing-076aadd34027",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "make each marker gently pulse in size on its own timing, so they don’t all throb together",
+      "action": "Load the page and sample the scale of two or more visible markers over a couple of seconds.",
+      "expected": "Each sampled marker's scale changes over time, and the pulse phase or timing differs between markers rather than all markers scaling in unison.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "When I hover a marker, it should grow noticeably and still show its title in the tooltip",
+      "action": "Move the pointer over a visible marker and sample the marker scale and tooltip state.",
+      "expected": "The tooltip becomes visible with the marker title, and the hovered marker's scale is larger than its non-hovered pulse scale.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "clicking it should still open the same title/description modal",
+      "action": "Click a visible marker after hovering it.",
+      "expected": "The modal becomes visible and its title and description match the clicked marker's CSV row. (Tolerance: exact text match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keep the globe auto-rotating, keep drag-to-rotate working",
+      "action": "Observe the globe for a few seconds, then drag on the globe surface.",
+      "expected": "The globe's rotation.y changes over time, and dragging rotates the view without stopping the marker pulse animation.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "The markers should stay attached to the globe as it turns, and the pulse should keep running smoothly after a new CSV is loaded.",
+      "action": "Upload a replacement CSV with at least two rows, then observe the new markers while the globe rotates.",
+      "expected": "New markers are attached to the globe and their scales continue to pulse over time after the CSV reload.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

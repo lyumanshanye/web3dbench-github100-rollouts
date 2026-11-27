@@ -1,0 +1,17 @@
+{
+  "id": "f00b4dae-c8b5-5440-97ac-6a439935ae50",
+  "sample_id": "editing-987fa7318b8a",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Deterministic seeded diamond-square island with a heightmap stats API",
+  "status": "网页生成完成",
+  "preview_url": "editing-987fa7318b8a/site/shader/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "johnhckuo/Island_Generator",
+  "seed_id": null,
+  "source_url": "https://github.com/johnhckuo/Island_Generator/tree/73aab094244d4ef5f4717f3766c3da4846a0c5be",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

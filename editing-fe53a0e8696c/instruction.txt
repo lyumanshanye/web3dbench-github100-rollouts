@@ -1,0 +1,17 @@
+You are extending the existing Vue 2 + three.js panorama viewer in `src/view/Main.vue`. The current view renders a single equirectangular panorama on a `THREE.SphereGeometry(130, 256, 256)` with `side: THREE.DoubleSide`, an `OrbitControls` camera at `(0, 0, 10)`, and a keyframe auto-rotate animation. Keep all of that working. Your job is to add a data-driven hotspot layer.
+
+1. Hotspot registry. Add an inline JSON array of four hotspots, each with `id`, `label`, `azimuth` (degrees), `elevation` (degrees), and `target`:
+   - `{"id":"h1","label":"闪现","azimuth":0,"elevation":0,"target":"enter"}`
+   - `{"id":"h2","label":"返回","azimuth":90,"elevation":0,"target":"backtrack"}`
+   - `{"id":"h3","label":"内景","azimuth":180,"elevation":0,"target":"enter"}`
+   - `{"id":"h4","label":"出口","azimuth":270,"elevation":0,"target":"backtrack"}`
+
+2. Position formula. For sphere radius `R = 130`, compute each hotspot's world position as `x = R·cos(elevation)·sin(azimuth)`, `y = R·sin(elevation)`, `z = R·cos(elevation)·cos(azimuth)`, with angles in degrees.
+
+3. Geometry. Create one `THREE.PlaneGeometry(16, 10)` mesh per hotspot, set `mesh.name` to the hotspot `id`, place it at the computed position, give it a `side: THREE.DoubleSide` material, and add it to the scene. Do not include the panorama sphere in the hotspot set.
+
+4. State logging. Expose `window.log_hotspots()` returning an array of `{id, position:[x,y,z]}` for all four hotspots, in registry order.
+
+5. Picking. Expose `window.pick_at(ndcX, ndcY)` that builds a `THREE.Raycaster` from the current camera through the given normalized device coordinates, intersects only the hotspot planes, and returns the `id` of the nearest hit, or `null` if nothing is hit.
+
+6. Preserve behavior. Keep the sphere radius 130, the `DoubleSide` sphere material, the `OrbitControls` setup, and the auto-rotate `AnimationMixer` clip running; do not regress the existing double-click scene-switch interaction.

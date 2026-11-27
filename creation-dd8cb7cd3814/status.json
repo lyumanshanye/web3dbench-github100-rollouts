@@ -1,0 +1,17 @@
+{
+  "id": "d3f31379-b3a1-544c-b06c-b42fb9cba2a7",
+  "sample_id": "creation-dd8cb7cd3814",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "VR Stats Board",
+  "status": "网页生成完成",
+  "preview_url": "creation-dd8cb7cd3814/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "chenzlabs/stats-in-vr",
+  "seed_id": null,
+  "source_url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

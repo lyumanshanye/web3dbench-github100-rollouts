@@ -1,0 +1,115 @@
+{
+  "version": "3.0",
+  "task": "creation-530e7d9a8e89",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly 240 tracers as one THREE.InstancedMesh of SphereGeometry(0.03, 8, 6).",
+      "action": "Inspect the live scene graph and read the instanced mesh's count, geometry parameters, and instance 0 matrix at t = 0.",
+      "expected": "Exactly one InstancedMesh with count 240 using SphereGeometry(0.03, 8, 6); instance 0's translation is (2.6, 0.5, 0). (Tolerance: 1e-6 on each coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add a perspective camera with fov 50 at (0, 6, 12) looking at (0, 1.5, 0)",
+      "action": "Read the active camera's fov, world position, and view direction from the live scene.",
+      "expected": "fov = 50, position = (0, 6, 12), and the view direction points at (0, 1.5, 0). (Tolerance: 1e-3 on position and target)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Playback starts paused at t = 0. While playing, each animation frame advances exactly one step. A timeline slider (range 0 to 6, step 1/60 s) snaps to the nearest fixed-step grid, sets t = round(sliderValue/dt)·dt, and re-simulates from t = 0 with floor(t/dt) fixed steps, so every t is reproducible.",
+      "action": "Call window.log_state() at t = 0, scrub to t = 2.0 and log, scrub back to 0 and log, then scrub to 2.0 again and log.",
+      "expected": "The initial log reports t = 0.000 with playing = false; the two t = 2.0 logs have identical particle coordinates and speeds; the t = 0 logs match the seeded ring positions; and the t = 2.0 state differs from the t = 0 state. (Tolerance: 1e-6 between repeated runs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "speed = |v| at that tracer's position and the current t, rounded to 4 decimals",
+      "action": "At t = 0, read the five logged particles and recompute |v| for each from the stated vortex formula using the logged position and the interpolated s1, s2, L.",
+      "expected": "Tracer 0 at (2.6, 0.5, 0) reports speed 0.3149, and every other logged speed matches the recomputed |v|. (Tolerance: 1e-3 absolute)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "linearly interpolated in t and clamped outside the range",
+      "action": "Scrub to t = 1.0 and t = 5.0 and read the field object from window.log_state().",
+      "expected": "At t = 1.0 the field is s1 = 1.3, s2 = -0.9, L = 0.2; at t = 5.0 it is s1 = 0.8, s2 = -0.6, L = 0.55. (Tolerance: 1e-3 absolute)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "After each step, clamp every tracer position into the domain box.",
+      "action": "Play or scrub to t = 6 and read all 240 instance translations from the live scene.",
+      "expected": "Every tracer satisfies -4 ≤ x ≤ 4, 0 ≤ y ≤ 3, and -4 ≤ z ≤ 4. (Tolerance: 1e-6 on the box bounds)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "reaching t = 6 stops playback and holds the final state",
+      "action": "Press Play, wait until the timeline reaches its end, then sample window.log_state() twice several frames apart.",
+      "expected": "The first sample reports t = 6.000 with playing = false, and the second sample reports identical particle coordinates. (Tolerance: exact on t and playing; 1e-6 on coordinates)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_state",
+      "signature": "window.log_state(): {t: number, playing: boolean, count: number, field: {s1: number, s2: number, L: number}, particles: Array<{i: number, x: number, y: number, z: number, speed: number}>}",
+      "description": "Returns the current playback time, play/pause flag, tracer count, interpolated field parameters, and the first five tracers with positions and speeds, all rounded as specified in requirement 6.",
+      "returns": "A plain object with t (3 decimals), playing, count = 240, field {s1, s2, L} (4 decimals), and particles (5 entries, coordinates and speed at 4 decimals)."
+    }
+  ]
+}

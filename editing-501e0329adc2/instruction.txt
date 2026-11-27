@@ -1,0 +1,22 @@
+The demo displaces its terrain entirely in the vertex shader, so nothing on the CPU knows how high the surface is at a given point. Add a small, deterministic probe layer on top of the existing scene. Do not modify the GLSL shaders, the terrain geometry, the uniforms, the post-processing chain, the camera presets, or the Guify panel.
+
+**1. Analytic height field.** Add `window.terrainHeightAt(x, z)`, a pure function returning a Number: the elevation in world units at world-space horizontal position `(x, z)`. The terrain mesh is `PlaneGeometry(1, 1, 1000, 1000)` scaled by 10, so the surface spans `x, z ∈ [-5, 5]`; clamp both arguments into that range before evaluating. Use exactly:
+
+```
+valley  = 0.5 + 0.5 * Math.cos(z * 1.5 + Math.PI)
+general = 0.2 * Math.sin(x * 0.2 * Math.PI) * Math.cos(z * 0.2 * Math.PI)
+details = 0.2 * Math.sin(x * 2.012 * Math.PI) * Math.cos(z * 2.012 * Math.PI)
+h = 2 * (0.4 * valley + general + details)
+```
+
+The constants are the current terrain uniform values reused as a fixed analytic model; the shaders stay untouched. The function must not read the scene and must return identical results for identical inputs.
+
+**2. Programmatic probe.** Add `window.probeAt(x, z)`. It evaluates `terrainHeightAt(x, z)`, moves the probe marker and stem (below) to that point, and returns the same object as `log_stat()`.
+
+**3. Pointer probe.** On `pointerdown` on `canvas.webgl`, raycast only against `terrain.mesh`; the full-screen overlay plane must not intercept the ray. On a hit, take the hit point's world `x` and `z` and call `probeAt(x, z)`. On a miss, do nothing.
+
+**4. Marker and stem.** Maintain exactly one `THREE.Mesh` named `probe-marker` (`SphereGeometry(0.08, 16, 12)`, `MeshBasicMaterial` color `0x00ffff`) and exactly one `THREE.Line` named `probe-stem` running from `(x, 0, z)` to `(x, h, z)`. The marker's world position must be exactly `(x, h, z)`. Repeated probes move the existing objects; they never accumulate. Neither object exists before the first probe.
+
+**5. State log.** Add `window.log_stat()` returning a plain object `{ hasProbe, x, z, height, band }`. `band` is the contour-texture row for the probed height: `band = Math.floor((((h * 10 + 0.585) % 1) + 1) % 1 * 128)`, using `uTextureFrequency` 10, `uTextureOffset` 0.585 and the 1×128 contour texture. Before any probe, return `{ hasProbe: false, x: 0, z: 0, height: 0, band: 0 }`.
+
+**6. Scene access.** Expose the live scene as `window.scene`.

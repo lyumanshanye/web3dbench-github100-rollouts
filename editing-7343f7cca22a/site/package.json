@@ -1,0 +1,40 @@
+{
+  "name": "three-iges-loader",
+  "version": "1.2.2",
+  "description": "three.js IGES loader",
+  "main": "src/IGESLoader.js",
+  "scripts": {
+    "release": "changeset publish",
+    "test": "jest",
+    "test-verbose": "jest --verbose true --silent false",
+    "start": "node server.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alex-marinov/three-iges-loader.git"
+  },
+  "keywords": [
+    "three.js",
+    "threejs",
+    "three",
+    "iges",
+    "loader",
+    "importer"
+  ],
+  "author": "Alex Marinov",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/alex-marinov/three-iges-loader/issues"
+  },
+  "homepage": "https://github.com/alex-marinov/three-iges-loader#readme",
+  "dependencies": {
+    "three": "^0.158.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.3",
+    "@babel/preset-env": "^7.23.3",
+    "@changesets/cli": "^2.27.9",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0"
+  }
+}

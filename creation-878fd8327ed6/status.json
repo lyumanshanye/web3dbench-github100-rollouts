@@ -1,0 +1,15 @@
+{
+  "id": "e451eb2c-4ac9-515d-8bb7-045ae08486fc",
+  "sample_id": "creation-878fd8327ed6",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Frost Refraction Bench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "takuma-hmng8/frozen",
+  "seed_id": null,
+  "source_url": "https://github.com/takuma-hmng8/frozen/tree/15a98a5104951a0bd734eb23ab21b7f79741ab09"
+}

@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "editing-25c7e7224306",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "On load, before any click, `window.getPickState()` should report `objectCount` 3, `selectedId` null, and camera at `(0, 0, 50)` (distance 50 from the origin); the three spheres should have stable ids `sphere-a`, `sphere-b`, and `sphere-c`, stored on each mesh as `mesh.userData.id`, and the original sphere should be `sphere-a`.",
+      "action": "Load the app, wait for the first rendered frame, and inspect the live scene graph or call window.getPickState().",
+      "expected": "objectCount is 3, selectedId is null, camera is at (0, 0, 50) with distance 50 from the origin, and the scene contains three distinct sphere meshes whose mesh.userData.id values are sphere-a, sphere-b, and sphere-c. (Tolerance: exact count, id strings, and initial camera values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "When I click a sphere, it should become the selected one, get a clear highlight",
+      "action": "Dispatch a click/pointer event at the projected screen position of sphere-b, then call window.getPickState() and compare the selected sphere's material and any outline state against the unselected spheres.",
+      "expected": "selectedId equals 'sphere-b' and the selected sphere has a visibly different highlight material or outline state from the unselected spheres. (Tolerance: exact id match; highlight is qualitative)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "the camera distance to the clicked sphere should end up smaller than it was before the click",
+      "action": "Record the camera distance to sphere-b before clicking, click sphere-b, sample the camera immediately and again after the easing settles, then read the live camera and window.getPickState().",
+      "expected": "The camera distance to sphere-b decreases over the transition and settles at a closer view than the pre-click distance, with the camera forward direction pointing at sphere-b. (Tolerance: qualitative; distance decreases and settles closer than pre-click)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking empty space should clear the selection and ease the camera back to the original wide view.",
+      "action": "Click a canvas point that is not covered by any sphere, wait for the easing to settle, then call window.getPickState() and inspect the live camera.",
+      "expected": "selectedId is null and the camera returns to the original wide view. (Tolerance: qualitative; selectedId null and camera returns to wide view)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "keep the existing orbit controls and the current animation loop working",
+      "action": "Drag on the canvas to orbit and observe sphere-a over several frames.",
+      "expected": "Orbit controls still change the camera orientation, and sphere-a continues rotating in the animation loop.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getPickState",
+      "signature": "window.getPickState()",
+      "description": "Returns the current picking state as { selectedId, camera: { x, y, z }, objectCount }, with selectedId null when nothing is selected.",
+      "returns": "{ selectedId: string|null, camera: { x: number, y: number, z: number }, objectCount: number }"
+    }
+  ]
+}

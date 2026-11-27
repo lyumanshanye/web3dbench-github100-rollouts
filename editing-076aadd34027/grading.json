@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 61.2,
+  "browser_calls": 77,
+  "end_to_end_Q_vlm": 61.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+        "evidence/page-2026-11-27T19-10-47-986Z.jpeg",
+        "evidence/page-2026-11-27T19-11-04-227Z.jpeg"
+      ],
+      "reason": "Core bundled interactions work, but the explicitly required replacement-CSV flow is substantially broken: uploaded markers disappear and are not attached to the globe.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-09-14-563Z.jpeg",
+        "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+        "evidence/page-2026-11-27T19-11-04-227Z.jpeg"
+      ],
+      "reason": "Pulse, hover, modal, rotation, and drag work, but the required upload/repeat/recovery flow fails consistently by removing visible markers.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-10-16-199Z.jpeg",
+        "evidence/page-2026-11-27T19-10-27-380Z.jpeg",
+        "evidence/page-2026-11-27T19-10-47-986Z.jpeg"
+      ],
+      "reason": "The globe's geometry, surface mapping, occlusion, rotation, and marker attachment are coherent across multiple views, but replacement markers have invalid spatial positions and vanish.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-10-47-986Z.jpeg",
+        "evidence/page-2026-11-27T19-11-04-227Z.jpeg",
+        "evidence/page-2026-11-27T19-11-30-163Z.jpeg",
+        "evidence/page-2026-11-27T19-11-55-657Z.jpeg"
+      ],
+      "reason": "Desktop and reload are stable with all necessary resources loaded, but repeated CSV uploads consistently yield invisible NaN-positioned markers and the narrow layout has a major clipping problem.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-09-59-308Z.jpeg",
+        "evidence/page-2026-11-27T19-11-30-163Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography in the modal, Earth texture, glow, and marker/tooltip hierarchy are coherent. Mobile framing is a major local layout defect but not a general loss of visual style.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

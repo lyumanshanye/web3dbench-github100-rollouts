@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "creation-da2b9cbeabcd",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "When I click one of the shapes, I want the camera to fly in smoothly and frame that piece up close",
+      "action": "Raycast from the screen center of the third pedestal's top shape, click it, and sample the camera position over several consecutive frames.",
+      "expected": "window.peekState().selectedId equals 3, the camera is closer to pedestal 3 than to any other pedestal, and the camera position changes gradually across multiple frames rather than jumping in a single frame.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "clicking on empty background should fly me back to the starting overview",
+      "action": "After focusing on a pedestal, click an empty background pixel away from all shapes.",
+      "expected": "window.peekState().selectedId is null and the camera position is approximately the initial overview position.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Put five simple procedural pedestals in a row along the X axis, each with a different colored shape on top",
+      "action": "Inspect the scene graph for pedestal groups and their top shapes.",
+      "expected": "Five distinct pedestal meshes exist in a row along X, each with a different colored top shape.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Hovering over a shape should give it a clear highlight so I know it's clickable",
+      "action": "Move the pointer over a shape without clicking.",
+      "expected": "The hovered shape's material or outline visibly changes to indicate it is clickable.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "let me orbit around the whole thing by dragging with the mouse",
+      "action": "Drag the mouse across the canvas from the center toward one side and compare camera positions before and after the drag.",
+      "expected": "The camera position changes in response to the drag and the view continues to orbit around the gallery.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "peekState",
+      "signature": "window.peekState()",
+      "description": "Returns the current selection id and camera position for deterministic inspection.",
+      "returns": "Object: { selectedId: number|null, camera: [number, number, number] }"
+    }
+  ]
+}

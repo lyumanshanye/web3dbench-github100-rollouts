@@ -1,0 +1,116 @@
+{
+  "version": "3.0",
+  "task": "creation-214115343723",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Generate exactly 600 point-cloud points with a 32-bit LCG seeded at 20240517: state = (1664525 * state + 1013904223) mod 2^32; for each point draw three successive states and map them to x = -4 + 8 * (state / 2^32), y = 0 + 3 * (state / 2^32), z = -4 + 8 * (state / 2^32). The first generated point must be approximately (-0.01954, 1.13795, -2.03306). Render the points as THREE.Points with size 0.08 and vertex colors that map y/3 from blue (0,0,1) to red (1,0,0).",
+      "action": "Find the THREE.Points object, read its position attribute count, first point, min/max x, y, z, material size, and vertex color attribute; compare the first point to the seeded LCG result.",
+      "expected": "Count is exactly 600; first point is approximately (-0.01954, 1.13795, -2.03306); all points lie within x in [-4,4], y in [0,3], z in [-4,4]; material size is 0.08; vertex colors map y/3 from blue to red. (Tolerance: count exact; first point +/-0.0001 m; bounds +/-0.001 m; size +/-0.001; color endpoints exact (0,0,1) and (1,0,0))",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add five pickable survey markers as spheres of radius 0.12 at M1 (-3,0.5,-3), M2 (3,0.5,-3), M3 (3,0.5,3), M4 (-3,0.5,3), and M5 (0,2.5,0); set userData.markerId to the marker id and color them cyan.",
+      "action": "Find meshes with userData.markerId M1-M5 and read their sphere geometry radius, world positions, and material color.",
+      "expected": "All five markers exist with radius 0.12 at the listed positions and cyan color. (Tolerance: position +/-0.001 m; radius +/-0.001 m; color exact #00ffff)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (7,6,9), and OrbitControls target (0,1.5,0). Enable damping. The camera must look at the target initially.",
+      "action": "Read camera.fov, camera.near, camera.far, camera.position, controls.target, and the camera's initial forward direction immediately after load.",
+      "expected": "fov is 50, near is 0.1, far is 100, camera position is (7,6,9), target is (0,1.5,0), and the camera forward direction points from (7,6,9) toward (0,1.5,0). (Tolerance: fov +/-0.01 deg; near/far +/-0.001; position/target +/-0.01 m; direction dot product >= 0.999)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose a top-level `window.pickAtNDC(x, y)` function where x and y are normalized device coordinates in [-1,1].",
+      "action": "Project M3 world position (3,0.5,3) to NDC with the current camera, call window.pickAtNDC(ndc.x, ndc.y), then inspect M3 and the status text.",
+      "expected": "Returns 'M3'; M3 scale is 1.5 and color is yellow; status text contains 'Selected: M3 at (3.00, 0.50, 3.00)'. (Tolerance: NDC +/-0.01; scale +/-0.01; color exact #ffff00)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "on pointerdown, raycast only against the five markers. If a marker is hit, set it as selected, scale it to 1.5, color it yellow, and set the status text to `Selected: <id> at (<x>, <y>, <z>)` with coordinates fixed to two decimals. Clicking empty space clears the selection, restores every marker to scale 1.0 and cyan, and sets the status text to `Selected: none`.",
+      "action": "Dispatch a pointerdown event at the screen position of M1, inspect M1 and status, then dispatch a pointerdown event on empty space and inspect all markers and status.",
+      "expected": "Pointerdown on M1 selects M1 with scale 1.5 and yellow color and status 'Selected: M1 at (-3.00, 0.50, -3.00)'; pointerdown on empty space clears the selection, returns every marker to scale 1.0 and cyan, and sets status to 'Selected: none'. (Tolerance: scale +/-0.01; color exact #ffff00 and #00ffff; status exact text)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "On click, compute the point cloud bounding box, set controls.target to its center, and place the camera along the current view direction at distance = (R / sin(fov/2)) * 1.1, where R is the point cloud geometry.boundingSphere.radius after calling geometry.computeBoundingSphere() and fov is the vertical field of view in radians. The new camera position must equal target + normalize(previousCameraPosition - target) * distance. Keep the camera looking at the target.",
+      "action": "Record the camera position and controls.target before clicking Fit Cloud, click the button, then read controls.target, camera position, and the point cloud geometry.boundingSphere.radius after computeBoundingSphere().",
+      "expected": "controls.target equals the point-cloud bounding-box center within 0.01 m; R equals geometry.boundingSphere.radius; camera distance from target equals (R / sin(fov/2)) * 1.1 within 0.05 m; camera position equals target + normalize(previousCameraPosition - target) * distance within 0.01 m. (Tolerance: target +/-0.01 m; distance +/-0.05 m; direction position +/-0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "add a ground plane at y=0 and a 10 m x 10 m grid.",
+      "action": "Find the ground plane and grid helper in the scene and read their dimensions and y positions.",
+      "expected": "A ground plane exists at y=0 and a 10 m x 10 m grid exists at y=0. (Tolerance: plane y +/-0.001 m; grid size +/-0.001 m)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "pickAtNDC",
+      "signature": "window.pickAtNDC(x, y)",
+      "description": "Performs the same marker raycast as pointerdown using normalized device coordinates x and y in [-1,1], updates selection/highlight/status, and returns the selected marker id or null.",
+      "returns": "string|null"
+    }
+  ]
+}

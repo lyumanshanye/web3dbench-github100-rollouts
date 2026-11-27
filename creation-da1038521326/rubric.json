@@ -1,0 +1,121 @@
+{
+  "version": "3.0",
+  "task": "creation-da1038521326",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a ground plane mesh named `ground` that is 10 m × 10 m, lies at y = 0, and covers x, z ∈ [-5, 5].",
+      "action": "Inspect the scene graph after load and read the ground mesh geometry and transform.",
+      "expected": "A mesh named 'ground' with a 10 × 10 plane rotated to lie in the XZ plane at y = 0, plus a GridHelper with 1 m spacing. (Tolerance: ±0.001 m on dimensions and y)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "snap x and z to the nearest 0.25 m and add the active asset at (x, 0, z)",
+      "action": "Project world point (1.10, 0, -0.60) to screen with the initial camera, dispatch pointerdown there with 'turkey' active, then read the new placement.",
+      "expected": "A placement with assetId 'turkey' at x = 1.00, z = -0.50, y = 0, id = 1. An unsnapped implementation that stores the raw hit (x = 1.10, z = -0.60) must fail. (Tolerance: ±0.02 m on x and z; ±0.01 m on y)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If the point is outside the bounds or 8 assets already exist, place nothing",
+      "action": "With fewer than 8 placements, project world point (4.80, 0, 0) to screen and dispatch pointerdown; then place assets until 8 exist and dispatch pointerdown at the projected (0, 0, 0).",
+      "expected": "The first click adds no placement and the status line reads 'out of bounds'; the ninth click adds no placement and the status line reads 'limit reached'; the placement count is 8. (Tolerance: exact string match for status; exact count)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "clicking empty ground clears the selection. Selecting an existing asset must never create a new placement.",
+      "action": "Place one asset at a snapped in-bounds point, click its projected center, then click a projected empty ground point away from every asset.",
+      "expected": "After the first click selectedId equals that placement's id, the placements array length is unchanged, and the main box emissive is 0x333333; after the second click selectedId is null and the placement count is still 1. (Tolerance: exact id; exact emissive hex; exact count)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "A “Device” button sets the camera to position (0, 1.6, 3.0), lookAt (0, 0.8, 0), fov 60, and disables OrbitControls; an “Orbit” button restores the initial pose and re-enables controls.",
+      "action": "Click the 'Device' button and read camera.position, camera.fov, controls.enabled, and the camera look direction; then click the 'Orbit' button and read the same values again.",
+      "expected": "After Device: camera.position = (0, 1.6, 3.0), fov = 60, controls.enabled = false, looking at (0, 0.8, 0). After Orbit: camera.position = (0, 2.2, 4.5), fov = 55, controls.enabled = true, looking at (0, 0.6, 0). (Tolerance: ±0.01 on position and fov; look direction within 0.5°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "A “Frame All” button sets the camera to look at the center of the placements' bounding box from 2× its radius away along the (0.6, 0.5, 1) direction",
+      "action": "Place two assets at known snapped points, click 'Frame All', and read camera.position and the camera look direction; then call window.reset_scene() and click 'Frame All' again.",
+      "expected": "The camera looks at the center of the placements' bounding box and sits 2× the bounding-box radius away along the normalized (0.6, 0.5, 1) direction; with no placements the camera returns to position (0, 2.2, 4.5) looking at (0, 0.6, 0). (Tolerance: ±0.05 m on camera position; look direction within 1°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "Expose `window.log_state()` returning a JSON string",
+      "action": "Place two assets, call window.log_state(), JSON.parse the returned string, then call window.reset_scene() and call log_state() again.",
+      "expected": "The first string parses as JSON with double-quoted keys, placements in id order with x/z rounded to 2 decimals; after reset placements is empty, selectedId is null, and mode is 'Orbit'. (Tolerance: exact JSON structure; numeric values exact to 2 decimals)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_state",
+      "signature": "window.log_state()",
+      "description": "Returns a JSON string with mode, selectedId, and placements in id order.",
+      "returns": "string"
+    },
+    {
+      "name": "reset_scene",
+      "signature": "window.reset_scene()",
+      "description": "Removes all placements, clears selection, and restores the initial Orbit camera pose.",
+      "returns": "void"
+    }
+  ]
+}

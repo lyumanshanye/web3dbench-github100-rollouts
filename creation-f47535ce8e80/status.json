@@ -1,0 +1,17 @@
+{
+  "id": "83daa525-04b0-578e-8444-8364fd984bb9",
+  "sample_id": "creation-f47535ce8e80",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "TF Frame Replay",
+  "status": "网页生成完成",
+  "preview_url": "creation-f47535ce8e80/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "rapyuta-robotics/amphion",
+  "seed_id": null,
+  "source_url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Path Replay Studio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23243b2e%27/%3E%3Cpath d=%27M8 24V8h16%27 fill=%27none%27 stroke=%27%23f4c542%27 stroke-width=%273%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-db3445b1749d/site/assets/index-CkZtpZk8.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-db3445b1749d/site/assets/index-BayzskX0.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="stage" aria-label="Grid Path Replay Studio viewport"></canvas>
+      <header class="title-card">
+        <p class="eyebrow">GRID PATH REPLAY STUDIO</p>
+        <h1>Three deterministic routes.</h1>
+        <p class="subtitle">Select an agent to trace its authored path.</p>
+      </header>
+      <aside class="status-card" aria-live="polite">
+        <div class="status-heading">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-label">READY</span>
+          <span class="timecode" id="timecode">00.00 s</span>
+        </div>
+        <div class="agent-list" id="agent-list"></div>
+      </aside>
+      <section class="controls" aria-label="Playback controls">
+        <button id="play-button" class="play-button" type="button" aria-label="Play">
+          <span class="play-icon" aria-hidden="true"></span>
+          <span id="play-label">Play</span>
+        </button>
+        <div class="timeline-group">
+          <div class="timeline-labels">
+            <label for="time-slider">Timeline</label>
+            <output id="slider-value">0.00 s</output>
+          </div>
+          <input id="time-slider" type="range" min="0" max="3" step="0.01" value="0" />
+          <div class="timeline-ticks" aria-hidden="true">
+            <span>0.0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>2.5</span><span>3.0</span>
+          </div>
+        </div>
+        <button id="reset-button" class="reset-button" type="button">Reset</button>
+      </section>
+      <div class="compass" aria-hidden="true"><span class="north">N</span></div>
+    </main>
+  </body>
+</html>

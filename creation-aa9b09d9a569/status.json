@@ -1,0 +1,17 @@
+{
+  "id": "8210606a-4e45-5452-86e7-6e799aa89240",
+  "sample_id": "creation-aa9b09d9a569",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Hotspot Orbit Replay",
+  "status": "网页生成完成",
+  "preview_url": "creation-aa9b09d9a569/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "pinelix74/globe_hotspot",
+  "seed_id": null,
+  "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

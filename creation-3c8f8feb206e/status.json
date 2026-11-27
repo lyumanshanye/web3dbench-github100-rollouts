@@ -1,0 +1,15 @@
+{
+  "id": "0278e0b2-61d1-5eb0-82eb-be3c20b54146",
+  "sample_id": "creation-3c8f8feb206e",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Pillar Focus Gallery",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
+  "seed_id": null,
+  "source_url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
+}

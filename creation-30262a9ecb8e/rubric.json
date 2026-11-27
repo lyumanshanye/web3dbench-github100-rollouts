@@ -1,0 +1,116 @@
+{
+  "version": "3.0",
+  "task": "creation-30262a9ecb8e",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Each lot has one box building with a 20 m × 20 m footprint centered on the lot",
+      "action": "Load the app with the default seed and inspect the scene graph for building meshes.",
+      "expected": "Exactly 144 building meshes exist; each has a 20 m × 20 m footprint (±0.01 m), base at y=0, and height within its zone range (residential 12–24, commercial 24–60, industrial 8–16). (Tolerance: count exact; dimensions ±0.01 m; ranges inclusive)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "lot (row r, col c) is centered at x = -176 + 32c and z = -176 + 32r",
+      "action": "Inspect lot centers and building centers for (0,0), (0,11), (11,0), and (11,11).",
+      "expected": "Lot centers are (-176,-176), (176,-176), (-176,176), and (176,176) for (0,0), (0,11), (11,0), (11,11); each building's x/z center matches its lot center. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Expose window.log_city_state() returning { seed, selectedLot, buildings: [{ lot, zone, height }] } for all 144 lots",
+      "action": "Call window.log_city_state() immediately after load.",
+      "expected": "Returns an object with seed 1337, selectedLot null, and 144 building entries; each entry has lot 0–143, a valid zone, and a height within that zone's range rounded to 3 decimals. (Tolerance: count exact; height ±0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a building selects it, highlights it with a distinct material or outline",
+      "action": "Project the center of the building at lot (0,0) to screen coordinates, click it, then inspect selection state and materials.",
+      "expected": "selectedLot is 0; HUD shows lot 0, its zone, and height to one decimal; selected building has a visibly different material or outline from unselected buildings. (Tolerance: selection exact; HUD height ±0.1 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Recompute only that building’s height from its stored r and the new zone; all other buildings must remain unchanged.",
+      "action": "Select lot 0, record all 144 heights, press Z, then compare all heights and the selected lot's zone.",
+      "expected": "Lot 0's zone advances to the next zone in the cycle and its height falls in the new zone's range; the other 143 heights are unchanged. (Tolerance: other heights exact; new height within range)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Regenerating with the same seed must reproduce identical zone assignments and heights.",
+      "action": "Log state, click Regenerate with the same seed, and log state again.",
+      "expected": "The two logged states are identical: same seed, same zone for every lot, and same height for every lot after rounding. (Tolerance: exact equality after 3-decimal rounding)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "initially at (420, 320, 420) looking at the origin",
+      "action": "Inspect the perspective camera and OrbitControls target after load.",
+      "expected": "Camera position is (420, 320, 420) and its orbit target is the origin. (Tolerance: ±0.5 m)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_city_state",
+      "signature": "window.log_city_state()",
+      "description": "Returns the current seed, selected lot, and all 144 building records for deterministic state inspection.",
+      "returns": "Object"
+    }
+  ]
+}

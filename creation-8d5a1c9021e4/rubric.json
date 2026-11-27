@@ -1,0 +1,134 @@
+{
+  "version": "3.0",
+  "task": "creation-8d5a1c9021e4",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The scene is a cylindrical gallery wall of radius 8 m and height 6 m, centered on the Y axis with its base at y=0.",
+      "action": "Inspect the scene graph for the gallery wall and floor meshes.",
+      "expected": "Cylinder geometry has radius 8, height 6, radialSegments 64, openEnded true, and BackSide material, with the cylinder mesh positioned at y=3 so its base sits at y=0; floor disc has radius 8 at y=0. (Tolerance: ±0.01 m; radialSegments exactly 64)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "H1: yaw 0°, y=1.6, color 0xff5533, target \"Atrium\"",
+      "action": "Inspect the four hotspot disc meshes and their world positions, radii, and material colors.",
+      "expected": "H1 at (0,1.6,-7.95), H2 at (7.95,2.2,0), H3 at (0,1.2,7.95), H4 at (-7.95,2.8,0); each disc radius 0.45; colors match fixture. (Tolerance: ±0.01 m; colors exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Initial view is yaw 0°, pitch 0°, FOV 75°.",
+      "action": "Call window.getView() immediately after load.",
+      "expected": "getView() returns {yaw:0,pitch:0,fov:75}. (Tolerance: ±0.1°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`window.pickAt(ndcX, ndcY)` raycasts at the given NDC coordinates and returns the hovered hotspot id or `null`.",
+      "action": "Call setView(0,0,75) then pickAt(0,0); call setView(180,0,75) then pickAt(0,0); call pickAt(0.9,0.9).",
+      "expected": "pickAt returns \"H1\", then \"H3\", then null. (Tolerance: exact id strings)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "On click while a hotspot is hovered, make it active, set the camera yaw to that hotspot’s yaw, pitch to 0°, and FOV to 60°, and update a visible status line with id `status` to `Active: <id> — <target>`.",
+      "action": "Call setView(0,0,75), pickAt(0,0), dispatch a click at canvas center, then read getView(), getHotspotState(), and #status.textContent.",
+      "expected": "getView() is {yaw:0,pitch:0,fov:60}; activeId is \"H1\"; status text is \"Active: H1 — Atrium\". (Tolerance: exact text; ±0.1°)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Wheel zoom: each wheel event changes FOV by −sign(deltaY) × 5°, clamped to [45, 90].",
+      "action": "Call setView(0,0,75); dispatch wheel with deltaY=-100; dispatch wheel with deltaY=100; call setView(0,0,48); dispatch wheel with deltaY=-100; call setView(0,0,88); dispatch wheel with deltaY=-100.",
+      "expected": "FOV sequence is 80, 75, 53, 90. (Tolerance: ±0.1°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T07",
+      "requirement": "`window.setView(yaw, pitch, fov)` clamps pitch and FOV, wraps yaw into [0, 360), applies the view, and returns the applied `{yaw, pitch, fov}`.",
+      "action": "Call setView(370,45,30) and setView(-10,-45,100).",
+      "expected": "First returns {yaw:10,pitch:30,fov:45}; second returns {yaw:350,pitch:-30,fov:90}. (Tolerance: ±0.1°)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setView",
+      "signature": "window.setView(yaw, pitch, fov)",
+      "description": "Clamps pitch and FOV, wraps yaw into [0,360), applies the camera view, and returns the applied {yaw, pitch, fov}.",
+      "returns": "{yaw: number, pitch: number, fov: number}"
+    },
+    {
+      "name": "getView",
+      "signature": "window.getView()",
+      "description": "Returns the current camera view as {yaw, pitch, fov}.",
+      "returns": "{yaw: number, pitch: number, fov: number}"
+    },
+    {
+      "name": "pickAt",
+      "signature": "window.pickAt(ndcX, ndcY)",
+      "description": "Raycasts at the given normalized device coordinates and returns the hovered hotspot id or null.",
+      "returns": "string | null"
+    },
+    {
+      "name": "getHotspotState",
+      "signature": "window.getHotspotState()",
+      "description": "Returns {activeId, hoveredId, hotspots} with hotspots in H1-H4 order.",
+      "returns": "{activeId: string|null, hoveredId: string|null, hotspots: Array<{id: string, yaw: number, y: number, target: string}>}"
+    }
+  ]
+}

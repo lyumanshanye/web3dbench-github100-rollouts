@@ -1,0 +1,13 @@
+Build a self-contained Three.js browser app called “Weapon Inspection Bay” for inspecting three procedural weapons on a display rack. Use a clean starter with Three.js available locally; do not fetch models, textures, fonts, or other remote assets. The world is Y-up and uses meters, with the floor at y = 0. The app must run from a single HTML page plus a module script and must render continuously.
+
+1. Scene and weapons: Create three weapon groups at x = -2, 0, and 2, all resting on the floor. Each group contains three named child meshes: `blade`, `guard`, and `grip`. Use simple procedural geometry (boxes, cylinders, or cones) and give each weapon a distinct material color. Name the groups `weapon-1`, `weapon-2`, and `weapon-3` from left to right. Space the weapons so that, from the initial camera, the center weapon's `blade` is not occluded by the other two weapons.
+
+2. Camera: Use a PerspectiveCamera with fov 50, initial position (0, 2.2, 6), and lookAt target (0, 1, 0). Measure pitch as elevation above the horizontal plane through the target: the initial camera-target offset is (0, 1.2, 6), so the orbit radius is 6.1188 m and the initial pitch is 0.1974 rad, with initial yaw 0. Implement drag-to-orbit around that target while keeping the camera at a constant distance from the target equal to the initial distance. Horizontal drag changes yaw; vertical drag changes pitch. Clamp pitch to [-0.2, 1.2] radians. Do not use OrbitControls; implement the orbit math directly.
+
+3. Picking: On a click that is not a drag, raycast from the pointer through the camera against only the `blade`, `guard`, and `grip` meshes. Treat pointer movement of more than 5 CSS pixels between pointerdown and pointerup as a drag. Select the nearest hit. Highlight the selected mesh with an emissive color and show a DOM label with the selected weapon name and part name. Clicking empty space clears the selection and hides the label. A drag must not select anything.
+
+4. Projection label: Position the DOM label at the selected mesh's world position projected to screen coordinates, updated every frame. The label's center must stay within 2 CSS pixels of that projected point.
+
+5. Reset and state: Add a button with id `reset-view` that restores the initial camera position, target, yaw, and pitch, and clears the selection. Expose `window.getInspectionState()` returning a JSON object with `selectedWeapon`, `selectedPart`, `cameraPosition` as [x,y,z], `target` as [x,y,z], `yaw`, and `pitch`. Use `null` for no selection.
+
+Keep the scene responsive to window resize and use basic lighting so the weapons are visible.

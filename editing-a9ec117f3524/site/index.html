@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>three.js - depth camera</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<style>
+			body {
+				font-family: Monospace;
+				background-color: #000000;
+				margin: 0px;
+				overflow: hidden;
+			}
+
+			#videoSelect {
+				color: #ffffff;
+
+				font-family: Monospace;
+				font-size: 13px;
+				text-align: center;
+				font-weight: bold;
+
+				position: absolute;
+				top: 0px; width: 100%;
+				padding: 5px;
+			}
+
+			video {
+				position: absolute;
+				bottom: 0px; left: 0px;
+				width: 20%;
+				height: 20%;
+			}
+
+			a {
+
+				color: #0040ff;
+
+			}
+
+			#depthOverlay {
+				display: none;
+				position: absolute;
+				top: 36px;
+				left: 8px;
+				z-index: 10;
+				padding: 4px 8px;
+				color: #ffffff;
+				background-color: rgba(0, 0, 0, 0.75);
+				font-size: 13px;
+				pointer-events: none;
+			}
+		</style>
+	</head>
+	<body>
+		<a href="https://github.com/huningxin/depthcam_three.js/"><img style="position: absolute; top: 0; right: 0; border: 0;" src="https://camo.githubusercontent.com/e7bbb0521b397edbd5fe43e7f760759336b5e05f/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f6769746875622f726962626f6e732f666f726b6d655f72696768745f677265656e5f3030373230302e706e67" alt="Fork me on GitHub" data-canonical-src="https://s3.amazonaws.com/github/ribbons/forkme_right_green_007200.png"></a>
+		<div class='select' id='videoSelect'>
+		  <label for='videoSource'>Video source: </label><select id='videoSource'></select>
+		</div>
+		<div id='depthOverlay' aria-live='polite'></div>
+		<!-- Keep Three.js as a classic script; the demo relies on legacy globals. -->
+		<script src="build/three.min.js"></script>
+
+		<script src='js/libs/dat.gui.min.js'></script>
+
+		<script src="js/Detector.js"></script>
+		<script src="js/libs/stats.min.js"></script>
+
+		<script id="vs" type="x-shader/x-vertex">
+
+			uniform sampler2D map;
+
+			uniform float width;
+			uniform float height;
+			uniform float nearClipping, farClipping;
+
+			uniform float pointSize;
+			uniform float zOffset;
+
+			varying vec2 vUv;
+			varying float depth;
+
+			const float XtoZ = 1.11146; // tan( 1.0144686 / 2.0 ) * 2.0;
+			const float YtoZ = 0.83359; // tan( 0.7898090 / 2.0 ) * 2.0;
+
+			void main() {
+
+				vUv = vec2( position.x / width, position.y / height );
+
+				vec4 color = texture2D( map, vUv );
+
+				// Get the Y component from RGB.
+				// It is based on http://en.wikipedia.org/wiki/YUV
+				depth = 0.299 * color.r + 0.587* color.g + 0.114 * color.b;
+
+				// Projection code by @kcmic
+
+				float z = depth * (farClipping - nearClipping) + nearClipping;
+
+				vec4 pos = vec4(
+					( position.x / width - 0.5 ) * z * XtoZ,
+					( position.y / height - 0.5 ) * z * YtoZ,
+					- z + zOffset,
+					1.0);
+
+				gl_PointSize = pointSize;
+				gl_Position = projectionMatrix * modelViewMatrix * pos;
+
+			}
+
+		</script>
+
+		<script id="fs" type="x-shader/x-fragment">
+
+			uniform sampler2D map;
+
+			varying vec2 vUv;
+			varying float depth;
+
+			void main() {
+				vec4 color = texture2D( map, vUv );
+				if (depth > 0.99)
+					discard;
+
+				gl_FragColor = vec4( 0.5, 0.5, 0.5, 0.5 );
+
+			}
+
+		</script>
+
+		<script>
+
+			var container;
+
+			var scene, camera, light, renderer;
+			var geometry, cube, mesh, material;
+			var mouse, center;
+			var stats, gui;
+			var intervalId, animationId;
+
+			var video, texture;
+			var stream;
+			var sourceIsFixture = false;
+			var depthCanvas, depthContext, depthImageData;
+			var depthOverlay = document.getElementById( 'depthOverlay' );
+			var lastPick = { depth: null };
+			var hoverPixel = null;
+			var pickOverlayText = '';
+			var FIXTURE_DEPTH = 0.5;
+
+			var videoSelect = document.querySelector("select#videoSource");
+
+			navigator.getUserMedia = navigator.getUserMedia ||
+  				navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+
+			function isFixtureMode() {
+
+				var match = /(?:^|[?&])fixture=([^&]*)/.exec( window.location.search );
+				return !! match && match[ 1 ] === '1';
+
+			}
+
+			if ( Detector.webgl ) {
+
+				if ( isFixtureMode() ) {
+
+					startFixture();
+
+				} else {
+
+					start();
+
+				}
+
+			} else {
+
+				document.body.appendChild( Detector.getWebGLErrorMessage() );
+
+			}
+
+			function gotSources(sourceInfos) {
+			  for (var i = 0; i != sourceInfos.length; ++i) {
+			    var sourceInfo = sourceInfos[i];
+			    var option = document.createElement("option");
+			    option.value = sourceInfo.id;
+			    if (sourceInfo.kind === 'audio') {
+			      console.log('Not use microphone.');
+			    } else if (sourceInfo.kind === 'video') {
+			      option.text = sourceInfo.label || 'camera ' + (videoSelect.length + 1);
+			      videoSelect.appendChild(option);
+			    } else {
+			      console.log('Some other kind of source: ', sourceInfo);
+			    }
+			  }
+			}
+
+			if ( typeof navigator.mediaDevices !== 'undefined' &&
+			  typeof navigator.mediaDevices.enumerateDevices === 'function' ) {
+			  navigator.mediaDevices.enumerateDevices().then(gotSources, function (error) {
+			    console.log('enumerateDevices error: ', error);
+			  });
+			} else if ( typeof MediaStreamTrack !== 'undefined' &&
+			  typeof MediaStreamTrack.getSources === 'function' ) {
+			  MediaStreamTrack.getSources(gotSources);
+			} else if ( ! sourceIsFixture ) {
+			  alert('This browser does not support MediaStreamTrack.\n\nTry Chrome Canary.');
+			}
+
+
+			function successCallback(stream) {
+			  window.stream = stream; // make stream available to console
+			  init(stream);
+			  animate();
+			}
+
+			function errorCallback(error){
+			  console.log("navigator.getUserMedia error: ", error);
+			}
+
+			function start(){
+			  if (sourceIsFixture) {
+			    stopFixture();
+			  }
+			  if (gui) {
+			    document.body.removeChild(gui.domElement);
+			    gui = null;
+			  }
+			  document.getElementById( 'videoSelect' ).style.display = '';
+			  if (!!window.stream) {
+				video.src = null;
+				window.stream.stop();
+				clearInterval(intervalId);
+				cancelAnimationFrame(animationId);
+				document.body.removeChild(container);
+				document.body.removeChild(video);
+				container = null;
+			  }
+			  var videoSource = videoSelect.value;
+			  var constraints = {
+			    video: {
+			      optional: [{sourceId: videoSource}]
+			    }
+			  };
+			  navigator.getUserMedia(constraints, successCallback, errorCallback);
+			}
+
+			videoSelect.onchange = start;
+
+			function createFixtureVideo() {
+			  // The 640x480 canvas mirrors a grayscale depth frame: a centered
+			  // 320x240 rectangle at 0.5, with 1.0 elsewhere for the shader discard.
+			  var width = 640, height = 480;
+			  depthCanvas = document.createElement( 'canvas' );
+			  depthCanvas.width = width;
+			  depthCanvas.height = height;
+			  depthContext = depthCanvas.getContext( '2d' );
+			  depthImageData = depthContext.createImageData( width, height );
+
+			  for ( var i = 0; i < depthImageData.data.length; i += 4 ) {
+			    var pixel = i / 4;
+			    var x = pixel % width;
+			    var y = Math.floor( pixel / width );
+			    var inRectangle = x >= width / 4 && x < width * 3 / 4 &&
+			      y >= height / 4 && y < height * 3 / 4;
+			    var value = inRectangle ? FIXTURE_DEPTH * 255 : 255;
+			    depthImageData.data[ i ] = value;
+			    depthImageData.data[ i + 1 ] = value;
+			    depthImageData.data[ i + 2 ] = value;
+			    depthImageData.data[ i + 3 ] = 255;
+			  }
+			  depthContext.putImageData( depthImageData, 0, 0 );
+			}
+
+			function startFixture() {
+			  sourceIsFixture = true;
+			  stream = undefined;
+			  document.getElementById( 'videoSelect' ).style.display = 'none';
+			  createFixtureVideo();
+			  init( null, depthCanvas );
+			  animate();
+			}
+
+			function stopFixture() {
+			  cancelAnimationFrame( animationId );
+			  clearInterval( intervalId );
+			  if ( container ) {
+			    document.body.removeChild( container );
+			    container = null;
+			  }
+			  if ( video ) {
+			    document.body.removeChild( video );
+			    video = null;
+			  }
+			  texture = undefined;
+			  mesh = undefined;
+			  geometry = undefined;
+			  material = undefined;
+			  depthCanvas = undefined;
+			  depthContext = undefined;
+			  depthImageData = undefined;
+			  sourceIsFixture = false;
+			}
+
+			function init(stream, fixtureSource) {
+
+				container = document.createElement( 'div' );
+				document.body.appendChild( container );
+
+				stats = new Stats();
+				stats.domElement.style.position = 'absolute';
+				stats.domElement.style.top = '0px';
+				container.appendChild( stats.domElement );
+
+				camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 10000 );
+				camera.position.set( 0, 0, 500 );
+
+				scene = new THREE.Scene();
+				center = new THREE.Vector3();
+				center.z = - 1000;
+
+				video = fixtureSource ? null : document.createElement( 'video' );
+
+				if ( fixtureSource ) {
+
+					createScene( fixtureSource );
+
+				} else {
+
+					video.addEventListener( 'loadedmetadata', function ( event ) {
+
+						createScene( video );
+
+					}, false );
+					video.loop = true;
+					video.src = window.URL.createObjectURL(stream);
+					video.play();
+					document.body.appendChild(video);
+
+				}
+
+				renderer = new THREE.WebGLRenderer();
+				renderer.setSize( window.innerWidth, window.innerHeight );
+				container.appendChild( renderer.domElement );
+
+				mouse = new THREE.Vector3( 0, 0, 1 );
+
+				document.addEventListener( 'mousemove', onDocumentMouseMove, false );
+				renderer.domElement.addEventListener( 'click', onCanvasClick, false );
+
+				//
+
+				window.addEventListener( 'resize', onWindowResize, false );
+
+			}
+
+			function onWindowResize() {
+
+				camera.aspect = window.innerWidth / window.innerHeight;
+				camera.updateProjectionMatrix();
+
+				renderer.setSize( window.innerWidth, window.innerHeight );
+
+			}
+
+			function createScene(source) {
+
+				texture = sourceIsFixture ? new THREE.Texture( source, THREE.UVMapping,
+					THREE.ClampToEdgeWrapping, THREE.ClampToEdgeWrapping,
+					THREE.NearestFilter, THREE.NearestFilter ) : new THREE.Texture( source );
+				texture.flipY = false;
+
+				var width = 640, height = 480;
+				var nearClipping = 850, farClipping = 4000;
+
+				geometry = new THREE.Geometry();
+
+				for ( var i = 0, l = width * height; i < l; i ++ ) {
+
+					var vertex = new THREE.Vector3();
+					vertex.x = ( i % width );
+					vertex.y = Math.floor( i / width );
+
+					geometry.vertices.push( vertex );
+
+				}
+
+				material = new THREE.ShaderMaterial( {
+
+					uniforms: {
+
+						"map": { type: "t", value: texture },
+						"width": { type: "f", value: width },
+						"height": { type: "f", value: height },
+						"nearClipping": { type: "f", value: nearClipping },
+						"farClipping": { type: "f", value: farClipping },
+
+						"pointSize": { type: "f", value: 2 },
+						"zOffset": { type: "f", value: 300 }
+
+					},
+					vertexShader: document.getElementById( 'vs' ).textContent,
+					fragmentShader: document.getElementById( 'fs' ).textContent,
+					depthTest: false, depthWrite: false,
+					transparent: true
+
+				} );
+
+				mesh = new THREE.ParticleSystem( geometry, material );
+				mesh.position.x = 0;
+				mesh.position.y = 0;
+				scene.add( mesh );
+
+				intervalId = setInterval( function () {
+
+					if ( sourceIsFixture || ( video && video.readyState === video.HAVE_ENOUGH_DATA ) ) {
+
+						texture.needsUpdate = true;
+
+					}
+
+				}, 1000 / 30 );
+
+
+				gui = new dat.GUI({autoPlace: false});
+				document.body.appendChild(gui.domElement);
+				gui.domElement.style.position = "absolute";
+				gui.domElement.style.top = "0px";
+				gui.domElement.style.right = "5px";
+				gui.add( material.uniforms.nearClipping, 'value', 1, 10000, 1.0 ).name( 'nearClipping' );
+				gui.add( material.uniforms.farClipping, 'value', 1, 10000, 1.0 ).name( 'farClipping' );
+				gui.add( material.uniforms.pointSize, 'value', 1, 10, 1.0 ).name( 'pointSize' );
+				gui.add( material.uniforms.zOffset, 'value', 0, 4000, 1.0 ).name( 'zOffset' );
+				gui.close();
+
+			}
+
+			function onDocumentMouseMove( event ) {
+
+				mouse.x = ( event.clientX - window.innerWidth / 2 ) * 8;
+				mouse.y = ( event.clientY - window.innerHeight / 2 ) * 8;
+
+				if ( camera && mesh && depthImageData ) {
+
+					var rect = renderer.domElement.getBoundingClientRect();
+					hoverPixel = findVisiblePointAt( {
+						x: ( event.clientX - rect.left ) / rect.width * 2 - 1,
+						y: - ( event.clientY - rect.top ) / rect.height * 2 + 1
+					} );
+
+				}
+
+			}
+
+			function animate() {
+
+				animationId = requestAnimationFrame( animate );
+
+				render();
+				stats.update();
+
+			}
+
+			function onCanvasClick( event ) {
+
+				if ( ! texture || ! depthImageData || ! mesh || ! camera ) {
+
+					return;
+
+				}
+
+				var rect = renderer.domElement.getBoundingClientRect();
+				var pointer = {
+					x: ( event.clientX - rect.left ) / rect.width * 2 - 1,
+					y: - ( event.clientY - rect.top ) / rect.height * 2 + 1
+				};
+				var pixel = findVisiblePointAt( pointer );
+
+				if ( pixel ) {
+
+					lastPick = {
+						depth: pixel.depth,
+						imageX: pixel.x,
+						imageY: pixel.y
+					};
+					pickOverlayText = 'Depth: ' + pixel.depth.toFixed( 4 ) +
+						'  (x: ' + pixel.x + ', y: ' + pixel.y + ')';
+					console.log( 'Depth under cursor:', lastPick );
+
+				} else {
+
+					lastPick = { depth: null };
+					pickOverlayText = '';
+
+				}
+
+				updateDepthOverlay();
+
+			}
+
+			function findVisiblePointAt( pointer ) {
+
+				var width = 640, height = 480;
+				var nearClipping = material.uniforms.nearClipping.value;
+				var farClipping = material.uniforms.farClipping.value;
+				var zOffset = material.uniforms.zOffset.value;
+				var nearest = null;
+
+				for ( var i = 0; i < depthImageData.data.length; i += 4 ) {
+
+					var value = depthImageData.data[ i ];
+
+					if ( value > 0.99 * 255 ) {
+
+						continue;
+
+					}
+
+					var pixel = i / 4;
+					var x = pixel % width;
+					var screenY = height - 1 - Math.floor( pixel / width );
+					var z = value / 255 * ( farClipping - nearClipping ) + nearClipping;
+					var world = new THREE.Vector3(
+						( x / width - 0.5 ) * z * 1.11146,
+						( Math.floor( pixel / width ) / height - 0.5 ) * z * 0.83359,
+						- z + zOffset
+					).applyMatrix4( mesh.matrixWorld );
+					var projected = projectPoint( world );
+
+					if ( projected.x < - 1 || projected.x > 1 || projected.y < - 1 || projected.y > 1 ||
+						projected.z < - 1 || projected.z > 1 ) {
+
+						continue;
+
+					}
+
+					var distance = ( projected.x - pointer.x ) * ( projected.x - pointer.x ) +
+						( projected.y - pointer.y ) * ( projected.y - pointer.y );
+					var radius = Math.max( 0.004,
+						material.uniforms.pointSize.value / Math.min( renderer.domElement.width, renderer.domElement.height ) );
+
+					if ( distance <= radius * radius && ( ! nearest || distance < nearest.distance ) ) {
+
+						nearest = {
+							x: x,
+							y: screenY,
+							row: Math.floor( pixel / width ),
+							distance: distance
+						};
+
+					}
+
+				}
+
+				return nearest ? sampleDepthNear( nearest.x, nearest.row, nearest.y ) : null;
+
+			}
+
+			function sampleDepthNear( x, y, screenY ) {
+
+				var width = 640, height = 480;
+				var best = null;
+
+				for ( var sy = Math.max( 0, y - 2 ); sy <= Math.min( height - 1, y + 2 ); sy ++ ) {
+
+					for ( var sx = Math.max( 0, x - 2 ); sx <= Math.min( width - 1, x + 2 ); sx ++ ) {
+
+						var value = depthImageData.data[ ( sy * width + sx ) * 4 ];
+
+						if ( value > 0.99 * 255 ) {
+
+							continue;
+
+						}
+
+						var distance = ( sx - x ) * ( sx - x ) + ( sy - y ) * ( sy - y );
+
+						if ( ! best || distance < best.distance ) {
+
+							best = {
+								x: sx,
+								y: height - 1 - sy,
+								distance: distance,
+								depth: value / 255
+							};
+
+						}
+
+					}
+
+				}
+
+				if ( best && screenY !== undefined ) {
+
+					best.y = screenY;
+
+				}
+
+				return best;
+
+			}
+
+			function projectPoint( worldPoint ) {
+
+				var matrix = new THREE.Matrix4();
+				matrix.multiplyMatrices( camera.projectionMatrix, camera.matrixWorldInverse );
+				return worldPoint.clone().applyProjection( matrix );
+
+			}
+
+			window.depthcamState = function () {
+
+				var visible = 0;
+				var position = camera ? camera.position : new THREE.Vector3();
+				var lookAt = center || new THREE.Vector3( 0, 0, - 1000 );
+
+				if ( depthImageData ) {
+
+					for ( var i = 0; i < depthImageData.data.length; i += 4 ) {
+
+						if ( depthImageData.data[ i ] <= 0.99 * 255 ) {
+
+							visible ++;
+
+						}
+
+					}
+
+				}
+
+				return {
+					pointCount: geometry ? geometry.vertices.length : 0,
+					visiblePointCount: visible,
+					cameraPosition: {
+						x: position.x,
+						y: position.y,
+						z: position.z
+					},
+					cameraLookAt: {
+						x: lookAt.x,
+						y: lookAt.y,
+						z: lookAt.z
+					},
+					lastPick: { depth: lastPick.depth }
+				};
+
+			};
+
+			function render() {
+
+				camera.position.x += ( mouse.x - camera.position.x ) * 0.05;
+				camera.position.y += ( - mouse.y - camera.position.y ) * 0.05;
+				camera.lookAt( center );
+
+				updateDepthOverlay();
+
+				renderer.render( scene, camera );
+
+			}
+
+			function updateDepthOverlay() {
+
+				var text = hoverPixel ? 'Depth: ' + hoverPixel.depth.toFixed( 4 ) +
+					'  (x: ' + hoverPixel.x + ', y: ' + hoverPixel.y + ')' : pickOverlayText;
+				depthOverlay.textContent = text;
+				depthOverlay.style.display = text ? 'block' : 'none';
+
+			}
+
+		</script>
+	</body>
+</html>

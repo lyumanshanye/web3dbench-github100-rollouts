@@ -1,0 +1,18 @@
+You are editing the frozen demo at `basic_triangle/index.html` (three.js r49, loaded from `../lib/Three_r49.js`). The page currently builds one hand-written triangle from three `THREE.Vector3` vertices, pushes a single `THREE.Face3(0,1,2)`, calls `geom.computeFaceNormals()`, and renders once with `MeshNormalMaterial`. Keep the page self-contained (no network assets, no new libraries) and keep the existing `DOMContentLoaded` bootstrap and renderer creation. The baseline renders exactly once; after the edit, rendering happens inside `buildTerrain` on every call, and the initial load may render once more after the camera is positioned, so an extra render at load time is allowed. Replace the single triangle with a parametric heightmap terrain.
+
+1. Grid fixture and vertex layout. Use this inline fixture, where rows index Z and columns index X:
+`var HEIGHTS = [[0,1,2,1,0],[1,3,4,3,1],[2,4,6,4,2],[1,3,4,3,1],[0,1,2,1,0]];`
+The grid is 5 columns by 5 rows. Cell spacing is 20 units in X and 20 units in Z. The vertex for column `c` and row `r` sits at `x = c*20`, `y = HEIGHTS[r][c]*10`, `z = r*20`, and its index is `r*5 + c`. The terrain therefore has 25 vertices and spans X 0..80, Z 0..80, Y 0..60.
+
+2. Faces. For every cell `(c, r)` with `c` in 0..3 and `r` in 0..3, push exactly two triangles in this order, using `i(c,r) = r*5 + c`:
+- `Face3(i(c,r), i(c,r+1), i(c+1,r+1))`
+- `Face3(i(c,r), i(c+1,r+1), i(c+1,r))`
+The total face count must be 32, and every face normal produced by `computeFaceNormals()` must have a positive Y component.
+
+3. UVs. Push one entry into `geom.faceVertexUvs[0]` per face, in the same vertex order as that face. For a grid with `cols` columns and `rows` rows, the vertex at column `c`, row `r` gets `u = c/(cols-1)` and `v = r/(rows-1)`; for the 5x5 fixture that is `u = c/4` and `v = r/4`. The first face's UVs are therefore `(0,0)`, `(0,0.25)`, `(0.25,0.25)`.
+
+4. Rebuild API. Expose a top-level `window.buildTerrain(heights)` that accepts a rectangular 2D array (rows = Z, columns = X, at least 2x2), replaces the current terrain geometry on the existing mesh, re-renders the scene once, and returns `{ vertexCount, faceCount, minY, maxY }`, where `minY` and `maxY` are world-space Y extents (height * 10). Hoist the renderer, scene, camera, and mesh references out of the `DOMContentLoaded` closure as needed so the function can reach them. On page load, call `window.buildTerrain(HEIGHTS)` with the fixture above.
+
+5. Camera. After the terrain is built, set `camera.position.set(40, 120, 160)` and `camera.lookAt(new THREE.Vector3(40, 0, 40))` so the whole terrain is framed, then render.
+
+6. Material. Keep `THREE.MeshNormalMaterial` on the terrain mesh; do not add lights, textures, or animation loops.

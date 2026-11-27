@@ -1,0 +1,17 @@
+{
+  "id": "25c36d8b-d21c-5ea8-9b1d-9617bc972a67",
+  "sample_id": "creation-5a9e9ded9418",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Blob Tide Scrubber",
+  "status": "网页生成完成",
+  "preview_url": "creation-5a9e9ded9418/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "juniorxsound/Metaball_Simulation",
+  "seed_id": null,
+  "source_url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

@@ -1,0 +1,116 @@
+{
+  "version": "3.0",
+  "task": "editing-e08eb7fd85d5",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "return the `id` of the nearest hit, or `null` if none.",
+      "action": "Call window.pickAt(0, 0) and read the returned value.",
+      "expected": "Returns 'B' (the cube at the origin), since the center ray passes through it. (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "`D` at (0, 2, 0), `E` at (0, -2, 0)",
+      "action": "Call window.pickAt(0, 0.5) and window.pickAt(0, -0.5).",
+      "expected": "Returns 'D' for (0, 0.5) and 'E' for (0, -0.5). (Tolerance: exact string match)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "cast a ray from the camera through normalized device coordinates (ndcX, ndcY in [-1, 1])",
+      "action": "Call window.pickAt(0.95, 0.95).",
+      "expected": "Returns null because the ray passes above all cubes. (Tolerance: exact null)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "set the selected object's material to a highlight color `#ff8800` and reset all others to their base color `#4488cc`",
+      "action": "Call window.selectAt(0, 0), then read window.log_stat().",
+      "expected": "selectAt returns 'B'; log_stat().selectedId === 'B'; object B color is '#ff8800' and all other objects are '#4488cc'. (Tolerance: exact string match; color hex case-insensitive)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add five unit-cube pickable objects (BoxGeometry 1×1×1) at these world positions",
+      "action": "Read window.log_stat().objects.",
+      "expected": "Contains exactly 5 entries with ids A..E at positions A(-2,0,0), B(0,0,0), C(2,0,0), D(0,2,0), E(0,-2,0). (Tolerance: ±0.001 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Set the camera to `position: [0, 0, 8]`, `fov: 50`, looking at the origin.",
+      "action": "Read window.log_stat().camera.",
+      "expected": "camera.position ≈ [0,0,8] and camera.fov === 50. (Tolerance: ±0.01 per coordinate; fov exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "pickAt",
+      "signature": "window.pickAt(ndcX: number, ndcY: number): string | null",
+      "description": "Cast a ray from the camera through the given normalized device coordinates, intersect only the five pickable cubes, and return the nearest hit id or null.",
+      "returns": "string | null"
+    },
+    {
+      "name": "selectAt",
+      "signature": "window.selectAt(ndcX: number, ndcY: number): string | null",
+      "description": "Perform the same raycast, apply the highlight color to the selected cube and base color to the rest, store the selected id, and return it or null.",
+      "returns": "string | null"
+    },
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat(): { selectedId: string | null, objects: Array<{ id: string, position: number[], color: string }>, camera: { position: number[], fov: number } }",
+      "description": "Return a JSON-serializable snapshot of the current selection, cube positions/colors, and camera position/fov.",
+      "returns": "object"
+    }
+  ]
+}

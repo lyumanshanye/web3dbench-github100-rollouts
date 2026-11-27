@@ -1,0 +1,15 @@
+{
+  "id": "01cbfee5-a612-5c8a-b37f-132118106ca7",
+  "sample_id": "editing-6a95d16cb234",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Heightmap terrain grid replacing the single triangle in basic_triangle",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "yomotsu/threejs-examples",
+  "seed_id": null,
+  "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
+}

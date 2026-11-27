@@ -1,0 +1,15 @@
+{
+  "id": "5040ec5d-e326-5d2f-aafc-7087186825ee",
+  "sample_id": "creation-86c53bbd6efb",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Weapon Inspection Bay",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "muonlineph/webgl-jsonloader",
+  "seed_id": null,
+  "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
+}

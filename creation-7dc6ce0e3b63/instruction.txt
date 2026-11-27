@@ -1,0 +1,11 @@
+Build a standalone browser Three.js app called “Orbit Cadence Studio” that plays a deterministic orbital animation and reports conjunctions. Use a clean starter with local Three.js and OrbitControls; do not fetch textures, models, or other network assets. Use a Y-up world and scene units (su).
+
+1. Scene: The star “helios” is a sphere of radius 5 at the origin. Three planets orbit in the XZ plane at y=0: “ember” radius 18, period 12 s, size 2.0; “quartz” radius 30, period 20 s, size 2.6; “nimbus” radius 44, period 30 s, size 3.2. All phases are 0°. A moon “pebble” is a child of quartz: local radius 6, period 4 s, phase 0°, size 0.8. Draw each orbit as a thin ring in the XZ plane and each body as a sphere; use a perspective camera at (0,45,70) looking at the origin with OrbitControls.
+
+2. Motion: For a body with orbital radius R, period T, and phase φ, its angle is θ(t)=2πt/T+φ and its position is (R cos θ, 0, −R sin θ). The moon adds its local offset to quartz’s position. Use t in seconds, initial t=0, timeline [0,60] s, slider step 0.1 s, playback speed 1.0, and reset to t=0.
+
+3. UI: Provide play/pause, a time slider, a time readout, and an event list.
+
+4. Conjunctions: A conjunction is a pair of planets whose absolute angular separation, wrapped to [0,180]°, is ≤5°; include both endpoints. List all conjunctions in [0,60] s sorted by time, then by pair ID in alphabetical order.
+
+5. State API: Expose window.goto_time(t) to clamp t to [0,60], set the scene and UI, and return the applied time; expose window.log_stat() to return {time, playing, bodies:[{id,position:[x,y,z]}], events:[{pair:[idA,idB],time}]} with positions rounded to 3 decimals. The app must remain deterministic and usable without network access.

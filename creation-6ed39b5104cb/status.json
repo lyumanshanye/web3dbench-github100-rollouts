@@ -1,0 +1,15 @@
+{
+  "id": "d113df5f-2004-51a9-a15e-04f70efea66f",
+  "sample_id": "creation-6ed39b5104cb",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Gantry G-code Playback Bench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "tmpvar/gcode-simulator",
+  "seed_id": null,
+  "source_url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
+}

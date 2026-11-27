@@ -1,0 +1,15 @@
+{
+  "id": "f5338ee7-3e30-5998-bc71-c9236f0802cb",
+  "sample_id": "creation-3228676dc849",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Sketch Import Bench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "Konsept-Design/three-iges-loader",
+  "seed_id": null,
+  "source_url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+}

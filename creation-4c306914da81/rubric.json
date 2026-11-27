@@ -1,0 +1,118 @@
+{
+  "version": "3.0",
+  "task": "creation-4c306914da81",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add exactly three pickable meshes with these IDs, dimensions, and world positions",
+      "action": "Call window.getSceneSummary() and compare entries by id.",
+      "expected": "beacon: type sphere, position [0,1.2,0], size [1.6,1.6,1.6]; screen: type box, position [0,1.2,4], size [2,2,0.2]; panel: type box, position [2.5,1,-1], size [1.6,1.2,0.2]. (Tolerance: ±0.01 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Start in the “overview” preset: position (6, 5, 8), target (0, 1, 0).",
+      "action": "Read camera position and controls target after load; call window.setCameraPreset('front') and read again.",
+      "expected": "overview position (6,5,8), target (0,1,0); front position (0,1.2,8), target (0,1.2,0); fov 50. (Tolerance: ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "On pointermove, convert the pointer to normalized device coordinates using the canvas bounding rect, raycast from the camera, and intersect only the three pickable meshes.",
+      "action": "Set the front preset, project the beacon center to screen coordinates, dispatch pointermove at that point, and read window.getPickState().hover.",
+      "expected": "hover is 'screen' because the screen occludes the beacon; moving to an empty canvas corner gives 'none'. (Tolerance: exact string)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "On click, set selected to the same nearest-hit rule.",
+      "action": "With the front preset active, click the canvas center and read window.getPickState().selected.",
+      "expected": "selected is 'screen', not 'beacon'. (Tolerance: exact string)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "return false for any other name without changing the camera",
+      "action": "Call window.setCameraPreset('bogus') after applying the front preset; check the return value and camera state.",
+      "expected": "returns false; camera position and controls target remain at the front preset values. (Tolerance: exact boolean; ±0.01)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Pressing R resets to the overview preset and clears hover and selected to “none”.",
+      "action": "Select the screen, press R, then read window.getPickState() and camera position.",
+      "expected": "cameraPreset is 'overview', hover is 'none', selected is 'none', and camera position is (6,5,8). (Tolerance: exact strings; ±0.01)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getPickState",
+      "signature": "window.getPickState()",
+      "description": "Returns { hover, selected, cameraPreset } with string values.",
+      "returns": "{ hover: string, selected: string, cameraPreset: string }"
+    },
+    {
+      "name": "setCameraPreset",
+      "signature": "window.setCameraPreset(name)",
+      "description": "Applies one of the three named camera presets and returns true, or returns false for an unknown name without changing the camera.",
+      "returns": "boolean"
+    },
+    {
+      "name": "getSceneSummary",
+      "signature": "window.getSceneSummary()",
+      "description": "Returns an array of { id, type, position, size } for the three pickable meshes; position and size are [x,y,z] arrays in meters and a sphere's size is its diameter.",
+      "returns": "Array<{ id: string, type: string, position: number[], size: number[] }>"
+    }
+  ]
+}

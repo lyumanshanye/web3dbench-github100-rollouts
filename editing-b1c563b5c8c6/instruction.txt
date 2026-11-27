@@ -1,0 +1,23 @@
+Goal: make character path-following in the React Three Fiber client deterministic and inspectable, and let the scene run without the Socket.IO server.
+
+Context: `client/src/components/Experience.jsx` renders one `<AnimatedWoman>` per entry in `charactersAtom`, passing `path={character.path}` and `position={gridToVector3(character.position)}`. `mapAtom` is `null` until the server's `hello` event arrives, and `Experience` calls `useState(map.items)`, so the client currently cannot render without a server.
+
+Requirements:
+
+1. Offline fixture. If no `hello` event has been received within 1.5 s of mount, seed `mapAtom` with `{ size: [10, 10], gridDivision: 2, items: [] }` and `charactersAtom` with exactly one character `{ id: "local", position: [2, 2], path: [] }`. The floor plane and that character must render, and the fixture character must be a scene object named `character-local`. If `hello` arrives later, server data wins and the fixture character is removed.
+
+2. Deterministic path following. A character with a non-empty `path` moves toward `path[pathIndex]` at a constant 2.0 grid cells per second. `pathIndex` starts at 0. When the character is within 1e-6 of `path[pathIndex]`, `pathIndex` increments and any leftover distance is applied to the next segment within the same step, so the character never overshoots a waypoint. When `pathIndex === path.length`, the character stops exactly on the last waypoint and `pathIndex` stays at `path.length`.
+
+3. Frame-rate independence. Per-frame advancement must use the frame delta (speed * delta), not a fixed per-frame constant, so the distance travelled over a given wall-clock interval is the same at 30 fps and 144 fps.
+
+4. Heading. While moving, the character's rotation about world Y is `Math.atan2(dgx, dgy)` radians, where `(dgx, dgy)` is the normalized grid-space direction to the current target waypoint (grid +x maps to world +x, grid +y maps to world +z). When idle, the yaw keeps its last value.
+
+5. Animation clip. The active clip is `Run` while the character is moving and `Idle` when `pathIndex === path.length`.
+
+6. Debug API. Expose these on `window`:
+   - `setCharacterPath(id, path)`: replace that character's path with an array of `[gx, gy]` grid waypoints and reset `pathIndex` to 0.
+   - `setAutoAdvance(enabled)`: when `false`, the render loop stops advancing characters; default `true`.
+   - `advanceSimulation(seconds)`: advance every character by `seconds` of simulated time using fixed 1/60 s sub-steps (clamping the final sub-step so the total advanced time equals `seconds`), regardless of `setAutoAdvance`, and return `logCharacterState()`.
+   - `logCharacterState()`: return an array of `{ id, gridPosition: [gx, gy], pathIndex, pathLength, yaw, clip }` for every character, where `gridPosition` is the current continuous grid position.
+
+7. Preserve the existing build-mode editor, drop validation, and socket event handling.

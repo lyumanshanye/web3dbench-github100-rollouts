@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "creation-0c752d1c5257",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a round planet at the center with a flat ring around it, a small moon that slowly circles the planet, and a tiny astronaut floating nearby made only from simple shapes like spheres, boxes, and cylinders. No downloaded models or textures—just procedural geometry and a dark starry background.",
+      "action": "Traverse the live scene graph and inspect mesh geometry and world positions for a sphere-like planet, a flat ring or annulus, a moon mesh, and an astronaut group assembled from multiple primitive meshes. Also inspect the scene background or renderer clear color for a dark starry backdrop and confirm no mesh materials reference image textures or loaded model assets.",
+      "expected": "A planet mesh is centered near the origin, a flat ring surrounds it, a separate moon mesh exists, and an astronaut group contains several primitive meshes such as spheres, boxes, or cylinders floating nearby. The background is dark with star-like points, and no external texture maps or model assets are present.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "a small moon that slowly circles the planet",
+      "action": "Sample the moon's world position at two different animation times and compare its distance and angle relative to the planet center.",
+      "expected": "The moon's position changes over time, its distance from the planet stays approximately constant, and it travels around the planet rather than remaining static.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking the moon should pause and resume its orbit",
+      "action": "Project the moon to screen space, dispatch a pointer click on it, sample its position over time, then click it again and sample again.",
+      "expected": "The first click stops the moon's orbital motion; the second click restarts it, with the moon continuing from its paused position.",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "a Reset button should put the moon back at its starting spot and clear the pause",
+      "action": "Record the moon's starting world position before pausing, then pause the moon, click the Reset button, and compare the moon's new position and motion state.",
+      "expected": "The moon returns to the recorded starting position and its orbit resumes automatically after reset.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "I should be able to drag to orbit the camera around the scene",
+      "action": "Simulate a pointer drag across the canvas and compare the camera position and orientation before and after the drag.",
+      "expected": "The camera moves around the scene target in response to the drag while the scene remains visible and orbitable.",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

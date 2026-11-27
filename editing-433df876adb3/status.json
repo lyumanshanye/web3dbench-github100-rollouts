@@ -1,0 +1,17 @@
+{
+  "id": "07e8e021-327b-53ac-b2cd-f391c857d352",
+  "sample_id": "editing-433df876adb3",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Click-to-pick cube with hit marker and readout",
+  "status": "网页生成完成",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "Robpayot/threejs-boilerplate",
+  "seed_id": null,
+  "source_url": "https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c",
+  "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "skipped_assets": []
+}

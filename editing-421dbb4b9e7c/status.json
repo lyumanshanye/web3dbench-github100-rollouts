@@ -1,0 +1,15 @@
+{
+  "id": "f5b4cfdc-ea3c-5e6c-bd3b-cafe7f350cc9",
+  "sample_id": "editing-421dbb4b9e7c",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Ground-picking waypoint marker with a testable camera-ray API",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "yasmeen2001234/r3f-Third-person-joysticks",
+  "seed_id": null,
+  "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
+}

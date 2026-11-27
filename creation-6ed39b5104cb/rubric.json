@@ -1,0 +1,104 @@
+{
+  "version": "3.0",
+  "task": "creation-6ed39b5104cb",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initial state is position (0,0,0), lineIndex 0, cutCount 0, playing false, error null.",
+      "action": "Load the page without entering G-code and call window.simState().",
+      "expected": "Returns x=0, y=0, z=0, lineIndex=0, cutCount=0, playing=false, error=null; the cut-trail group has zero segments. (Tolerance: exact for integers and booleans; coordinates within 0.001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "G1 X50 Y50 Z2 F600",
+      "action": "Load the validation fixture, press Play, wait until playing becomes false, then call window.simState().",
+      "expected": "x=0, y=0, z=10, lineIndex=5, cutCount=2, playing=false, error=null. (Tolerance: coordinates within 0.01 mm; integer and boolean fields exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "if its end G-code Z is <= `cutZ` (default 5 mm), add one blue line segment from the move's start to its end in a cut-trail group and increment `cutCount`.",
+      "action": "After the validation fixture completes, inspect the cut-trail group's line segments and call window.simState().",
+      "expected": "Exactly 2 blue segments: (0,0,10)->(50,0,2) and (50,0,2)->(50,50,2) in G-code coordinates; cutCount=2. (Tolerance: endpoints within 0.01 mm; segment count exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "G91 relative mode",
+      "action": "Load `G90\nG0 X10 Y10 Z10\nG91\nG1 X5 Y0 Z-8 F600`, play to completion, and call window.simState().",
+      "expected": "x=15, y=10, z=2, lineIndex=4, cutCount=1, playing=false. (Tolerance: coordinates within 0.01 mm; integer and boolean fields exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Any unsupported command or malformed numeric word must set `error` to a non-empty string, stop playback, and leave the tool at its last valid position.",
+      "action": "Load `G90\nG1 X10 Y10 Z0 F600\nG2 X20 Y20`, play, and call window.simState().",
+      "expected": "error is a non-empty string, playing=false, and position remains x=10, y=10, z=0; no cut segment is added for the G2 line. (Tolerance: position within 0.01 mm; error non-empty)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset sets G-code position to (0,0,0), `lineIndex` to 0, `cutCount` to 0, clears the cut trail, sets `playing` to false, and clears `error`.",
+      "action": "After the validation fixture completes, press Reset, call window.simState(), and inspect the cut-trail group.",
+      "expected": "x=0, y=0, z=0, lineIndex=0, cutCount=0, playing=false, error=null; cut-trail group has 0 segments. (Tolerance: exact for integers and booleans; coordinates within 0.001)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "simState",
+      "signature": "window.simState()",
+      "description": "Returns the current G-code position, completed line count, cut count, playing flag, and error string.",
+      "returns": "object"
+    }
+  ]
+}

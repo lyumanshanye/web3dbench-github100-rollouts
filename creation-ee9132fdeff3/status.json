@@ -1,0 +1,15 @@
+{
+  "id": "274e743e-9918-5d39-8545-1bb8510b61d0",
+  "sample_id": "creation-ee9132fdeff3",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Frustum Picking Range",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "remojansen/remojansen.github.io",
+  "seed_id": null,
+  "source_url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
+}

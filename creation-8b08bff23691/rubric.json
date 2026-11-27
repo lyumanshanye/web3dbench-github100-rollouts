@@ -1,0 +1,89 @@
+{
+  "version": "3.0",
+  "task": "creation-8b08bff23691",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a 20 by 20 meter ground centered on the origin at y=0 and a simple box-built robot starting at the origin facing +Z",
+      "action": "Load the page and inspect the scene graph for the ground plane and robot root.",
+      "expected": "Ground spans x,z in [-10,10] at y=0; robot root is at (0,0,0) with its forward axis +Z. (Tolerance: ±0.1 m)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "W/S move forward/back along the robot's facing at 3 meters per second, A/D turn it at 90 degrees per second",
+      "action": "Dispatch keydown W, hold 0.5 s, dispatch keyup W, then dispatch keydown D, hold 0.5 s, dispatch keyup D (keys are never held simultaneously), and read the robot transform after each release.",
+      "expected": "After the W interval the robot has advanced about 1.5 m along its local +Z (roughly (0,0,1.5)); after the D interval its yaw has changed by about 45°; the camera stays 4 m behind and 2 m above the robot's chest throughout. (Tolerance: ±0.25 m and ±5°)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Clicking the ground should raycast to the exact point under the pointer, drop a visible marker there, and make the robot turn and walk to that marker, arriving within 0.25 meters of it.",
+      "action": "Click a known ground pixel away from the robot, immediately inspect the marker position, then poll the robot transform for up to 5 s until it stops moving.",
+      "expected": "A marker appears at the raycast ground point right away; the robot turns toward it and, within the 5 s bounded wait, comes to rest within 0.25 m of that point. (Tolerance: ±0.25 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "If a wall stands between the camera and the robot, pull the camera in so it doesn't clip through the wall, then let it ease back out when clear.",
+      "action": "Move the robot so the wall lies between it and the follow camera, then move clear.",
+      "expected": "Camera distance to robot drops below the unobstructed 4 m follow distance while blocked and returns to 4 m ± 0.2 m when clear. (Tolerance: ±0.2 m after easing)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Add a reset button that puts the robot back at the origin facing +Z, restores the follow camera, and clears the marker.",
+      "action": "Move and turn the robot, then activate the reset button.",
+      "expected": "Robot returns to (0,0,0) facing +Z; camera returns to the default follow pose; marker is cleared. (Tolerance: ±0.1 m and ±1°)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

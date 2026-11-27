@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171817" />
+    <title>Quiet Room</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-39bf4fd6927b/site/assets/index-CzQ5jcU-.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-39bf4fd6927b/site/assets/index-UPYQId0e.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Interactive 3D room">
+      <canvas id="scene" aria-label="Drag to look around the room"></canvas>
+
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Quiet Room</span>
+        <span class="brand-index">01</span>
+      </header>
+
+      <aside class="info" aria-live="polite">
+        <p class="eyebrow">Room study</p>
+        <h1>A room of<br /><em>three things.</em></h1>
+        <p class="instruction">Drag to look around.<br />Click a marker to inspect it.</p>
+        <div class="selection" id="selection">
+          <span class="selection-dot" id="selection-dot" aria-hidden="true"></span>
+          <span id="selection-text">No marker selected</span>
+        </div>
+      </aside>
+
+      <button class="reset" id="reset" type="button" title="Reset view (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 9a8 8 0 1 1-.2 5.6M4.5 9V4.5M4.5 9H9" />
+        </svg>
+        <span>Reset view</span>
+      </button>
+
+      <div class="hint" aria-hidden="true">
+        <span class="hint-icon">↔</span>
+        <span>Drag to explore</span>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

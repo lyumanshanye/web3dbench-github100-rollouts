@@ -1,0 +1,17 @@
+{
+  "id": "4e7f7e3b-f43b-5719-83c7-9271139d431e",
+  "sample_id": "editing-e08eb7fd85d5",
+  "cohort": "github",
+  "task_type": "editing",
+  "title": "Add deterministic raycast picking and selection to the Spark R3F scene",
+  "status": "网页生成完成",
+  "preview_url": "editing-e08eb7fd85d5/site/index.html",
+  "preview_kind": "static_candidate",
+  "author_status": "draft",
+  "grade": null,
+  "source": "forge-gfx/forge-react-r3f",
+  "seed_id": null,
+  "source_url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
+}

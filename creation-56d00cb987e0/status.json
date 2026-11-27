@@ -1,0 +1,15 @@
+{
+  "id": "6a6844e1-e7a6-50da-8dfb-7ea9e1c58ca0",
+  "sample_id": "creation-56d00cb987e0",
+  "cohort": "github",
+  "task_type": "creation",
+  "title": "Nice-Scale 3D Chart Bench",
+  "status": "执行中",
+  "preview_url": null,
+  "preview_kind": null,
+  "author_status": "draft",
+  "grade": null,
+  "source": "frenski/threegraphs-lib",
+  "seed_id": null,
+  "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+}

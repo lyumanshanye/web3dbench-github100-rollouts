@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Terrain Lab — Three.js playground</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-01f74af3531e/site/assets/index-YXkV9lzi.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-01f74af3531e/site/assets/index-cJZe31NS.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive three-dimensional heightfield"></canvas>
+      <header class="masthead">
+        <div class="eyebrow"><span class="live-dot"></span> Terrain Lab / 01</div>
+        <h1>Flat, then <em>alive.</em></h1>
+        <p>Drag to orbit. Scroll to zoom.<br />Each frame, a field of numbers finds its shape.</p>
+      </header>
+      <section class="panel" aria-label="Terrain controls">
+        <div class="readout">
+          <div>
+            <span class="label">Mode</span>
+            <strong id="readout-mode">Pulse</strong>
+          </div>
+          <div class="time">
+            <span class="label">Time</span>
+            <strong id="readout-time">0.00<small>s</small></strong>
+          </div>
+        </div>
+        <div class="mode-buttons" role="group" aria-label="Terrain mode">
+          <button class="mode active" data-mode="pulse" type="button" aria-pressed="true"><span>01</span>Pulse</button>
+          <button class="mode" data-mode="ripple" type="button" aria-pressed="false"><span>02</span>Ripple</button>
+          <button class="mode" data-mode="noise" type="button" aria-pressed="false"><span>03</span>Noise</button>
+        </div>
+        <div class="transport">
+          <button id="play-toggle" class="play" type="button" aria-label="Pause animation"><span class="icon"></span><span class="play-label">Pause</span></button>
+          <div class="scrub">
+            <div class="scrub-head"><label for="time-slider">Scrub timeline</label><output id="slider-value">0.00s</output></div>
+            <input id="time-slider" type="range" min="0" max="24" step="0.01" value="0" />
+          </div>
+        </div>
+        <div class="status"><span class="status-led"></span><span id="status-text">Live simulation</span><span class="vertices">80 × 80 vertices</span></div>
+      </section>
+      <div class="corner-note" aria-hidden="true">Z<br />↑<span>X →</span></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "version": "3.0",
+  "task": "creation-41730ba6a06a",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initial values: S=6, D=4, N=6, A=0.6, H=1.2.",
+      "action": "Load the page and inspect the canopy mesh geometry and world-space bounding box.",
+      "expected": "The canopy has 14 position entries, 12 triangles, and bounding box min [-3, 0.6, -2], max [3, 1.8, 2]. (Tolerance: Counts exact; bounds ±0.001 m.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Every change rebuilds the canopy immediately and updates the status text",
+      "action": "Set S=8, D=5, N=4, A=0.5, H=2 through the controls and inspect the canopy and status text.",
+      "expected": "The canopy has 10 position entries, 8 triangles, bounding box min [-4, 1.5, -2.5], max [4, 2.5, 2.5], and the status contains S=8 D=5 N=4 A=0.5 H=2 vertices=10 triangles=8. (Tolerance: Counts exact; bounds ±0.001 m; numeric status values exact.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If there is a hit, place a red sphere of radius 0.08 at the intersection point and set the status to `hit face <faceIndex>`",
+      "action": "Click a visible point on the canopy and inspect the hit-marker object and status text.",
+      "expected": "A separate object named hit-marker exists at the ray intersection, is not a child of the canopy, and the status matches `hit face <integer>`. (Tolerance: Face index integer; marker position ±0.01 m.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Provide a “Reset view” button that restores the camera position and target exactly.",
+      "action": "Change the camera view, then click Reset view and inspect the camera position and target.",
+      "expected": "The camera position is (6, 5, 8) and the target is (0, 1, 0). (Tolerance: ±0.001 m.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "linearly animate a multiplier m from 1.0 to 0.0 and back to 1.0 over exactly 2.0 seconds",
+      "action": "Click Sweep, sample the canopy amplitude at 1.0 s and 2.1 s after the click, then click Stop.",
+      "expected": "At 1.0 s the amplitude is approximately 0.0; at 2.1 s the amplitude is restored to 0.6 and m=1.0; Stop restores m=1.0. (Tolerance: Amplitude ±0.05; timing ±0.1 s.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Expose `window.setCanopyParams({span, depth, folds, amplitude, baseHeight})` to set all five parameters, clamp them to the ranges above, rebuild the canopy, and return the same status string shown in the status area.",
+      "action": "Call window.setCanopyParams({span:20, depth:0, folds:1, amplitude:2, baseHeight:-1}) and then window.getCanopyStats().",
+      "expected": "Parameters clamp to S=10, D=1, N=2, A=1.5, H=0; the returned status contains S=10 D=1 N=2 A=1.5 H=0 vertices=6 triangles=4; getCanopyStats reports 6 vertices, 4 triangles, bbox min [-5, -1.5, -0.5], max [5, 1.5, 0.5]. (Tolerance: Counts exact; bounds ±0.001 m; numeric values exact.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "setCanopyParams",
+      "signature": "setCanopyParams({span, depth, folds, amplitude, baseHeight})",
+      "description": "Sets span, depth, folds, amplitude, and baseHeight; clamps to the documented ranges; rebuilds the canopy; returns the status string.",
+      "returns": "string"
+    },
+    {
+      "name": "getCanopyStats",
+      "signature": "getCanopyStats()",
+      "description": "Returns current parameters, vertex/triangle counts, and world-space bounding box for the canopy.",
+      "returns": "object"
+    }
+  ]
+}

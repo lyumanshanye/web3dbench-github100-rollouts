@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 39,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+        "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+      ],
+      "reason": "The main requested result is visibly present: both records appear as solid, recognizable 3D solids that rotate. Exact record-derived dimensions, uniform frame deltas, deterministic reload state, and unchanged camera/lights remain unverified, leaving a specific verification gap.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+        "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+      ],
+      "reason": "The requested automatic spin works visibly and consistently across the tested views, with no required manual controls in the brief. Exact speed equality and deterministic reload behavior could not be measured through the available UI.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-04-28-516Z.jpeg",
+        "evidence/page-2026-11-27T19-04-36-939Z.jpeg",
+        "evidence/page-2026-11-27T19-05-36-269Z.jpeg"
+      ],
+      "reason": "The box and torus render with coherent three-dimensional form, visible depth, shading, and occlusion across several orientations. Exact per-record geometry parameters and camera/light preservation could not be inspected, and the objects overlap in some views.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-05-36-269Z.jpeg",
+        "evidence/page-2026-11-27T19-05-09-019Z.jpeg",
+        "evidence/page-2026-11-27T19-05-39-453Z.jpeg"
+      ],
+      "reason": "The page loads and continues rendering after reloads at both tested viewports, and the background asset loaded successfully. A narrow-layout clipping issue and nonblocking console warnings remain.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-04-33-114Z.jpeg",
+        "evidence/page-2026-11-27T19-05-09-019Z.jpeg"
+      ],
+      "reason": "The starfield, contrasting solid colors, and shaded geometry form a coherent minimal gallery presentation. The lack of labels and the mobile clipping reduce polish but do not make the scene unreadable.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 6
+}

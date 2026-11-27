@@ -1,0 +1,13 @@
+Build a single-page Three.js app called **Vortex Loom** that plays back a deterministic 3D tracer animation through an analytic vortex field. Use the clean starter; no network requests, model files, or textures. Units are meters, Y is up, and the floor is the plane y = 0.
+
+1. **Scene and camera.** Add a perspective camera with fov 50 at (0, 6, 12) looking at (0, 1.5, 0), a 10×10 m ground grid at y = 0, and an ambient light plus a directional light. The simulation domain is the box x ∈ [-4, 4], y ∈ [0, 3], z ∈ [-4, 4]; draw its twelve edges as a LineSegments box so the domain is visible.
+
+2. **Velocity field.** Two vertical vortex columns plus a lift term define the field at point p = (x, y, z) and time t. Column 1 has center c1 = (-1.5, 1.5, 0) and axis a1 = (0, 1, 0); column 2 has center c2 = (1.5, 1.5, 0) and axis a2 = (0, -1, 0). Both use core radius r = 1.2. For each column, d = p - c_k, w = exp(-(d·d) / 2.88), and v_k = s_k(t) · w · (a_k × d). The total velocity is v = v1 + v2 + (0, L(t), 0).
+
+3. **Timeline data.** Strengths and lift come from this inline keyframe table, linearly interpolated in t and clamped outside the range: [{t:0, s1:1.0, s2:-0.6, L:0.0}, {t:2, s1:1.6, s2:-1.2, L:0.4}, {t:4, s1:0.4, s2:-0.2, L:0.9}, {t:6, s1:1.2, s2:-1.0, L:0.2}]. Playback spans t ∈ [0, 6] seconds.
+
+4. **Tracers.** Create exactly 240 tracers as one THREE.InstancedMesh of SphereGeometry(0.03, 8, 6). Initial positions are three horizontal rings of 80 tracers each at y = 0.5, 1.5, and 2.5, radius 2.6, where tracer index k within a ring sits at angle θ = 2πk/80, giving position (2.6·cos θ, y, 2.6·sin θ). Tracer 0 must start at (2.6, 0.5, 0).
+
+5. **Integration and playback.** Advance with fixed-step RK2 (midpoint) at dt = 1/60 s. Playback starts paused at t = 0. While playing, each animation frame advances exactly one step. A timeline slider (range 0 to 6, step 1/60 s) snaps to the nearest fixed-step grid, sets t = round(sliderValue/dt)·dt, and re-simulates from t = 0 with floor(t/dt) fixed steps, so every t is reproducible. A Play/Pause button toggles playback; reaching t = 6 stops playback and holds the final state. After each step, clamp every tracer position into the domain box.
+
+6. **State logging.** Expose window.log_state() returning {t, playing, count, field, particles}: t in seconds rounded to 3 decimals, count is 240, field is {s1, s2, L} rounded to 4 decimals, and particles lists the first 5 tracers as {i, x, y, z, speed} with coordinates rounded to 4 decimals and speed = |v| at that tracer's position and the current t, rounded to 4 decimals.

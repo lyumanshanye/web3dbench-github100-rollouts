@@ -1,0 +1,118 @@
+{
+  "version": "3.0",
+  "task": "editing-79ae4359ef67",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Each tick advances the global time by dt * speed * 0.5.",
+      "action": "Call window.resetSimulation(), then window.simulateSteps(120) with metaController.speed at its default 1.0, then read window.log_stat().time.",
+      "expected": "log_stat().time equals 1.0 (120 ticks * (1/60) * 1.0 * 0.5). (Tolerance: ±1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "Field-space x, y, z are the raw addBall arguments in [0,1].",
+      "action": "Call window.resetSimulation() and read window.log_stat().balls[0] (ball index 0 at time 0).",
+      "expected": "balls[0].x = 0.5, balls[0].y = 0.77, balls[0].z = 0.77, matching the preserved updateCubes formula at i=0, time=0. (Tolerance: ±1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "worldX = (2x - 1) * 700, worldY = 700 + (2y - 1) * 700, worldZ = (2z - 1) * 700",
+      "action": "After window.resetSimulation(), read window.log_stat().balls[0].worldX/worldY/worldZ and compare against the stated mapping applied to (0.5, 0.77, 0.77).",
+      "expected": "worldX = 0, worldY = 1078, worldZ = 378. (Tolerance: ±1e-3)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "When numBlobs is 0, add no balls; log_stat().ballCount must be 0 and balls must be [].",
+      "action": "Set metaController.numBlobs = 0, call window.resetSimulation(), then read window.log_stat().ballCount and window.log_stat().balls.",
+      "expected": "ballCount is 0 and balls is an empty array. (Tolerance: exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "metaController.cameraReset() must set camera.position to (0, 0, 5000), set controls.target to (0, 0, 0), and call controls.update().",
+      "action": "Move camera.position to (100, 200, 300) and controls.target to (5, 5, 5), call metaController.cameraReset(), then read camera.position and controls.target.",
+      "expected": "camera.position is (0, 0, 5000) and controls.target is (0, 0, 0). (Tolerance: ±1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "The animation loop and the metaball simulation must start during init(), not inside the JSONLoader success callback.",
+      "action": "Reload the page with the request to assets/models/meta_stand_geo.json aborted or 404'd, then check window.log_stat, the #container display style, and whether log_stat().time increases across successive frames.",
+      "expected": "window.log_stat is a function, #container has display: block, and log_stat().time strictly increases over several animation frames without the stand model.",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "log_stat",
+      "signature": "window.log_stat()",
+      "description": "Returns a JSON-serializable snapshot of simulation and scene state: time, speed, numBlobs, resolution, isolation, paused, ballCount, balls (field-space and world-space), bounds, and camera position.",
+      "returns": "object"
+    },
+    {
+      "name": "simulateSteps",
+      "signature": "window.simulateSteps(n)",
+      "description": "Advances the simulation by exactly n fixed ticks of dt = 1/60 s (ignoring paused), rebuilds the metaball field, and returns the new time rounded to 6 decimals.",
+      "returns": "number"
+    },
+    {
+      "name": "resetSimulation",
+      "signature": "window.resetSimulation()",
+      "description": "Resets time to 0, sets paused to true, clears the metaball field, and rebuilds it at time 0.",
+      "returns": "void"
+    }
+  ]
+}

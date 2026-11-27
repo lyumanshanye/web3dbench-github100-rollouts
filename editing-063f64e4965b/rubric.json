@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "editing-063f64e4965b",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "When I pause, every planet's orbit and spin should freeze",
+      "action": "Click Pause, record a planet orbit group's rotation.y and its child mesh rotation.y, wait 1s, then read both values again.",
+      "expected": "Both the orbit-group rotation and the planet-mesh rotation are unchanged within 0.001 rad while paused. (Tolerance: 0.001 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T02",
+      "requirement": "when I resume, they should continue from exactly where they stopped, without jumping",
+      "action": "Pause, record a planet orbit group's rotation.y and its child mesh rotation.y, wait 1s, click Resume, and immediately read both values again.",
+      "expected": "Both rotations at resume are within 0.01 rad of the paused values, with no visible phase jump. (Tolerance: 0.01 rad)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "The speed picker should scale the simulation clock, so 2x makes the orbits and spins advance twice as fast and 0.5x makes them half as fast.",
+      "action": "At 1x, measure the change in a planet orbit group's rotation.y and its child mesh rotation.y over 1s; repeat at 2x and 0.5x.",
+      "expected": "For both orbit and spin, the 2x delta is about 2 times the 1x delta, and the 0.5x delta is about 0.5 times the 1x delta. (Tolerance: ±10%)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Also show a small \"Day\" readout that starts at 0.0 when I click GO AHEAD and uses 1 real second at 1x = 10 simulated days, displayed to one decimal place; pausing should stop the day count and changing speed should scale it.",
+      "action": "Click GO AHEAD, read the Day HUD, wait 2s at 1x, read it again, pause for 1s and read it, then resume at 2x for 1s and read it.",
+      "expected": "Initial Day is 0.0; after 2s at 1x it is about 20.0 days; while paused it stays within 0.2 days; at 2x for 1s it advances about 20.0 days. (Tolerance: ±2.0 days for rate checks; ±0.2 days while paused)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Please keep the existing double-click planet info modal and camera controls working.",
+      "action": "Double-click a planet and verify the modal opens with a non-empty name; then drag the canvas and verify the camera orbit responds.",
+      "expected": "The planet info modal opens with a non-empty name, and the existing camera orbit controls still respond to drag.",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "getSimulationState",
+      "signature": "window.getSimulationState = function()",
+      "description": "Returns the current pause flag, speed multiplier, and simulated day count for deterministic evaluation.",
+      "returns": "{ paused: boolean, speed: number, days: number }"
+    }
+  ]
+}

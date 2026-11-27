@@ -1,0 +1,79 @@
+{
+  "version": "3.0",
+  "task": "creation-d573f37470f5",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "three 0.3 × 0.3 × 0.2 bricks centered at x = -0.5, 0, 0.5, y = 0.5, z = -0.5.",
+      "action": "Load the page, wait for the scene to initialize, and inspect the brick meshes in the live scene.",
+      "expected": "Exactly three brick meshes exist; each has dimensions 0.3 × 0.3 × 0.2 m and centers at (-0.5,0.5,-0.5), (0,0.5,-0.5), and (0.5,0.5,-0.5). (Tolerance: ±0.01 m for dimensions and centers)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Step pauses and advances exactly 0.1 s",
+      "action": "From the initial paused state, press Step once and read `window.getRallyState()`.",
+      "expected": "`time` is 0.1 s, `playing` is false, and `ball` is at (-0.4, 0.5, 0.5). (Tolerance: time ±0.001 s; position ±0.01 m)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Count a hit when the ball’s center enters a brick’s box, count each brick at most once per loop, and reset the count when the loop wraps.",
+      "action": "Step repeatedly to t = 2.0, 2.5, 3.0, and 4.0 s and read `hits` after each step.",
+      "expected": "`hits` is 1 at 2.0 s, 2 at 2.5 s, 3 at 3.0 s, and 0 at 4.0 s after the loop wraps. (Tolerance: exact integer hit counts; time ±0.001 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose `window.getRallyState()` returning `{time, ball:[x,y,z], hits, playing}`.",
+      "action": "Call `window.getRallyState()` after load and after a few Step presses.",
+      "expected": "The function exists and returns an object with numeric `time`, a three-number `ball` array, integer `hits`, and boolean `playing`; values match the visible replay state. (Tolerance: exact keys and types; numeric values ±0.01)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

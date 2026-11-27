@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "editing-501e0329adc2",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add `window.terrainHeightAt(x, z)`, a pure function returning a Number",
+      "action": "In the running page, call window.terrainHeightAt(0, 0) and read the returned value.",
+      "expected": "Returns 0 (valley, general and details terms all vanish at the origin). (Tolerance: abs <= 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "h = 2 * (0.4 * valley + general + details)",
+      "action": "Call window.terrainHeightAt(1, 0) and compare against the value derived from the stated formula.",
+      "expected": "Returns approximately 0.25019018 (general 0.11755705 + details 0.00753804, doubled). (Tolerance: abs <= 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "clamp both arguments into that range before evaluating",
+      "action": "Call window.terrainHeightAt(9, 0) and window.terrainHeightAt(5, 0) and compare the two results.",
+      "expected": "Both calls return the same value, because x = 9 is clamped to x = 5 before evaluation. (Tolerance: abs <= 1e-9)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Repeated probes move the existing objects; they never accumulate.",
+      "action": "Call window.probeAt(1, 0), traverse window.scene for objects named 'probe-marker' and 'probe-stem', read the marker world position and the stem's world-space endpoints (apply the line's matrixWorld to its geometry positions), then call window.probeAt(0, 0) and re-count both objects and read the marker world position again.",
+      "expected": "After the first probe exactly one 'probe-marker' (SphereGeometry radius 0.08) and one 'probe-stem' exist; the marker world position is (1, 0.25019018, 0) and the stem's world-space endpoints are (1, 0, 0) and (1, 0.25019018, 0). After the second probe the counts are still exactly one each and the marker world position is (0, 0, 0). (Tolerance: counts exact; positions abs <= 1e-6 per axis)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Before any probe, return `{ hasProbe: false, x: 0, z: 0, height: 0, band: 0 }`.",
+      "action": "Reload the page, before any probe traverse window.scene for 'probe-marker' and 'probe-stem' and call window.log_stat(); then call const r = window.probeAt(0, 0) and compare r with window.log_stat().",
+      "expected": "Before probing, no 'probe-marker' or 'probe-stem' exists and log_stat() returns { hasProbe: false, x: 0, z: 0, height: 0, band: 0 }. After probeAt(0, 0), the returned object deep-equals log_stat(), which reports hasProbe true, x 0, z 0, height 0, band 74 (floor(0.585 * 128)). (Tolerance: band exact; height abs <= 1e-6; object fields exact)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "On `pointerdown` on `canvas.webgl`, raycast only against `terrain.mesh`; the full-screen overlay plane must not intercept the ray.",
+      "action": "Project the world point (1, 0, 0) through the live camera to screen coordinates, dispatch a pointerdown event at that position on canvas.webgl, then read window.log_stat().",
+      "expected": "log_stat() reports hasProbe true with x approximately 1 and z approximately 0, matching the terrain hit; a whole-scene raycast would instead hit the full-screen overlay plane and report different x,z, and exactly one 'probe-marker' exists. (Tolerance: x,z abs <= 1e-3; counts exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Do not modify the GLSL shaders, the terrain geometry, the uniforms, the post-processing chain, the camera presets, or the Guify panel.",
+      "action": "Inspect terrain.mesh geometry parameters, terrain.mesh.scale, the terrain uniform values and the camera fov after the change.",
+      "expected": "terrain.mesh still uses a PlaneGeometry with 1000x1000 segments, scale is (10, 10, 10), uElevation is 2 and uTextureFrequency is 10, and the camera fov is still 75. (Tolerance: exact)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

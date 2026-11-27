@@ -1,0 +1,95 @@
+{
+  "version": "3.0",
+  "task": "creation-17ba9dbcf7be",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Put a procedural globe of radius 5 at the origin, Y up, and name the globe mesh globe.",
+      "action": "Inspect the live scene for a mesh named globe and measure its bounding sphere.",
+      "expected": "A globe mesh named globe exists, is centered at (0,0,0), and has radius 5.0 world units. (Tolerance: ±0.05 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Place each site using this mapping: x = 5*cos(lat)*cos(lon), y = 5*sin(lat), z = -5*cos(lat)*sin(lon), with lat and lon in degrees. Each site gets a thin bar that starts on the globe surface and points straight outward; make its height 0.1 units per case and name it bar-<siteId> (for example bar-new-york).",
+      "action": "At initial load on day 0, find the five bar meshes named bar-new-york, bar-london, bar-tokyo, bar-sydney, and bar-nairobi; for each, measure its base position, its axis direction, and its outward length.",
+      "expected": "All five bars exist; each base lies on the radius-5 sphere at the point given by the stated lat/lon mapping, and each bar's axis is the normalized base vector; day-0 heights are 1.0, 0.5, 0.8, 1.2, and 0.4 world units respectively. (Tolerance: base ±0.05; direction within 1 degree; height ±0.02 world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Playing should step one day per second and loop.",
+      "action": "Click play from day 0, wait about 1.1 seconds, then call window.logPlaybackState(); continue playback through day 3 and one more second.",
+      "expected": "The reported day advances to 1 and playing remains true; continued playback wraps from day 3 back to day 0. (Tolerance: day integer exact; timing ±0.3 s)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "A reset button should return to day 0 and pause.",
+      "action": "Set the slider to day 3, start playback, then click reset.",
+      "expected": "The day returns to 0, playing becomes false, and the five bar heights return to their day-0 values. (Tolerance: day exact; heights ±0.02 world units)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Please expose window.logPlaybackState() returning the current day and whether it is playing.",
+      "action": "Call window.logPlaybackState() before and after pressing play.",
+      "expected": "It returns an object with an integer day in 0..3 and a boolean playing flag that changes from false to true. (Tolerance: exact types and value ranges)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ],
+  "required_functions": [
+    {
+      "name": "logPlaybackState",
+      "signature": "window.logPlaybackState()",
+      "description": "Returns an object with the current integer day (0-3) and a boolean playing flag.",
+      "returns": "{ day: number, playing: boolean }"
+    }
+  ]
+}
