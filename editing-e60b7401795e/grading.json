@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 50.0,
+  "browser_calls": 90,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-54-272Z.jpeg",
+        "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+        "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+      ],
+      "reason": "Mouse raycast, scripted A→B→C placement, logging, and reset counters work. However, the 180-unit welding rule fails and triangle geometry was observed as all-zero, leaving substantial task requirements unmet.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-50-900Z.jpeg",
+        "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+        "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+      ],
+      "reason": "Mouse placement, orbit/zoom, scripted placement, repeat triangle creation, and reload respond visibly. However, welding feedback and the required reset/recovery behavior fail: snapped never became true for the tested near points, and a triangle remained displayed after reset/reload with empty logged state.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-54-272Z.jpeg",
+        "evidence/page-2026-11-27T19-29-46-588Z.jpeg",
+        "evidence/page-2026-11-27T19-23-21-093Z.jpeg"
+      ],
+      "reason": "The ground grid has coherent perspective and orbit parallax, and the blue material is visible. A replayed triangle with vertices (0,0,0), (100,0,0), and (540,0,540) rendered as a narrow line toward the horizon instead of a filled triangle connecting those points, revealing a major spatial geometry failure.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+        "evidence/page-2026-11-27T19-23-35-820Z.jpeg",
+        "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+      ],
+      "reason": "The page loads, reloads, and remains interactive without crashes, and repeated placement works. Reset/reload repeatedly leaves stale visible geometry with zero logged state and a major narrow-layout UI obstruction, which are major repeat-operation and mobile problems.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-44-465Z.jpeg",
+        "evidence/page-2026-11-27T19-23-35-820Z.jpeg",
+        "evidence/page-2026-11-27T19-24-19-605Z.jpeg"
+      ],
+      "reason": "The dark monochrome workspace has a readable, coherent core style and blue triangle highlights. On mobile the large help panel covers a major part of the canvas and the scene is cropped, creating an obvious layout inconsistency.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 15
+}

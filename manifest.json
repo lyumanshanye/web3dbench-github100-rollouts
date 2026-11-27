@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-27T19:33:47+00:00",
+  "updated_at": "2026-11-27T19:41:21+00:00",
   "total": 100,
-  "completed": 87,
+  "completed": 88,
   "projects": [
     {
       "id": "1255c78c-1ba7-5639-87c6-cb4495f3a9d7",
@@ -880,7 +880,7 @@
       "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
       "seed_id": null,
       "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
-      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -1518,7 +1518,7 @@
       "source": "frenski/threegraphs-lib",
       "seed_id": null,
       "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8",
-      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -1671,7 +1671,7 @@
       "source": "rock-biter/vertigo-effect-01",
       "seed_id": null,
       "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
-      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2489,7 +2489,7 @@
       "source": "inannan423/csspano",
       "seed_id": null,
       "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2567,7 +2567,7 @@
       "source": "morandd/aframe-heatmap3d",
       "seed_id": null,
       "source_url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2641,7 +2641,7 @@
       "source": "zalomea/aframe-ar-camera-component",
       "seed_id": null,
       "source_url": "https://github.com/zalomea/aframe-ar-camera-component/tree/7520ea79609abb5f82809ec7743745a25637bf9c",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2715,7 +2715,7 @@
       "source": "arscan/encom-globe",
       "seed_id": null,
       "source_url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2732,7 +2732,7 @@
       "source": "ASouthernCat/simple-muscle-car",
       "seed_id": null,
       "source_url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2816,7 +2816,7 @@
       "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
       "seed_id": null,
       "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2896,7 +2896,7 @@
       "source": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
       "seed_id": null,
       "source_url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -2913,7 +2913,7 @@
       "source": "ProProgramming101/PolySnap",
       "seed_id": null,
       "source_url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -3006,7 +3006,7 @@
       "source": "nicoptere/FluffyPredator",
       "seed_id": null,
       "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -3023,7 +3023,7 @@
       "source": "chenzlabs/stats-in-vr",
       "seed_id": null,
       "source_url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3104,7 +3104,7 @@
       "source": "mathiasbno/three-starmap",
       "seed_id": null,
       "source_url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3117,11 +3117,72 @@
       "preview_url": "editing-e60b7401795e/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 50.0,
+        "browser_calls": 90,
+        "end_to_end_Q_vlm": 0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-22-54-272Z.jpeg",
+              "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+              "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+            ],
+            "reason": "Mouse raycast, scripted A→B→C placement, logging, and reset counters work. However, the 180-unit welding rule fails and triangle geometry was observed as all-zero, leaving substantial task requirements unmet.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-22-50-900Z.jpeg",
+              "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+              "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+            ],
+            "reason": "Mouse placement, orbit/zoom, scripted placement, repeat triangle creation, and reload respond visibly. However, welding feedback and the required reset/recovery behavior fail: snapped never became true for the tested near points, and a triangle remained displayed after reset/reload with empty logged state.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-22-54-272Z.jpeg",
+              "evidence/page-2026-11-27T19-29-46-588Z.jpeg",
+              "evidence/page-2026-11-27T19-23-21-093Z.jpeg"
+            ],
+            "reason": "The ground grid has coherent perspective and orbit parallax, and the blue material is visible. A replayed triangle with vertices (0,0,0), (100,0,0), and (540,0,540) rendered as a narrow line toward the horizon instead of a filled triangle connecting those points, revealing a major spatial geometry failure.",
+            "score": 2
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-23-11-826Z.jpeg",
+              "evidence/page-2026-11-27T19-23-35-820Z.jpeg",
+              "evidence/page-2026-11-27T19-25-48-000Z.jpeg"
+            ],
+            "reason": "The page loads, reloads, and remains interactive without crashes, and repeated placement works. Reset/reload repeatedly leaves stale visible geometry with zero logged state and a major narrow-layout UI obstruction, which are major repeat-operation and mobile problems.",
+            "score": 2
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-22-44-465Z.jpeg",
+              "evidence/page-2026-11-27T19-23-35-820Z.jpeg",
+              "evidence/page-2026-11-27T19-24-19-605Z.jpeg"
+            ],
+            "reason": "The dark monochrome workspace has a readable, coherent core style and blue triangle highlights. On mobile the large help panel covers a major part of the canvas and the scene is cropped, creating an obvious layout inconsistency.",
+            "score": 2
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": false,
+        "runtime_status": "PASS",
+        "scene_status": "FAIL",
+        "verified_images": 15
+      },
       "source": "marcteys/okyp",
       "seed_id": null,
       "source_url": "https://github.com/marcteys/okyp/tree/21b1fcce0ce6e2f7b66fb34108c9c62fecf63246",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3199,7 +3260,7 @@
       "source": "nicoptere/FluffyPredator",
       "seed_id": null,
       "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3276,7 +3337,7 @@
       "source": "remojansen/remojansen.github.io",
       "seed_id": null,
       "source_url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3354,7 +3415,7 @@
       "source": "wadetb/subd",
       "seed_id": null,
       "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3435,7 +3496,7 @@
       "source": "rapyuta-robotics/amphion",
       "seed_id": null,
       "source_url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3517,7 +3578,7 @@
       "source": "brunosimon/experiment-holographic-terrain",
       "seed_id": null,
       "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3534,7 +3595,7 @@
       "source": "wadetb/subd",
       "seed_id": null,
       "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3558,14 +3619,16 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Raycast Planet Picking and Camera Focus",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "editing-05a5d4675bf2/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
       "grade": null,
       "source": "ANONYMOUS-U7P4L/BEST",
       "seed_id": null,
-      "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
+      "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": []
     },
     {
       "id": "bb4eb68e-3c8d-53c5-80d7-6051c5831a81",
@@ -3642,7 +3705,7 @@
       "source": "dumitrux/solar-system-threejs",
       "seed_id": null,
       "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3735,7 +3798,7 @@
       "source": "pinelix74/globe_hotspot",
       "seed_id": null,
       "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3826,7 +3889,7 @@
       "source": "liemhy-dev/looping_city",
       "seed_id": null,
       "source_url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3843,7 +3906,7 @@
       "source": "pschatzmann/jupyterlab-viewer-3d",
       "seed_id": null,
       "source_url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3860,7 +3923,7 @@
       "source": "liemhy-dev/looping_city",
       "seed_id": null,
       "source_url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -3938,7 +4001,7 @@
       "source": "kwb020312/ChobbyRoom",
       "seed_id": null,
       "source_url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4018,7 +4081,7 @@
       "source": "dgreenheck/threejs-vibecode-rpg",
       "seed_id": null,
       "source_url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4105,7 +4168,7 @@
       "source": "sdf963963a/pano",
       "seed_id": null,
       "source_url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4183,7 +4246,7 @@
       "source": "umangbhalodiya/ThreeJs-3d-Globe",
       "seed_id": null,
       "source_url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4267,7 +4330,7 @@
       "source": "yomotsu/threejs-examples",
       "seed_id": null,
       "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4318,7 +4381,7 @@
       "source": "huningxin/depthcam_three.js",
       "seed_id": null,
       "source_url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4346,11 +4409,70 @@
       "preview_url": "creation-4d278337486c/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 55.0,
+        "browser_calls": 186,
+        "end_to_end_Q_vlm": 55.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+              "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+              "evidence/page-2026-11-27T19-31-48-328Z.jpeg"
+            ],
+            "reason": "A main interactive flow works, but substantial required contracts fail: front/back face names are reversed, the specified center picks fail, pointer picking is vertically offset, and the visible grid is missing its outer segments.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-31-48-328Z.jpeg",
+              "evidence/page-2026-11-27T19-30-20-107Z.jpeg",
+              "evidence/page-2026-11-27T19-25-58-572Z.jpeg"
+            ],
+            "reason": "Single actions work and repeated drag/wheel operations remain responsive, but picking is offset from the visible grid, the required front/back center picks are reversed, and recovery after set_view does not reliably produce the correct center tile.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+              "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+              "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+            ],
+            "reason": "The initial and rotated views demonstrate coherent inward-facing cube depth, occlusion, and perspective, but faces are mislabeled relative to the required axes and the 4x4 grid omits its outer edges. Camera state and the visible face arrangement otherwise remain consistent.",
+            "score": 2
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+              "evidence/page-2026-11-27T19-31-44-717Z.jpeg"
+            ],
+            "reason": "Desktop and mobile views load and remain interactive, repeated drag/wheel and reload checks do not crash, and local resources return 200 with no application console errors. The mobile heading clip is a local nonblocking layout issue.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+              "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+            ],
+            "reason": "Typography, the dark readout, crosshair, distinct face colors, and full-screen perspective form a coherent picker presentation, and tile feedback is legible. The remaining local defect is the mobile title being clipped by the readout.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 16
+      },
       "source": "avansel/viewer",
       "seed_id": null,
       "source_url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4498,7 +4620,7 @@
       "source": "takumifukasawa/threejsSoftParticleDemo",
       "seed_id": null,
       "source_url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4515,7 +4637,7 @@
       "source": "yomotsu/threejs-examples",
       "seed_id": null,
       "source_url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4532,7 +4654,7 @@
       "source": "DomonJi/panoVR",
       "seed_id": null,
       "source_url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4549,7 +4671,7 @@
       "source": "Jossyboydgenius/Fizziy",
       "seed_id": null,
       "source_url": "https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4628,7 +4750,7 @@
       "source": "ankitjha2603/solar-system3D",
       "seed_id": null,
       "source_url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4705,7 +4827,7 @@
       "source": "dumitrux/solar-system-threejs",
       "seed_id": null,
       "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4796,7 +4918,7 @@
       "source": "yasmeen2001234/r3f-Third-person-joysticks",
       "seed_id": null,
       "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4877,7 +4999,7 @@
       "source": "DomonJi/panoVR",
       "seed_id": null,
       "source_url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -4956,7 +5078,7 @@
       "source": "extraymond/aframe-mouse-dragndrop",
       "seed_id": null,
       "source_url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5128,7 +5250,7 @@
       "source": "johnhckuo/Island_Generator",
       "seed_id": null,
       "source_url": "https://github.com/johnhckuo/Island_Generator/tree/73aab094244d4ef5f4717f3766c3da4846a0c5be",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5203,7 +5325,7 @@
       "source": "huningxin/depthcam_three.js",
       "seed_id": null,
       "source_url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5279,7 +5401,7 @@
       "source": "pinelix74/globe_hotspot",
       "seed_id": null,
       "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5358,7 +5480,7 @@
       "source": "ankitjha2603/solar-system3D",
       "seed_id": null,
       "source_url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5434,7 +5556,7 @@
       "source": "mattrei/aframe-tangram-terrain-component",
       "seed_id": null,
       "source_url": "https://github.com/mattrei/aframe-tangram-terrain-component/tree/b9abeccca5db4b371718a9bda4060ab43ad4cc4c",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5466,7 +5588,7 @@
       "source": "neungkl/fire-simulation",
       "seed_id": null,
       "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5540,7 +5662,7 @@
       "source": "Teddy55Codes/BlochSphere",
       "seed_id": null,
       "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5620,7 +5742,7 @@
       "source": "brunosimon/webgl-black-hole",
       "seed_id": null,
       "source_url": "https://github.com/brunosimon/webgl-black-hole/tree/7dcca99dae1346472d77a76f7f4f12b0f68c6512",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5652,7 +5774,7 @@
       "source": "Teddy55Codes/BlochSphere",
       "seed_id": null,
       "source_url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5734,7 +5856,7 @@
       "source": "ZentiNext/GameProject",
       "seed_id": null,
       "source_url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5815,7 +5937,7 @@
       "source": "wass08/r3f-sims-online-part-4",
       "seed_id": null,
       "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5893,7 +6015,7 @@
       "source": "forge-gfx/forge-react-r3f",
       "seed_id": null,
       "source_url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     },
     {
@@ -5971,7 +6093,7 @@
       "source": "ANONYMOUS-U7P4L/BEST",
       "seed_id": null,
       "source_url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
-      "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
       "skipped_assets": []
     }
   ]

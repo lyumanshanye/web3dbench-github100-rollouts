@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 55.0,
+  "browser_calls": 186,
+  "end_to_end_Q_vlm": 55.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+        "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+        "evidence/page-2026-11-27T19-31-48-328Z.jpeg"
+      ],
+      "reason": "A main interactive flow works, but substantial required contracts fail: front/back face names are reversed, the specified center picks fail, pointer picking is vertically offset, and the visible grid is missing its outer segments.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-31-48-328Z.jpeg",
+        "evidence/page-2026-11-27T19-30-20-107Z.jpeg",
+        "evidence/page-2026-11-27T19-25-58-572Z.jpeg"
+      ],
+      "reason": "Single actions work and repeated drag/wheel operations remain responsive, but picking is offset from the visible grid, the required front/back center picks are reversed, and recovery after set_view does not reliably produce the correct center tile.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+        "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+        "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+      ],
+      "reason": "The initial and rotated views demonstrate coherent inward-facing cube depth, occlusion, and perspective, but faces are mislabeled relative to the required axes and the 4x4 grid omits its outer edges. Camera state and the visible face arrangement otherwise remain consistent.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+        "evidence/page-2026-11-27T19-31-44-717Z.jpeg"
+      ],
+      "reason": "Desktop and mobile views load and remain interactive, repeated drag/wheel and reload checks do not crash, and local resources return 200 with no application console errors. The mobile heading clip is a local nonblocking layout issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+        "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+      ],
+      "reason": "Typography, the dark readout, crosshair, distinct face colors, and full-screen perspective form a coherent picker presentation, and tile feedback is legible. The remaining local defect is the mobile title being clipped by the readout.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 16
+}
