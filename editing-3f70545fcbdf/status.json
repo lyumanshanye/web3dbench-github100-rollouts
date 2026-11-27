@@ -8,7 +8,68 @@
   "preview_url": "editing-3f70545fcbdf/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 70.0,
+    "browser_calls": 83,
+    "end_to_end_Q_vlm": 70.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-19-053Z.jpeg",
+          "evidence/page-2026-11-27T19-16-39-746Z.jpeg",
+          "evidence/page-2026-11-27T19-17-19-789Z.jpeg"
+        ],
+        "reason": "The central requested flows are delivered: layer changes reuse the same globe and Earth mesh, retain one canvas and RAF loop, swap the normalized texture, and keep drag/auto-spin functional. The pin and globeState contract also pass. Camera zoom's distance contract could not be verified, and the required pin is nearly indistinguishable visually, leaving a substantial visual/control gap.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-00-545Z.jpeg",
+          "evidence/page-2026-11-27T19-16-39-746Z.jpeg",
+          "evidence/page-2026-11-27T19-17-48-924Z.jpeg"
+        ],
+        "reason": "Layer selection and repeated switching provide clear texture and highlight feedback, and drag plus resumed spin work. However, keyboard focus never reached a layer icon; zoom produced no observable, verifiable feedback; and the faint pin does not clearly communicate the requested surface-attachment feature through normal viewing.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-19-053Z.jpeg",
+          "evidence/page-2026-11-27T19-16-39-746Z.jpeg",
+          "evidence/page-2026-11-27T19-17-41-569Z.jpeg"
+        ],
+        "reason": "The Earth sphere, depth rim, mapped surface, and pin placement are geometrically coherent. Across multiple views the pin's world position rotates around the radius-200 equator while its local transform remains fixed. The major visual gap is that the tiny orange pin is hard to see against the changing global textures.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-26-573Z.jpeg",
+          "evidence/page-2026-11-27T19-18-35-979Z.jpeg",
+          "evidence/page-2026-11-27T19-17-41-569Z.jpeg"
+        ],
+        "reason": "Repeated desktop and mobile layer switches, drag, and reloads remained usable with exactly one canvas. Network requests returned 200 and no application errors appeared. Local issues remain: mobile clips and overlays the globe, icons lack keyboard focus, and the RAF observed here advanced at roughly 10-21 callbacks per second with draw-step clustering, creating selectable, action-dependent visual steps despite a single chain.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-59-557Z.jpeg",
+          "evidence/page-2026-11-27T19-16-51-102Z.jpeg",
+          "evidence/page-2026-11-27T19-17-41-569Z.jpeg"
+        ],
+        "reason": "The visualization has a coherent presentation: high-contrast scientific textures, a luminous atmospheric rim, and a compact icon rail. Layer states are visually distinct, but the almost invisible pin weakens the requested detail and mobile framing is clipped.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "umangbhalodiya/ThreeJs-3d-Globe",
   "seed_id": null,
   "source_url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002",

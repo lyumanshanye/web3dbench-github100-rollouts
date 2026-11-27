@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3eee2" />
+    <title>Flavor Parade</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-704dbc61c336/site/assets/index-CQfmYK-C.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-704dbc61c336/site/assets/index-u4ltQX4Y.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Five-past-twelve · A tiny 3D loop</p>
+        <h1>Flavor<br /><em>Parade</em></h1>
+        <p class="lede">
+          Five little cans, one diagonal glide, and a whole lot of fizz.
+          Every trip takes exactly twelve seconds.
+        </p>
+        <div class="legend" aria-label="Flavor colors">
+          <span><i style="--swatch: #ed6a45"></i>Citrus</span>
+          <span><i style="--swatch: #e6b422"></i>Lemon</span>
+          <span><i style="--swatch: #4f9e76"></i>Lime</span>
+          <span><i style="--swatch: #6d82c3"></i>Berry</span>
+          <span><i style="--swatch: #c86f9d"></i>Grape</span>
+        </div>
+      </header>
+
+      <section class="stage-card" aria-label="3D flavor parade">
+        <div class="stage-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="status-text">Playing</span>
+        </div>
+        <div class="stage-hint">Drag to orbit · Scroll to zoom</div>
+        <div id="scene" class="scene"></div>
+        <div class="readout" aria-live="polite">
+          <div class="time-block">
+            <span class="readout-label">Timeline</span>
+            <span id="time-text" class="time-text">00.00<span>s</span></span>
+          </div>
+          <div class="progress-ticks" aria-hidden="true">
+            <span>0</span><span>3</span><span>6</span><span>9</span><span>12</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play-toggle" class="button button-primary" type="button">
+            <span class="icon" id="play-icon" aria-hidden="true">❚❚</span>
+            <span id="play-label">Pause</span>
+          </button>
+          <div class="scrub-wrap">
+            <label for="scrubber" class="sr-only">Timeline</label>
+            <input
+              id="scrubber"
+              class="scrubber"
+              type="range"
+              min="0"
+              max="12"
+              step="0.01"
+              value="0"
+            />
+          </div>
+          <button id="reset" class="button button-secondary" type="button">
+            <span class="icon" aria-hidden="true">↺</span>
+            <span>Reset</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

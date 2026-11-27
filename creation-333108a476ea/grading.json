@@ -1,0 +1,73 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 60,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-41-606Z.jpeg",
+        "evidence/page-2026-11-27T19-19-46-944Z.jpeg",
+        "evidence/page-2026-11-27T19-19-50-102Z.jpeg",
+        "evidence/page-2026-11-27T19-19-53-610Z.jpeg",
+        "evidence/page-2026-11-27T19-20-07-171Z.jpeg",
+        "evidence/page-2026-11-27T19-20-17-514Z.jpeg",
+        "evidence/page-2026-11-27T19-20-23-829Z.jpeg",
+        "evidence/page-2026-11-27T19-21-32-864Z.jpeg"
+      ],
+      "reason": "Every explicit scene, four-camera switching, pointer picking, miss recovery, status, rendering, API, determinism, and initial-state requirement was implemented and verified across desktop and mobile.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-13-633Z.jpeg",
+        "evidence/page-2026-11-27T19-20-17-514Z.jpeg",
+        "evidence/page-2026-11-27T19-19-46-944Z.jpeg",
+        "evidence/page-2026-11-27T19-20-56-933Z.jpeg",
+        "evidence/page-2026-11-27T19-21-02-735Z.jpeg",
+        "evidence/page-2026-11-27T19-21-11-179Z.jpeg"
+      ],
+      "reason": "Buttons, digit-key switching, canvas picking, single-panel highlight swapping, miss recovery, repeated changes, and reload all provide clear state feedback without conflicting transitions.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-41-606Z.jpeg",
+        "evidence/page-2026-11-27T19-19-46-944Z.jpeg",
+        "evidence/page-2026-11-27T19-19-50-102Z.jpeg",
+        "evidence/page-2026-11-27T19-19-53-610Z.jpeg",
+        "evidence/page-2026-11-27T19-20-43-632Z.jpeg"
+      ],
+      "reason": "The ground and targets have coherent scale, placement, depth, occlusion, and parallel-projection behavior across four intentionally different viewpoints. Narrow C4 is highly cropped, but all required camera layouts remain genuine and consistent.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-11-179Z.jpeg",
+        "evidence/page-2026-11-27T19-20-56-933Z.jpeg",
+        "evidence/page-2026-11-27T19-21-18-043Z.jpeg",
+        "evidence/page-2026-11-27T19-21-32-864Z.jpeg"
+      ],
+      "reason": "Both viewport sizes, pointer and keyboard interactions, resizing, repeated camera changes, and fresh reload completed without console errors or failed resources.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-07-171Z.jpeg",
+        "evidence/page-2026-11-27T19-20-43-632Z.jpeg",
+        "evidence/page-2026-11-27T19-21-11-179Z.jpeg"
+      ],
+      "reason": "The presentation is coherent and readable, with strong color separation and an unobtrusive status panel. Minor limitations are the unlabeled center marker becoming invisible when its panel turns white and target cropping at narrow aspect ratios.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

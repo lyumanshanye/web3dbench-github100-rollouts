@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050811" />
+    <title>Space Window</title>
+    <link rel="icon" href="/web3dbench-github100-rollouts/creation-0c752d1c5257/site/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-0c752d1c5257/site/assets/index-Nitp17sg.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-0c752d1c5257/site/assets/index-BAhnFtFR.css">
+  </head>
+  <body>
+    <main id="scene" aria-label="Interactive 3D space scene. Drag to orbit, click the moon to pause or resume its orbit."></main>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="hud">
+      <div class="brand">
+        <span class="eyebrow">OBSERVATION DECK · 07</span>
+        <h1>Space <span>Window</span></h1>
+      </div>
+      <div class="status" id="status" aria-live="polite">
+        <span class="dot"></span>
+        <span id="statusText">MOON IN ORBIT</span>
+      </div>
+    </header>
+    <footer class="controls">
+      <div class="hint">
+        <span class="mouse-icon" aria-hidden="true"></span>
+        Drag to orbit
+        <span class="divider"></span>
+        Click moon to pause
+      </div>
+      <button id="reset" type="button" aria-label="Reset moon position and resume orbit">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.1 6.3A7 7 0 1 0 17 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16.5 2.6v4.1h-4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Reset
+      </button>
+    </footer>
+    <div class="loading" id="loading">Opening the window...</div>
+  </body>
+</html>

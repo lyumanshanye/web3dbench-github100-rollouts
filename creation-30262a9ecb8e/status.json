@@ -8,7 +8,67 @@
   "preview_url": "creation-30262a9ecb8e/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 79,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-14-079Z.jpeg",
+          "evidence/page-2026-11-27T19-14-15-533Z.jpeg",
+          "evidence/page-2026-11-27T19-15-02-205Z.jpeg"
+        ],
+        "reason": "All requested core flows were delivered and coherent: deterministic city generation, orbit and zoom, picking, HUD, keyboard/button zoning, regeneration, Reset, and state logging. Minor HUD truncation does not undermine the requested workflow.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-03-995Z.jpeg",
+          "evidence/page-2026-11-27T19-14-25-912Z.jpeg",
+          "evidence/page-2026-11-27T19-14-43-075Z.jpeg"
+        ],
+        "reason": "Selection, empty-space clearing, highlighted HUD state, two zoning inputs, repeated cycles, Reset, seed changes, and regeneration all worked without sequence or recovery failures. The disabled Cycle Zone state is clear when nothing is selected.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-52-936Z.jpeg",
+          "evidence/page-2026-11-27T19-15-25-282Z.jpeg",
+          "evidence/page-2026-11-27T19-15-37-250Z.jpeg"
+        ],
+        "reason": "The scene consistently communicates spatial scale through distinct tower heights, broad ground plate, separated streets and soft shadows. Orbit and zoom expose occlusion and layout changes across views without visible geometry failures.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-06-308Z.jpeg",
+          "evidence/page-2026-11-27T19-17-02-516Z.jpeg",
+          "evidence/page-2026-11-27T19-16-54-302Z.jpeg"
+        ],
+        "reason": "Repeated cycles, Reset, varied seeds, viewport changes and a full reload remained usable. All required resources returned 200; the only console error was an unrelated favicon 404.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-14-079Z.jpeg",
+          "evidence/page-2026-11-27T19-15-49-482Z.jpeg"
+        ],
+        "reason": "The city-study composition, cream/teal palette, typographic hierarchy and panel styling are coherent. Compact panel zone labels are clipped, and the mobile legend omits ranges, leaving local readability defects.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
   "source": "Rototu/procedural-sckyscraper-city-generator-and-shader",
   "seed_id": null,
   "source_url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50",

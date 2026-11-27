@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Frost Refraction Bench — a procedural Three.js glass study." />
+    <title>Frost Refraction Bench</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b1022%22/%3E%3Cpath d=%22M16 5l9 11-9 11-9-11z%22 fill=%22%23c7e8ff%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-878fd8327ed6/site/assets/index-Db7wnWFT.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-878fd8327ed6/site/assets/index-DqphHUhO.css">
+  </head>
+  <body>
+    <main class="bench">
+      <canvas id="scene" aria-label="Frosted glass refracting five colored boxes"></canvas>
+
+      <header class="masthead">
+        <p class="eyebrow">Optical study <span>No. 01</span></p>
+        <h1>Frost<br />Refraction Bench</h1>
+        <p class="intro">Paint the surface. Watch cold light bend.</p>
+      </header>
+
+      <aside class="readout" aria-live="polite">
+        <div><span>IOR</span><strong>1.310</strong></div>
+        <div><span>Stamps</span><strong id="stamp-count">0 / 8</strong></div>
+        <div><span>Frost</span><strong id="frost-center">0.0000</strong></div>
+      </aside>
+
+      <section class="controls" aria-label="Frost controls">
+        <div class="control-heading">
+          <label for="tilt">View tilt</label>
+          <output id="tilt-value" for="tilt">0.00</output>
+        </div>
+        <input id="tilt" type="range" min="-1" max="1" step="0.01" value="0" />
+        <div class="range-labels" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
+
+        <div class="control-heading secondary">
+          <label for="thickness">Refraction</label>
+          <output id="thickness-value" for="thickness">0.060</output>
+        </div>
+        <input id="thickness" type="range" min="0" max="0.2" step="0.001" value="0.06" />
+        <div class="range-labels" aria-hidden="true"><span>thin</span><span>thick</span></div>
+
+        <div class="actions">
+          <button id="clear" type="button">Clear frost</button>
+          <span class="hint">Drag to paint</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Procedural optics</span>
+        <span>Canvas / WebGL</span>
+      </footer>
+    </main>
+  </body>
+</html>

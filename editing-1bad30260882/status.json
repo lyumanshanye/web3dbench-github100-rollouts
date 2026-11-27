@@ -8,7 +8,68 @@
   "preview_url": "editing-1bad30260882/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 37,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-33-891Z.jpeg",
+          "evidence/page-2026-11-27T19-14-46-724Z.jpeg",
+          "evidence/page-2026-11-27T19-15-59-742Z.jpeg"
+        ],
+        "reason": "All observable requirements were delivered: scaled pointer picking, exact center and 75%/25% coordinates, a moving single visible marker, log_pick null/state returns, preserved CRT rendering, and a continuing scene after reload and viewport changes.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-33-891Z.jpeg",
+          "evidence/page-2026-11-27T19-15-09-533Z.jpeg",
+          "evidence/page-2026-11-27T19-15-59-742Z.jpeg"
+        ],
+        "reason": "The primary click operation is immediately responsive with visible marker feedback and accurate coordinates. Repeated picks, edge picks, mobile picks, keyboard input, and reload recovery all behaved reliably.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-46-724Z.jpeg",
+          "evidence/page-2026-11-27T19-14-55-525Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-266Z.jpeg"
+        ],
+        "reason": "The overlay maps picks coherently across the full orthographic canvas at both desktop and mobile sizes. The marker appears above the terminal layer, and its apparent thickness is a local visual detail rather than a spatial failure. Exact z and camera values remain unverified.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-17-906Z.jpeg",
+          "evidence/page-2026-11-27T19-15-24-777Z.jpeg",
+          "evidence/page-2026-11-27T19-15-59-742Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts rendered without overflow, repeated operations were stable, reload correctly reset pick state, and console and network logs showed no errors or failed resources.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-17-906Z.jpeg",
+          "evidence/page-2026-11-27T19-14-46-724Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-266Z.jpeg"
+        ],
+        "reason": "Retro terminal typography, color, scanlines, vignette, and CRT curvature are consistent, while the bright ring provides clear pick feedback without obscuring the content. Mobile composition remains readable.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "remojansen/remojansen.github.io",
   "seed_id": null,
   "source_url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d",

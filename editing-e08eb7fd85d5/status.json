@@ -8,7 +8,68 @@
   "preview_url": "editing-e08eb7fd85d5/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 43,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-27-229Z.jpeg",
+          "evidence/page-2026-11-27T19-15-06-819Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-479Z.jpeg"
+        ],
+        "reason": "All explicitly testable requirements are delivered: five cubes, camera contract, deterministic pick/select/log APIs, pointer selection, and guarded splat failure. The splat asset's decode failure removes the requested butterfly composition, which is a task-preservation shortfall despite the guard keeping the cubes usable.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-06-819Z.jpeg",
+          "evidence/page-2026-11-27T19-15-15-185Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-479Z.jpeg"
+        ],
+        "reason": "Programmatic and pointer selection agree; repeated selections correctly move the highlight, misses reset selection and colors, and reload recovers cleanly. Selection is communicated visually by color as requested.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-27-229Z.jpeg",
+          "evidence/page-2026-11-27T19-15-06-819Z.jpeg",
+          "evidence/page-2026-11-27T19-15-08-951Z.jpeg"
+        ],
+        "reason": "Cube geometry, positions, depth, perspective, and lighting are coherent and consistent with the camera contract. Local visual defects include no butterfly and clipped lateral cubes on mobile.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-08-951Z.jpeg",
+          "evidence/page-2026-11-27T19-15-15-185Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-479Z.jpeg"
+        ],
+        "reason": "Desktop and mobile interaction, repeated selection, misses, and reload remain usable; the splat error is guarded and nonblocking. The mobile layout has a local clipping defect, and console/network diagnostics retain a splat warning and favicon 404.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-27-229Z.jpeg",
+          "evidence/page-2026-11-27T19-15-06-819Z.jpeg",
+          "evidence/page-2026-11-27T19-15-08-951Z.jpeg"
+        ],
+        "reason": "Basic composition, blue base and orange highlight are readable, but the scene is sparse without the butterfly, has no selection status text, and clips side cubes on mobile.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 4
+  },
   "source": "forge-gfx/forge-react-r3f",
   "seed_id": null,
   "source_url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3",

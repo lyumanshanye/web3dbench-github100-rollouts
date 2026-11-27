@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090c0d" />
+    <title>Ember &amp; Ash — Campfire</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath fill=%27%23ff9b45%27 d=%27M34 3c3 13-9 17-9 29 0 5 3 8 7 8 6 0 9-6 7-10 10 8 14 15 10 23-4 9-14 13-23 10C12 59 5 49 8 37c2-9 10-17 17-26 2 6 2 11 1 15 4-5 5-13 8-23z%27/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-b77da6300213/site/assets/index-DNP5ryFs.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-b77da6300213/site/assets/index-C_HN1BGd.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" role="img" aria-label="Interactive 3D campfire. Drag to orbit."></div>
+      <div class="vignette"></div>
+      <header class="title">
+        <p class="eyebrow"><span></span> Live fire study <span></span></p>
+        <h1>Ember <em>&amp;</em> Ash</h1>
+        <p class="subtitle">A quiet little fire, kept by you.</p>
+      </header>
+      <div class="drag-hint" id="drag-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0M6 9l-2-2m2 2 2-2M18 9l-2-2m2 2 2-2M12 15v6m0 0-2-2m2 2 2-2"/></svg>
+        Drag to orbit
+      </div>
+      <section class="controls" aria-label="Campfire controls">
+        <div class="gauge-row">
+          <div class="gauge">
+            <div class="gauge-head">
+              <label for="wind">Wind</label>
+              <output id="wind-value" for="wind">18%</output>
+            </div>
+            <input id="wind" type="range" min="0" max="100" value="18" />
+            <p>Still &amp; steady <span>Gusty</span></p>
+          </div>
+          <div class="gauge">
+            <div class="gauge-head">
+              <label for="heat">Heat</label>
+              <output id="heat-value" for="heat">62%</output>
+            </div>
+            <input id="heat" type="range" min="0" max="100" value="62" />
+            <p>Low glow <span>Roaring</span></p>
+          </div>
+        </div>
+        <div class="button-row">
+          <button id="pause" type="button" aria-pressed="false">
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            <span class="pause-label">Pause</span>
+          </button>
+          <button id="restart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7M5 8V3m0 5h5"/></svg>
+            Restart
+          </button>
+        </div>
+      </section>
+      <p class="status" id="status" aria-live="polite">The fire is breathing.</p>
+    </div>
+  </body>
+</html>

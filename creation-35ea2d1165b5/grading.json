@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 77.5,
+  "browser_calls": 81,
+  "end_to_end_Q_vlm": 77.5,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-16-55-498Z.jpeg",
+        "evidence/page-2026-11-27T19-15-32-890Z.jpeg",
+        "evidence/page-2026-11-27T19-16-03-416Z.jpeg"
+      ],
+      "reason": "All core flows work coherently, but an explicitly requested camera parameter is missing: the orthographic initial/reset frustum is 5 m rather than 10 m, and its zoom can leave the required 4-20 m range.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-50-692Z.jpeg",
+        "evidence/page-2026-11-27T19-16-09-538Z.jpeg",
+        "evidence/page-2026-11-27T19-16-21-821Z.jpeg"
+      ],
+      "reason": "Picking, replacement, empty-space clearing, camera toggles, invalid mode handling, orbit, perspective zoom, and reset work repeatedly. The orthographic zoom boundary is incorrect, but no main interaction sequence fails.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-39-271Z.jpeg",
+        "evidence/page-2026-11-27T19-14-25-121Z.jpeg",
+        "evidence/page-2026-11-27T19-15-32-890Z.jpeg"
+      ],
+      "reason": "Furniture geometry, scale, ground contact, depth, occlusion, lighting, and camera viewpoints are coherent. The principal defect is the incorrect orthographic framing and zoom bound, which visibly alters scale and available scene framing.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-16-55-498Z.jpeg",
+        "evidence/page-2026-11-27T19-16-39-987Z.jpeg",
+        "evidence/page-2026-11-27T19-16-49-022Z.jpeg"
+      ],
+      "reason": "Initial load, interactions, repeated resets, both viewport sizes, and a full reload were stable. The canvas resized correctly, controls remained visible, network requests succeeded, and no console errors or warnings were recorded.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-39-271Z.jpeg",
+        "evidence/page-2026-11-27T19-14-25-121Z.jpeg",
+        "evidence/page-2026-11-27T19-14-50-692Z.jpeg"
+      ],
+      "reason": "The pastel composition, simple procedural forms, lighting, shadows, typography, and status treatment form a coherent presentation. Selection color and status provide clear hierarchy, though close zoom loses context.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

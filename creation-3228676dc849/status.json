@@ -4,12 +4,77 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Sketch Import Bench",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-3228676dc849/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 88.8,
+    "browser_calls": 76,
+    "end_to_end_Q_vlm": 88.8,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-10-678Z.jpeg",
+          "evidence/page-2026-11-27T19-16-14-645Z.jpeg",
+          "evidence/page-2026-11-27T19-16-35-173Z.jpeg",
+          "evidence/page-2026-11-27T19-16-55-686Z.jpeg"
+        ],
+        "reason": "The core request is delivered coherently: the three bundled samples, default point, independent switching, Z-up conversion, point/line/arc rendering, readout, and OrbitControls all work. The remaining omission is that unknown-type input has no user-facing route for verification, preventing confirmation of the explicitly required skip-and-count flow.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-14-362Z.jpeg",
+          "evidence/page-2026-11-27T19-16-55-686Z.jpeg",
+          "evidence/page-2026-11-27T19-16-35-173Z.jpeg"
+        ],
+        "reason": "File switching, repeated/reverse selection, keyboard selection, orbiting, and reload recovery are reliable with immediate readout feedback. The invalid-input/skip flow cannot be invoked from the advertised UI, which is a material unverified requested flow.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-14-645Z.jpeg",
+          "evidence/page-2026-11-27T19-16-55-686Z.jpeg",
+          "evidence/page-2026-11-27T19-17-46-056Z.jpeg"
+        ],
+        "reason": "Observed geometry matches the task's world-space contract: the point is elevated at (10,30,-20), the line is correctly transformed to Y-up, and the arc has radius-5 quarter-circle shape and orientation. Three orbit views show coherent depth, perspective, and grid relationships.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-10-678Z.jpeg",
+          "evidence/page-2026-11-27T19-16-59-953Z.jpeg",
+          "evidence/page-2026-11-27T19-17-52-444Z.jpeg"
+        ],
+        "reason": "The application loaded in WebGL 2, all required assets and sketch files returned 200, repeated switches and a reload worked, and both target layouts were readable without overflow. The lone favicon 404 was non-blocking.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-10-678Z.jpeg",
+          "evidence/page-2026-11-27T19-16-14-645Z.jpeg",
+          "evidence/page-2026-11-27T19-16-59-953Z.jpeg",
+          "evidence/page-2026-11-27T19-17-46-056Z.jpeg"
+        ],
+        "reason": "The technical CAD viewer has a consistent dark palette, clear entity color coding, readable typography, restrained grid depth, and a well-composed overlay that remains coherent on desktop and mobile.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "Konsept-Design/three-iges-loader",
   "seed_id": null,
-  "source_url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+  "source_url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

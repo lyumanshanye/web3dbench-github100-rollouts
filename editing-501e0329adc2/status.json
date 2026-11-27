@@ -8,7 +8,67 @@
   "preview_url": "editing-501e0329adc2/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 30.0,
+    "browser_calls": 62,
+    "end_to_end_Q_vlm": 0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-52-594Z.jpeg",
+          "evidence/page-2026-11-27T19-14-07-230Z.jpeg",
+          "evidence/page-2026-11-27T19-12-26-103Z.jpeg"
+        ],
+        "reason": "The requested analytic height API and state contracts are implemented, and probes update state and move a single marker/stem. However, the central visual probe flow is not delivered: the terrain never appears and the marker/stem are not visible, leaving the spatial probe unusable as a visible feature.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-07-230Z.jpeg",
+          "evidence/page-2026-11-27T19-13-16-926Z.jpeg",
+          "evidence/page-2026-11-27T19-12-04-933Z.jpeg"
+        ],
+        "reason": "Programmatic probes, state updates, pointer state changes, and recovery on reload work. The required interaction's promised scene feedback is absent, and camera-control sequences produced no usable rendered views, limiting confidence in repeated spatial interaction.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-00-943Z.jpeg",
+          "evidence/page-2026-11-27T19-12-11-570Z.jpeg",
+          "evidence/page-2026-11-27T19-12-26-103Z.jpeg"
+        ],
+        "reason": "No effective terrain or probe geometry is visible in any inspected view. Although probe object positions match computed values, the submitted scene provides no observable 3D depth, geometry, or occlusion for the task.",
+        "score": 0
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-36-033Z.jpeg",
+          "evidence/page-2026-11-27T19-14-32-447Z.jpeg",
+          "evidence/page-2026-11-27T19-15-19-627Z.jpeg"
+        ],
+        "reason": "The page loads, reloads, and responds in both layouts without a blocking console failure. However, mobile panel occlusion is major, and repeated camera/view interactions leave an unusable blank rendered view, so the principal experience is not reliable.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-11-00-943Z.jpeg",
+          "evidence/page-2026-11-27T19-14-32-447Z.jpeg"
+        ],
+        "reason": "The landing typography and palette are present and readable, but the main terrain, depth, visual probe, and associated state hierarchy are missing. The style suggests the original theme without delivering its essential 3D subject.",
+        "score": 1
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": false,
+    "runtime_status": "PASS",
+    "scene_status": "FAIL",
+    "verified_images": 15
+  },
   "source": "brunosimon/experiment-holographic-terrain",
   "seed_id": null,
   "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",

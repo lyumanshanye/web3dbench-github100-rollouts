@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 85,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-48-850Z.jpeg",
+        "evidence/page-2026-11-27T19-13-58-199Z.jpeg",
+        "evidence/page-2026-11-27T19-14-15-836Z.jpeg",
+        "evidence/page-2026-11-27T19-14-39-078Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently: four named frames with small RGB triads, payload box, exact Z-up hierarchy with 0.5/0.6/0.3 offsets, linear 90-degree yaw between 1s and 2s, 0-2s scrub/play/pause/reset, 1x non-looping stop at 2.0, click-select/empty-clear with highlight, reset semantics, window state helpers with clamping, and orbitable camera.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-15-836Z.jpeg",
+        "evidence/page-2026-11-27T19-15-46-414Z.jpeg",
+        "evidence/page-2026-11-27T19-17-10-898Z.jpeg"
+      ],
+      "reason": "Play/pause/reset/scrub, triad select/clear, and orbit/zoom all worked and were repeatable; keyboard Tab order and Enter on Play worked; state helpers matched the UI, including clamping and clean recovery after reset/reload.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-48-850Z.jpeg",
+        "evidence/page-2026-11-27T19-14-03-097Z.jpeg",
+        "evidence/page-2026-11-27T19-14-46-901Z.jpeg",
+        "evidence/page-2026-11-27T19-14-52-636Z.jpeg"
+      ],
+      "reason": "Z-up orientation, local offsets and yaw-derived world positions are visually consistent at t=0, 1.5 and 2.0 at meter scale; depth, occlusion, shadows and axis foreshortening remain coherent across orbit and zoom views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-39-078Z.jpeg",
+        "evidence/page-2026-11-27T19-16-16-761Z.jpeg",
+        "evidence/page-2026-11-27T19-16-34-045Z.jpeg",
+        "evidence/page-2026-11-27T19-16-46-772Z.jpeg"
+      ],
+      "reason": "No console errors or failed resources; desktop and mobile layouts remained usable with lower controls accessible; repeated play-to-end, reset, reselect, clamping, viewport change and reload all recovered reliably.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-48-850Z.jpeg",
+        "evidence/page-2026-11-27T19-16-57-635Z.jpeg",
+        "evidence/page-2026-11-27T19-16-16-761Z.jpeg"
+      ],
+      "reason": "Coherent dark technical presentation with clear status card, legend, frame buttons and timeline; minor blotchy ground-shadow artifacts and occasional transient triad label visibility soften polish but do not hurt readability.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

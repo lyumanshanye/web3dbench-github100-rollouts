@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frustum Picking Range</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-ee9132fdeff3/site/assets/index-CSw96rr6.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-ee9132fdeff3/site/assets/index-DbeFy7HH.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Frustum Picking Range 3D scene"></canvas>
+      <header class="hud">
+        <div class="title-group">
+          <p class="eyebrow">3×3 TARGET RANGE</p>
+          <h1>Frustum Picking Range</h1>
+        </div>
+        <div class="camera-tabs" role="group" aria-label="Active camera">
+          <button id="cam-p" type="button" class="active">1&nbsp; CAM-P</button>
+          <button id="cam-o" type="button">2&nbsp; CAM-O</button>
+        </div>
+      </header>
+      <section class="readout" aria-live="polite">
+        <div>
+          <span class="label">ACTIVE VIEW</span>
+          <strong id="active-camera">CAM-P · PERSPECTIVE</strong>
+        </div>
+        <div>
+          <span class="label">SELECTION</span>
+          <strong id="status">No selection</strong>
+        </div>
+      </section>
+      <aside class="legend">
+        <p><kbd>CLICK</kbd> pick pylon</p>
+        <p><kbd>1</kbd><kbd>2</kbd> switch camera</p>
+        <p><kbd>R</kbd> reset</p>
+      </aside>
+      <div class="crosshair" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

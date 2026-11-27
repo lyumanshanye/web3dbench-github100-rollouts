@@ -8,7 +8,68 @@
   "preview_url": "creation-17ba9dbcf7be/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 80.0,
+    "browser_calls": 80,
+    "end_to_end_Q_vlm": 80.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-04-668Z.jpeg",
+          "evidence/page-2026-11-27T19-15-15-644Z.jpeg",
+          "evidence/page-2026-11-27T19-15-39-205Z.jpeg"
+        ],
+        "reason": "All principal flows and the required API work coherently, but the named bar meshes are offset from the globe surface instead of beginning there, which is a specific minor requested geometry omission.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-15-644Z.jpeg",
+          "evidence/page-2026-11-27T19-16-05-671Z.jpeg",
+          "evidence/page-2026-11-27T19-16-22-476Z.jpeg"
+        ],
+        "reason": "Play/pause, discrete slider changes, looping, repeated operation, keyboard stepping and activation, and reset recovery all behaved reliably and provided immediate numeric, status, and bar-height feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-04-668Z.jpeg",
+          "evidence/page-2026-11-27T19-14-35-053Z.jpeg",
+          "evidence/page-2026-11-27T19-15-27-748Z.jpeg"
+        ],
+        "reason": "The sphere, city placement, outward directions, scale mapping, depth, and occlusion are coherent across views. The named bars float 0.21-0.61 units above their mapped surface points because of child placement, which is a local surface-connection defect.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-12-523Z.jpeg",
+          "evidence/page-2026-11-27T19-16-22-476Z.jpeg",
+          "evidence/page-2026-11-27T19-17-02-796Z.jpeg"
+        ],
+        "reason": "Both tested viewport sizes remain usable, keyboard focus works, reload and replay complete, and all local resources load with a clean console. Mobile layout overlap is a nonblocking local defect.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-04-668Z.jpeg",
+          "evidence/page-2026-11-27T19-16-12-523Z.jpeg",
+          "evidence/page-2026-11-27T19-16-22-476Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, color, and state feedback form a coherent presentation. The mobile legend overlaps the title and subtitle, with a poorly framed, cropped globe.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
   "source": "ladybug-tools/spider-covid-19-viz-3d",
   "seed_id": null,
   "source_url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053",

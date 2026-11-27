@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 93,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-09-215Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-315Z.jpeg",
+        "evidence/page-2026-11-27T19-15-34-688Z.jpeg"
+      ],
+      "reason": "Core focus, ongoing orbit tracking, planet-relative drag, empty/Sun recovery, and the required getFocusState contract work. The minor omission is that after a planet-focused drag the body does not remain consistently centered, and body-pick coordinates occasionally miss the apparent rendered body.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-09-215Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-315Z.jpeg",
+        "evidence/page-2026-11-27T19-16-05-630Z.jpeg"
+      ],
+      "reason": "The primary click-focus, repeated focus, orbit tracking, empty/Sun reset, Show path, speed, and mobile control collapse all work. Local issues include misses when clicking a freshly reported body location and a focused drag that displaces the planet from center.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-05-462Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-315Z.jpeg",
+        "evidence/page-2026-11-27T19-17-08-262Z.jpeg",
+        "evidence/page-2026-11-27T19-17-16-073Z.jpeg"
+      ],
+      "reason": "Key views have coherent planetary geometry, rings, orbit paths, lighting, depth, and occlusion. Local spatial defects appear in focused body coordinates and post-drag framing: earlier reads and screenshots sometimes disagreed with the reported location, and Earth and Jupiter could remain off-center in screenshots despite later reads being centered.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-16-49-631Z.jpeg",
+        "evidence/page-2026-11-27T19-15-58-751Z.jpeg",
+        "evidence/page-2026-11-27T19-16-05-630Z.jpeg"
+      ],
+      "reason": "Desktop/mobile rendering, control collapse, repeated focus, recovery, and reload remained usable with no console errors or failed core resources. The focused drag framing issue is a repeatable local nonblocking defect.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-05-462Z.jpeg",
+        "evidence/page-2026-11-27T19-16-49-631Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-315Z.jpeg"
+      ],
+      "reason": "Composition, colors, textures, lit crescents, orbit lines, and ring geometry form a coherent solar-system expression. The tiny control typography and occasional off-center focused composition are local visual weaknesses.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

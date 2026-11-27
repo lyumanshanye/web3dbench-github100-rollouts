@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 68.8,
+  "browser_calls": 57,
+  "end_to_end_Q_vlm": 68.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-21-801Z.jpeg",
+        "evidence/page-2026-11-27T19-15-18-716Z.jpeg"
+      ],
+      "reason": "Core flows all work coherently (rendering, graticule, four named labeled pins, mesh drag, click-to-pin with status line, Reset), but two explicit numeric/spatial requirements are off: pins are ~23.8 degrees east of their stated longitudes and the center click lands ~16 degrees south instead of within 2 degrees of 0,0.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-06-404Z.jpeg",
+        "evidence/page-2026-11-27T19-15-18-716Z.jpeg"
+      ],
+      "reason": "Drag rotate, click-to-pin, live cursor readout and Reset all work reliably across repeats and viewports; the only defect is the click hit-point latitude offset (~16 degrees), a local accuracy issue rather than a broken flow.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-21-801Z.jpeg",
+        "evidence/page-2026-11-27T19-16-04-058Z.jpeg"
+      ],
+      "reason": "Initial view is convincing (lit sphere, depth, graticule, limb occlusion), but operation reveals a major spatial error: all city pins are displaced ~23.8 degrees east of their coordinates, so the geographic relationship between pins and globe is persistently wrong.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-21-801Z.jpeg",
+        "evidence/page-2026-11-27T19-16-23-058Z.jpeg",
+        "evidence/page-2026-11-27T19-16-40-864Z.jpeg"
+      ],
+      "reason": "Loaded reliably on reload, zero console errors, only local network traffic, controls visible and operable on desktop and 390x844 mobile, repeated drags and add/reset sequences stable with no NaN or freezes.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-21-801Z.jpeg",
+        "evidence/page-2026-11-27T19-16-23-058Z.jpeg"
+      ],
+      "reason": "Composition, typography, color and 3D form a coherent, polished dark-space expression with clear hierarchy; minor mobile list clipping and tight mobile pin row keep it from top practical detail.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 6
+}

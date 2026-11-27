@@ -4,12 +4,76 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Pocket Orbit Diorama",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-0c752d1c5257/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 79,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-48-125Z.jpeg",
+          "evidence/page-2026-11-27T19-17-49-542Z.jpeg",
+          "evidence/page-2026-11-27T19-18-18-831Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered: centered round planet, flat ring, slowly orbiting moon, procedural multi-shape astronaut, starry dark background, drag-to-orbit, moon click pause/resume, and Reset to start with pause cleared. Verified across desktop, mobile and after reload.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-49-542Z.jpeg",
+          "evidence/page-2026-11-27T19-18-04-898Z.jpeg",
+          "evidence/page-2026-11-27T19-18-18-831Z.jpeg",
+          "evidence/page-2026-11-27T19-18-44-939Z.jpeg"
+        ],
+        "reason": "Sequences, combinations and recovery are reliable: pause, hold, resume, pause-then-Reset, keyboard Reset, mobile tap, drag orbit and wheel zoom all behaved consistently; the status pill gives immediate meaningful feedback and Reset is focusable with a visible outline.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-48-125Z.jpeg",
+          "evidence/page-2026-11-27T19-17-01-760Z.jpeg",
+          "evidence/page-2026-11-27T19-19-33-537Z.jpeg"
+        ],
+        "reason": "Shapes, spatial relations, lighting and materials consistently serve the task: the ring plane intersects the planet with correct occlusion, the moon orbits at constant radius at varying depths, the astronaut reads as a small solid body with a cast shadow, and lighting gives coherent limb shading. The polygonal moon is stylistic rather than a defect.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-30-757Z.jpeg",
+          "evidence/page-2026-11-27T19-19-10-887Z.jpeg",
+          "evidence/page-2026-11-27T19-19-43-780Z.jpeg"
+        ],
+        "reason": "All standard and repeat checks were stable: two reloads restored the scene, no console errors or failed resources, responsive layout at 1440x900 and 390x844, and repeated interactions did not freeze or crash. Only a non-blocking three.js shadow-map deprecation warning appears.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-48-125Z.jpeg",
+          "evidence/page-2026-11-27T19-17-49-542Z.jpeg",
+          "evidence/page-2026-11-27T19-18-30-757Z.jpeg"
+        ],
+        "reason": "Purposeful details such as the translucent banded ring, the astronaut spotlight halo, HUD status color change (green to amber) and vignette create a coherent 'observation deck' expression that improves understanding of state without clutter, at both viewport sizes.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 21
+  },
   "source": "J0SUKE/astronaut-envMap",
   "seed_id": null,
-  "source_url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
+  "source_url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

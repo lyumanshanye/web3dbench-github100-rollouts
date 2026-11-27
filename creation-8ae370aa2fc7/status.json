@@ -8,7 +8,69 @@
   "preview_url": "creation-8ae370aa2fc7/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 82.5,
+    "browser_calls": 44,
+    "end_to_end_Q_vlm": 82.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-41-402Z.jpeg",
+          "evidence/page-2026-11-27T19-20-03-732Z.jpeg",
+          "evidence/page-2026-11-27T19-20-23-848Z.jpeg"
+        ],
+        "reason": "Core flows and camera contract work coherently across tested states. The only unverified requested detail is the exact box count, geometry, placement, and shared material because the scene graph was not exposed; the visible scene is consistent with the specification.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-56-308Z.jpeg",
+          "evidence/page-2026-11-27T19-20-22-376Z.jpeg",
+          "evidence/page-2026-11-27T19-20-29-181Z.jpeg",
+          "evidence/page-2026-11-27T19-20-45-381Z.jpeg"
+        ],
+        "reason": "Play, Pause, Reset, direct slider interaction, keyboard adjustment, API clamping, repeat playback, endpoint stopping, and reload recovery all worked reliably with meaningful camera and readout feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-41-402Z.jpeg",
+          "evidence/page-2026-11-27T19-19-56-308Z.jpeg",
+          "evidence/page-2026-11-27T19-20-03-732Z.jpeg"
+        ],
+        "reason": "Key views have coherent box geometry, depth, occlusion, ground contact, and shadows. At progress 1.00, exposure/lighting leaves the distant scene nearly black, a local visual/spatial defect that obscures the demonstration; exact geometry invariants were unavailable for verification.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-23-848Z.jpeg",
+          "evidence/page-2026-11-27T19-20-37-393Z.jpeg",
+          "evidence/page-2026-11-27T19-20-45-381Z.jpeg"
+        ],
+        "reason": "The app remained interactive through repeated operations, reload, and both viewport sizes. The full-window canvas resized correctly, mobile controls stayed readable and accessible, and the only console error was an unrelated missing favicon.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-41-402Z.jpeg",
+          "evidence/page-2026-11-27T19-20-03-732Z.jpeg",
+          "evidence/page-2026-11-27T19-20-23-848Z.jpeg"
+        ],
+        "reason": "The editorial typography, restrained dark palette, purple block material, HUD, shadows, and responsive composition form a coherent expression. The nearly invisible end-state scene prevents the highest visual-rubric anchor.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "rock-biter/vertigo-effect-01",
   "seed_id": null,
   "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",

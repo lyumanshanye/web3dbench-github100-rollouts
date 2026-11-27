@@ -8,7 +8,71 @@
   "preview_url": "creation-db3445b1749d/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 70.0,
+    "browser_calls": 98,
+    "end_to_end_Q_vlm": 70.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-21-642Z.jpeg",
+          "evidence/page-2026-11-27T19-13-41-706Z.jpeg",
+          "evidence/page-2026-11-27T19-13-46-994Z.jpeg",
+          "evidence/page-2026-11-27T19-17-40-128Z.jpeg"
+        ],
+        "reason": "Core replay, controls, selection and test hooks work, with one material omission: no visible yellow selected-path polyline. Segment indices at terminal states also conflict with the stated contract.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-59-728Z.jpeg",
+          "evidence/page-2026-11-27T19-17-21-642Z.jpeg",
+          "evidence/page-2026-11-27T19-13-46-994Z.jpeg",
+          "evidence/page-2026-11-27T19-14-20-837Z.jpeg"
+        ],
+        "reason": "Pause/resume, reset, slider, set_time/clamping and selection all react, but a required selection effect (yellow path polyline) is missing, and terminal segment indices are inconsistent. This is more than a minor discoverability issue.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-34-865Z.jpeg",
+          "evidence/page-2026-11-27T19-15-34-548Z.jpeg",
+          "evidence/page-2026-11-27T19-18-22-597Z.jpeg",
+          "evidence/page-2026-11-27T19-17-21-642Z.jpeg"
+        ],
+        "reason": "The 10 m grid, obstacle placement, capsule scale, perspective depth and lighting are coherent across multiple views. Selection-path visualization is absent, a local defect in the task-relevant spatial cues.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-36-247Z.jpeg",
+          "evidence/page-2026-11-27T19-17-40-128Z.jpeg",
+          "evidence/page-2026-11-27T19-13-34-865Z.jpeg"
+        ],
+        "reason": "Fresh load, repeated playback, reset, clamp boundaries and viewport changes remained stable with no console errors or failed resources. The hidden mobile status panel is a local comprehensiveness issue.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-34-865Z.jpeg",
+          "evidence/page-2026-11-27T19-13-41-706Z.jpeg",
+          "evidence/page-2026-11-27T19-17-40-128Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, color coding and procedural 3D forms are cohesive and legible. On mobile the status panel disappears, weakening state feedback.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
   "source": "wass08/r3f-sims-online-part-4",
   "seed_id": null,
   "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd",

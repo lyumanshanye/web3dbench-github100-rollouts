@@ -8,7 +8,68 @@
   "preview_url": "creation-4c306914da81/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 69,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-32-514Z.jpeg",
+          "evidence/page-2026-11-27T19-15-53-089Z.jpeg",
+          "evidence/page-2026-11-27T19-14-38-371Z.jpeg"
+        ],
+        "reason": "Core flows are delivered (targets, presets, picking, HUD, summary, invalid-name handling, R reset, resize). Minor requested omission/defect: the deterministic cameraPreset value is corrupted to 'custom' by plain clicks that do not move the camera, and OrbitControls drag likewise replaces the preset label even though the spec describes presets as named states.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-58-469Z.jpeg",
+          "evidence/page-2026-11-27T19-14-03-543Z.jpeg",
+          "evidence/page-2026-11-27T19-15-35-749Z.jpeg"
+        ],
+        "reason": "Required and repeated flows (preset clicks/keys, hover, selection, invalid preset, R reset, reload) remain reliable with clear feedback. Local issue: a plain click/any orbit silently changes the declared cameraPreset state to 'custom', with no visible active-preset indicator, weakening state feedback.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-46-109Z.jpeg",
+          "evidence/page-2026-11-27T19-13-52-744Z.jpeg",
+          "evidence/page-2026-11-27T19-15-26-893Z.jpeg"
+        ],
+        "reason": "Key views are coherent: correct geometry/units, exact summary data, proper occlusion from the front, shadows and distinct materials; minor imperfection is occasional sub-sampled/aliased ground grid lines visible in the orbit view.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-06-907Z.jpeg",
+          "evidence/page-2026-11-27T19-15-35-749Z.jpeg",
+          "evidence/page-2026-11-27T19-16-04-242Z.jpeg"
+        ],
+        "reason": "All desktop and narrow-viewport flows, repeated preset/reset sequences, reload and resize worked; console had no errors/warnings and all resources returned 200.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-46-109Z.jpeg",
+          "evidence/page-2026-11-27T19-13-58-469Z.jpeg",
+          "evidence/page-2026-11-27T19-16-04-242Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D form a coherent expression: minimal HUD, three distinct solid-color targets, soft shadows and legible status. Emissive hover makes the selected mesh much brighter than its base color, which is noticeable on the large screen but serviceable.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "gjmolter/web-3dmodel-threejs",
   "seed_id": null,
   "source_url": "https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a",

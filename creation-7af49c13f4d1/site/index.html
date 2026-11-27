@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0d0b" />
+    <title>Fizz Can Choreography Bench</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-7af49c13f4d1/site/assets/index-B-y3hkiw.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-7af49c13f4d1/site/assets/index-ANSM9OLQ.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D soda can"></canvas>
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span>Fizz / Lab</span>
+      </div>
+      <div class="edition">Choreography Bench <span>No. 05</span></div>
+    </header>
+
+    <aside class="flavor-readout" aria-live="polite">
+      <div class="index-line"><span id="flavor-number">01</span><span class="rule"></span><span>Active flavor</span></div>
+      <h1 id="flavor-name">Black Cherry</h1>
+      <div class="swatch-line">
+        <span id="flavor-swatch" class="swatch" aria-hidden="true"></span>
+        <span id="flavor-hex">#710523</span>
+      </div>
+    </aside>
+
+    <aside class="spec-card" aria-label="Can specifications">
+      <span class="spec-kicker">Object / 01</span>
+      <dl>
+        <div><dt>Radius</dt><dd>0.35 m</dd></div>
+        <div><dt>Height</dt><dd>1.20 m</dd></div>
+        <div><dt>Finish</dt><dd>Polished</dd></div>
+      </dl>
+    </aside>
+
+    <section class="control-deck" aria-label="Can choreography controls">
+      <div class="timeline-row">
+        <span class="control-label">Orbit</span>
+        <input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Camera orbit timeline" />
+        <output id="timeline-output" for="timeline">00%</output>
+      </div>
+      <div class="button-row">
+        <button id="prev" class="control-button secondary" type="button">
+          <span aria-hidden="true">←</span> Previous
+        </button>
+        <button id="reset" class="reset-button" type="button">Reset</button>
+        <button id="next" class="control-button primary" type="button">
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="corner-note left">Y-up / meters</div>
+    <div class="corner-note right"><span class="live-dot"></span>Scene live</div>
+
+  </body>
+</html>

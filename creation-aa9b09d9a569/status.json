@@ -8,7 +8,66 @@
   "preview_url": "creation-aa9b09d9a569/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 97.5,
+    "browser_calls": 104,
+    "end_to_end_Q_vlm": 97.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-121Z.jpeg",
+          "evidence/page-2026-11-27T19-14-30-429Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-321Z.jpeg"
+        ],
+        "reason": "All stated requirements tested are delivered coherently: the eight-marker globe, exact timeline formula, marker pulsation and clamping, picking and closing, orbit/zoom constraints, and both state functions work across desktop and mobile viewports.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-121Z.jpeg",
+          "evidence/page-2026-11-27T19-15-33-376Z.jpeg",
+          "evidence/page-2026-11-27T19-16-24-969Z.jpeg"
+        ],
+        "reason": "Timeline play/pause, sliding, keyboard endpoints, picking, empty-space closing, repeat selection, camera drag, and wheel zoom all produced reliable state and visual feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-48-117Z.jpeg",
+          "evidence/page-2026-11-27T19-14-17-242Z.jpeg",
+          "evidence/page-2026-11-27T19-14-30-429Z.jpeg"
+        ],
+        "reason": "Spherical geometry, marker placement, limb occlusion, directional lighting, orientation grid, and camera parallax are coherent across default, orbit, zoom, and rotation views.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-33-376Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-321Z.jpeg"
+        ],
+        "reason": "Both viewport checks, reloads, repeated state updates, endpoint scrubs, play/pause, and selection recovery remained stable. No console errors or warnings and no failed network requests were observed.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-39-046Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-321Z.jpeg"
+        ],
+        "reason": "The composition, color, typography, and 3D form are cohesive and readable. Minor defects remain on mobile: a grid line crosses the hint and the hint wraps awkwardly; on desktop the globe grid's marker crosses are visually busy.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "pinelix74/globe_hotspot",
   "seed_id": null,
   "source_url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94",

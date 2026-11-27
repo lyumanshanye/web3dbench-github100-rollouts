@@ -8,7 +8,64 @@
   "preview_url": "creation-b794d500ab5e/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 117,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-34-103Z.jpeg",
+          "evidence/page-2026-11-27T19-14-11-155Z.jpeg"
+        ],
+        "reason": "All requested flows and UI elements are present coherently, but the distance readout and returned value do not implement 95 divided by the top-edge length in the expected units, a specific core omission.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-34-103Z.jpeg",
+          "evidence/page-2026-11-27T19-14-29-946Z.jpeg",
+          "evidence/page-2026-11-27T19-17-48-742Z.jpeg"
+        ],
+        "reason": "Dragging, repeat changes, reset, and keyboard activation work reliably, with clear live feedback. A resize/reload transition left the box blank until reset, which is a local recovery issue.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-36-110Z.jpeg",
+          "evidence/page-2026-11-27T19-18-34-103Z.jpeg"
+        ],
+        "reason": "The 3D box follows marker translation and rotation with a coherent perspective scene, but distance-based box depth is scaled 1000× too small relative to the underlying corner-pixel units, limiting the core depth mapping.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-48-742Z.jpeg",
+          "evidence/page-2026-11-27T19-18-13-462Z.jpeg"
+        ],
+        "reason": "Standard interactions and reloads run with no logged console errors or failed network requests. A desktop resize showed a blank 3D canvas immediately afterward, so the tested transition was not fully stable.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-38-383Z.jpeg",
+          "evidence/page-2026-11-27T19-16-46-006Z.jpeg"
+        ],
+        "reason": "The typography, color palette, panel hierarchy, and marker/scene presentation form a coherent technical-tool expression at both tested widths.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "zalomea/aframe-ar-camera-component",
   "seed_id": null,
   "source_url": "https://github.com/zalomea/aframe-ar-camera-component/tree/7520ea79609abb5f82809ec7743745a25637bf9c",

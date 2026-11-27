@@ -8,7 +8,68 @@
   "preview_url": "editing-063f64e4965b/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 83,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-55-100Z.jpeg",
+          "evidence/page-2026-11-27T19-14-28-598Z.jpeg",
+          "evidence/page-2026-11-27T19-15-44-970Z.jpeg"
+        ],
+        "reason": "Pause/Resume, speed selection, the Day HUD, getSimulationState, modal, and camera controls are all present and broadly functional. The core Day-start contract is wrong on first GO AHEAD, and 0.5x scaling narrowly exceeds the required deviation when measured through the UI.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-04-079Z.jpeg",
+          "evidence/page-2026-11-27T19-15-11-796Z.jpeg",
+          "evidence/page-2026-11-27T19-15-57-954Z.jpeg"
+        ],
+        "reason": "The required sequences work and remain stable across desktop/mobile, including repeated pause and resume. Local issues are the delayed first Day start, one-frame scaling inaccuracies at the speed boundaries, and somewhat inconsistent camera double-click targeting on small moving planets.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-55-100Z.jpeg",
+          "evidence/page-2026-11-27T19-14-37-788Z.jpeg",
+          "evidence/page-2026-11-27T19-16-22-823Z.jpeg"
+        ],
+        "reason": "The solar system is genuinely 3D with recognizable planet forms, texture, depth, and orbit geometry. Camera changes confirm spatial rendering. Relative scale is highly compressed and some planets/textures are dim, which limits fine surface detail, but key spatial relationships remain coherent.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-44-970Z.jpeg",
+          "evidence/page-2026-11-27T19-15-54-187Z.jpeg",
+          "evidence/page-2026-11-27T19-16-17-478Z.jpeg"
+        ],
+        "reason": "Repeated controls, modal recovery, resize, camera interaction, and reload were stable with no console errors or failed resources. Mobile layout is usable. The delayed start and timing-boundary imprecision are local nonblocking issues.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-51-593Z.jpeg",
+          "evidence/page-2026-11-27T19-13-55-100Z.jpeg",
+          "evidence/page-2026-11-27T19-15-54-187Z.jpeg"
+        ],
+        "reason": "Composition, typography, color, and 3D form a consistent space-themed experience. The compact HUD is readable and unobtrusive on both viewports; small labels and some low-contrast planet surfaces are minor limitations.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
   "source": "dumitrux/solar-system-threejs",
   "seed_id": null,
   "source_url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06",

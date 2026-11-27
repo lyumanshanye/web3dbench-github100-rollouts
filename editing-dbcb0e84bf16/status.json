@@ -8,7 +8,68 @@
   "preview_url": "editing-dbcb0e84bf16/site/basic.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 39,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-36-712Z.jpeg",
+          "evidence/page-2026-11-27T19-13-46-033Z.jpeg",
+          "evidence/page-2026-11-27T19-14-17-683Z.jpeg"
+        ],
+        "reason": "The deterministic lattice, rotations, scales, fixed camera, inspection hook, and animated pulse are delivered coherently. The only specific minor omission not established by observation is the uniform's initial value of zero.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-46-033Z.jpeg",
+          "evidence/page-2026-11-27T19-14-17-683Z.jpeg",
+          "evidence/page-2026-11-27T19-14-25-320Z.jpeg"
+        ],
+        "reason": "Pointer orbit, wheel zoom, keyboard orbit, reload, and continuous animation work repeatedly. Discoverability is weak because the page contains no visible instructions, and the pulse's zero start could not be confirmed.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-36-712Z.jpeg",
+          "evidence/page-2026-11-27T19-13-46-033Z.jpeg",
+          "evidence/page-2026-11-27T19-13-56-797Z.jpeg"
+        ],
+        "reason": "Live attribute sampling confirms the exact centred 8x8x8 lattice, index-driven Y rotations, and per-instance scales. Multiple orbit views consistently show proper perspective, depth layering, and occlusion across the triangular instances.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-36-712Z.jpeg",
+          "evidence/page-2026-11-27T19-14-17-683Z.jpeg",
+          "evidence/page-2026-11-27T19-14-25-320Z.jpeg"
+        ],
+        "reason": "Desktop, mobile, repeated orbit, keyboard input, and reload all remained responsive with a full-viewport canvas and continuous animation. Required resources loaded successfully; only the incidental favicon 404 appeared.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-28-606Z.jpeg",
+          "evidence/page-2026-11-27T19-13-56-797Z.jpeg",
+          "evidence/page-2026-11-27T19-14-25-320Z.jpeg"
+        ],
+        "reason": "The instanced triangular forms, rainbow-like index gradient, and black background create a coherent demonstration, but the small motifs and dark blue instances reduce legibility in several views.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 6
+  },
   "source": "nicoptere/FluffyPredator",
   "seed_id": null,
   "source_url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932",

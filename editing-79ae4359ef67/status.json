@@ -8,7 +8,71 @@
   "preview_url": "editing-79ae4359ef67/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 81.2,
+    "browser_calls": 71,
+    "end_to_end_Q_vlm": 81.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-21-904Z.jpeg",
+          "evidence/page-2026-11-27T19-13-31-198Z.jpeg",
+          "evidence/page-2026-11-27T19-13-49-591Z.jpeg",
+          "evidence/page-2026-11-27T19-14-11-575Z.jpeg"
+        ],
+        "reason": "All six requested behaviors were delivered and tested coherently: fixed tick timing, state snapshot, pause, reset, camera reset, zero-blob handling, and initialization independent of the optional stand. One internal camera-reset detail was unobservable rather than contradicted.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-31-198Z.jpeg",
+          "evidence/page-2026-11-27T19-13-59-419Z.jpeg",
+          "evidence/page-2026-11-27T19-14-23-310Z.jpeg",
+          "evidence/page-2026-11-27T19-14-33-698Z.jpeg"
+        ],
+        "reason": "Primary and repeated API/GUI interactions work with clear scene and numeric feedback. Mobile folder behavior has local discoverability and pointer-blocking friction, while pause, zero blobs, repeat rotation, and recovery remain usable.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-26-084Z.jpeg",
+          "evidence/page-2026-11-27T19-13-38-084Z.jpeg",
+          "evidence/page-2026-11-27T19-14-02-683Z.jpeg"
+        ],
+        "reason": "The metaball scene is genuinely spatial and coherent across views, with correct field-to-world coordinates and perspective. Local defects remain: some frames produce fused silhouette masses, and after camera rotation the camera's y reported about 3.06e-13 rather than 0, beyond the stated tolerance if the contract is applied literally.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-11-575Z.jpeg",
+          "evidence/page-2026-11-27T19-14-17-164Z.jpeg",
+          "evidence/page-2026-11-27T19-14-33-698Z.jpeg",
+          "evidence/page-2026-11-27T19-17-22-419Z.jpeg"
+        ],
+        "reason": "Reload, blocked-asset fallback, repeated simulation, and camera recovery remained stable, with no blocking crashes. The mobile overlay and intermittent intercepted checkbox pointer action are local nonblocking issues; console output contains only an expected blocked-resource error in that scenario.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-26-084Z.jpeg",
+          "evidence/page-2026-11-27T19-14-41-866Z.jpeg",
+          "evidence/page-2026-11-27T19-14-23-310Z.jpeg"
+        ],
+        "reason": "The glossy black metaballs, slender stand, and monochrome control interface form a coherent visual expression. Composition is sparse and the expanded mobile overlay covers the subject, limiting the result.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 19
+  },
   "source": "juniorxsound/Metaball_Simulation",
   "seed_id": null,
   "source_url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724",

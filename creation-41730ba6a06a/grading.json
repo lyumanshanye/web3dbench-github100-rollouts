@@ -1,0 +1,68 @@
+{
+  "Q_human": null,
+  "Q_vlm": 86.2,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 86.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-39-148Z.jpeg",
+        "evidence/page-2026-11-27T19-15-42-909Z.jpeg",
+        "evidence/page-2026-11-27T19-15-35-356Z.jpeg",
+        "evidence/page-2026-11-27T19-13-52-225Z.jpeg"
+      ],
+      "reason": "Core scene, canopy geometry, controls, picking, sweep, resets, and required globals work coherently. A specific minor omission remains: displayed/returned status values use two-decimal formatting rather than exact specified numeric forms.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-39-148Z.jpeg",
+        "evidence/page-2026-11-27T19-15-35-356Z.jpeg",
+        "evidence/page-2026-11-27T19-15-29-972Z.jpeg",
+        "evidence/page-2026-11-27T19-13-29-920Z.jpeg",
+        "evidence/page-2026-11-27T19-13-52-225Z.jpeg",
+        "evidence/page-2026-11-27T19-17-32-497Z.jpeg"
+      ],
+      "reason": "Live sliders, picking/miss feedback, reset parameter and view recovery, sweep, and keyboard operation work. Local issues include the transient sweep preventing an observed mid-animation Stop and portrait mobile panel obscuring scene interaction area.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-13-223Z.jpeg",
+        "evidence/page-2026-11-27T19-13-22-494Z.jpeg",
+        "evidence/page-2026-11-27T19-13-39-148Z.jpeg",
+        "evidence/page-2026-11-27T19-15-42-909Z.jpeg"
+      ],
+      "reason": "Canopy geometry and world-space bounds match the parametric contract across initial, changed, and clamped states; depth, fold occlusion, scale against the 10 m grid, lighting, and viewpoints are consistently coherent.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-23-283Z.jpeg",
+        "evidence/page-2026-11-27T19-15-42-909Z.jpeg",
+        "evidence/page-2026-11-27T19-16-58-099Z.jpeg",
+        "evidence/page-2026-11-27T19-17-42-340Z.jpeg"
+      ],
+      "reason": "Multiple parameter changes, API boundary clamping, reset, sweep repeat, view reset, reload, and desktop/mobile layout checks remained stable. App assets loaded successfully; the missing favicon was nonblocking.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-13-223Z.jpeg",
+        "evidence/page-2026-11-27T19-13-22-494Z.jpeg",
+        "evidence/page-2026-11-27T19-16-58-099Z.jpeg"
+      ],
+      "reason": "A coherent dark technical-workbench aesthetic, clear typography, and suitable canopy material/lighting support the purpose. Mobile composition is less effective because the tall floating panel hides most of the canopy.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 16
+}

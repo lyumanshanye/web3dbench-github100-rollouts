@@ -8,7 +8,67 @@
   "preview_url": "editing-4135edbff684/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 39,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-40-799Z.jpeg",
+          "evidence/page-2026-11-27T19-15-14-058Z.jpeg",
+          "evidence/page-2026-11-27T19-15-23-282Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: play/pause control in the lil-gui panel advancing ~1 hr/sec, matching star sphere rotation, exact freeze on pause, wrap past 24, preserved hour slider/orbit/constellations, and window.logSkyState().",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-14-058Z.jpeg",
+          "evidence/page-2026-11-27T19-15-36-905Z.jpeg",
+          "evidence/page-2026-11-27T19-15-44-823Z.jpeg"
+        ],
+        "reason": "Play/pause sequences, repeated toggling, pause freeze, boundary wrap, slider override and reload all worked reliably on desktop and mobile, with immediate numeric and visual feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-30-541Z.jpeg",
+          "evidence/page-2026-11-27T19-14-59-081Z.jpeg",
+          "evidence/page-2026-11-27T19-15-23-282Z.jpeg"
+        ],
+        "reason": "Coherent celestial sphere geometry: stars and constellation lines share the same rotating sphere, rotationY matches the demo's lat/lng+hour formula exactly, and orbit drag reveals consistent 3D parallax without depth or occlusion artifacts.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-28-666Z.jpeg",
+          "evidence/page-2026-11-27T19-15-44-823Z.jpeg"
+        ],
+        "reason": "Stable across desktop, mobile, repeated playback/pause, wrap and reload; all app resources loaded 200 and the sole console error is a harmless favicon 404. The mobile panel obscures part of the sky but remains fully usable, a nonblocking layout tradeoff.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-30-541Z.jpeg",
+          "evidence/page-2026-11-27T19-15-23-282Z.jpeg",
+          "evidence/page-2026-11-27T19-15-28-666Z.jpeg"
+        ],
+        "reason": "Purposeful and coherent night-sky presentation: dark backdrop, varied star colors and sizes, round celestial composition, legible compact control panel, and constellation lines that integrate cleanly when enabled.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 8
+  },
   "source": "mathiasbno/three-starmap",
   "seed_id": null,
   "source_url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f",

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Snap Placement Studio — an offline procedural 3D placement sandbox." />
+    <title>Snap Placement Studio</title>
+    <link rel="icon" href="/web3dbench-github100-rollouts/creation-da1038521326/site/assets/favicon-ClRfd6oO.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-da1038521326/site/assets/index-DH9ZeoOj.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-da1038521326/site/assets/index-DIj6pOJ-.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Snap Placement Studio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M4 20.5 14 4l10 16.5-10 5L4 20.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m14 4 0 21.5M4 20.5H24" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="14" cy="15" r="2.2" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-copy"><strong>Snap Placement</strong><small>STUDIO</small></span>
+        </a>
+        <div class="top-actions">
+          <span class="live-chip"><i></i> LIVE SCENE</span>
+          <button class="reset-btn" id="resetBtn" type="button" title="Reset scene">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.3 6.2A5 5 0 1 1 3 9.7M3.3 6.2V2.5M3.3 6.2h3.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="stage" id="stage">
+          <div class="viewport" id="viewport" aria-label="Interactive 3D placement view"></div>
+          <div class="stage-chrome" aria-hidden="true">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </div>
+          <div class="snap-hint" id="snapHint">
+            <span class="hint-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/></svg></span>
+            <span>Click the floor to place <b id="hintAsset">turkey</b></span>
+          </div>
+          <div class="ground-badge" aria-hidden="true">
+            <span>10 × 10 m</span><span class="dot">·</span><span>0.25 m snap</span>
+          </div>
+          <div class="coords" id="coords" aria-live="polite">
+            <span class="coords-label">CURSOR</span>
+            <span id="cursorCoords">x — &nbsp; z —</span>
+          </div>
+          <div class="camera-pill" id="cameraPill">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 5 8 2.5 10.5 5M5.5 11 8 13.5 10.5 11M2.5 8 5 5.5M13.5 8 11 10.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Drag to orbit · Scroll to zoom</span>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="panel catalog-panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">LIBRARY</span><h2>Procedural assets</h2></div>
+              <span class="count" id="assetCount">4</span>
+            </div>
+            <div class="asset-grid" id="assetGrid" role="group" aria-label="Select asset"></div>
+            <p class="panel-note">Pick an asset, then click anywhere on the floor.</p>
+          </div>
+
+          <div class="panel camera-panel">
+            <div class="panel-heading"><div><span class="eyebrow">VIEW</span><h2>Camera</h2></div></div>
+            <div class="segmented" role="group" aria-label="Camera mode">
+              <button type="button" data-mode="orbit" class="active"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="4.2" stroke="currentColor" stroke-width="1.2"/><ellipse cx="8" cy="8" rx="6.6" ry="2.5" stroke="currentColor" stroke-width="1.2"/></svg>Orbit</button>
+              <button type="button" data-mode="device"><svg viewBox="0 0 16 16" fill="none"><rect x="4.3" y="1.8" width="7.4" height="12.4" rx="1.6" stroke="currentColor" stroke-width="1.2"/><path d="M7 12.3h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Device</button>
+            </div>
+            <button class="frame-btn" id="frameBtn" type="button">
+              <span>Frame all placements</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="panel selection-panel">
+            <div class="panel-heading"><div><span class="eyebrow">INSPECTOR</span><h2>Selection</h2></div><span class="selection-state" id="selectionState">NONE</span></div>
+            <div id="selectionEmpty" class="selection-empty">
+              <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.1"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9" stroke="currentColor" stroke-width="1.1" opacity=".5"/></svg></div>
+              <p>Click a placed asset to inspect it.</p>
+            </div>
+            <dl class="selection-data" id="selectionData" hidden>
+              <div><dt>ID</dt><dd id="selId">—</dd></div>
+              <div><dt>ASSET</dt><dd id="selAsset">—</dd></div>
+              <div class="coord-row"><dt>POSITION (m)</dt><dd><span>X</span><b id="selX">—</b><span>Z</span><b id="selZ">—</b></dd></div>
+            </dl>
+          </div>
+
+          <div class="panel placement-panel">
+            <div class="panel-heading compact"><div><span class="eyebrow">SCENE</span><h2>Placements</h2></div><span class="capacity" id="capacity">0 / 8</span></div>
+            <div class="capacity-track"><span id="capacityBar"></span></div>
+            <ol class="placement-list" id="placementList">
+              <li class="list-empty">Nothing placed yet.</li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-message" id="status"><span class="status-dot"></span><span id="statusText">Ready to place</span></div>
+        <div class="status-meta"><span>Y-UP</span><span>METERS</span><span>OFFLINE</span></div>
+      </footer>
+    </main>
+  </body>
+</html>

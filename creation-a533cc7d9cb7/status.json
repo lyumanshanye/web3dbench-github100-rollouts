@@ -8,7 +8,66 @@
   "preview_url": "creation-a533cc7d9cb7/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 230,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-03-37-714Z.jpeg",
+          "evidence/page-2026-11-27T19-04-29-699Z.jpeg"
+        ],
+        "reason": "Essentially all requirements are delivered coherently (geometry, camera, controls, raycast coloring, auto-rotate, reset, sliders, rebuild logic, separate readout), but the explicitly required selection string is short 'H1' rather than the hotspot name 'hotspot-H1', and the geometry readout is a sibling of the selection wrapper instead of directly beside #selectionText.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-03-37-714Z.jpeg",
+          "evidence/page-2026-11-27T19-06-16-739Z.jpeg",
+          "evidence/page-2026-11-27T19-12-34-227Z.jpeg"
+        ],
+        "reason": "All required and repeated flows work (hotspot select/deselect, auto-rotate, reset, sliders, boundaries, reload), with local issues: the selection label omits the 'hotspot-' prefix, and drag look-around is overly sensitive/jumpy because rotation deltas accumulate around the 0.1-unit orbit radius, making it hard to reach specific hotspots naturally.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-03-28-130Z.jpeg",
+          "evidence/page-2026-11-27T19-05-16-991Z.jpeg",
+          "evidence/page-2026-11-27T19-12-34-227Z.jpeg"
+        ],
+        "reason": "Sphere interior, scale, hotspot placement, camera and controls all match the specified values exactly, and multiple camera views show consistent perspective, depth and surface relations; materials and wire radius separation (radius vs radius+0.01) behave correctly across rebuilds.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-04-55-680Z.jpeg",
+          "evidence/page-2026-11-27T19-05-06-379Z.jpeg",
+          "evidence/page-2026-11-27T19-04-14-356Z.jpeg"
+        ],
+        "reason": "All tested flows and repeats were stable: no console errors, only local 200 resources, default state restored on reload, desktop and mobile layouts both readable with all controls accessible, and repeated resets/toggles worked without failure.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-03-37-714Z.jpeg",
+          "evidence/page-2026-11-27T19-04-48-795Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D form a coherent, readable inspector UI with clear selected-state feedback (gold marker and gold label) and consistent desktop/mobile cards; it is polished but not notably beyond the brief's basic panel-plus-scene expression.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 22
+  },
   "source": "inannan423/csspano",
   "seed_id": null,
   "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97",

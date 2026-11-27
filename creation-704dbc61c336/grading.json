@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 88.8,
+  "browser_calls": 91,
+  "end_to_end_Q_vlm": 88.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-49-883Z.jpeg",
+        "evidence/page-2026-11-27T19-24-40-500Z.jpeg",
+        "evidence/page-2026-11-27T19-25-09-687Z.jpeg"
+      ],
+      "reason": "All requested elements exist and the core flows work (five procedural cans, 12 s loop, 4-unit 75 deg diagonal, one full spin, play/pause, scrub, reset, time/playing readout, deterministic time-based state). Minor requested omission/defect: the 12.00 s boundary state does not itself snap cans to start and rotation 0 within the stated tolerance; only active playback wraps.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-20-630Z.jpeg",
+        "evidence/page-2026-11-27T19-25-09-687Z.jpeg",
+        "evidence/page-2026-11-27T19-24-53-992Z.jpeg"
+      ],
+      "reason": "Play/pause, slider (click and keyboard), reset and status readout are discoverable and give clear feedback, with reliable repeat and reload. Local boundary issue: the 12 s held state fails to snap back, and reset during playback does not freeze at 0.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-45-172Z.jpeg",
+        "evidence/page-2026-11-27T19-24-53-992Z.jpeg",
+        "evidence/page-2026-11-27T19-24-40-500Z.jpeg"
+      ],
+      "reason": "Can geometry (rounded bodies, bands, metal lids, tabs), spacing, scale, ground plane, path guide, shadows and lighting are coherent across multiple orbit views; measured displacement and rotations match the stated motion exactly.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-40-500Z.jpeg",
+        "evidence/page-2026-11-27T19-25-35-329Z.jpeg",
+        "evidence/page-2026-11-27T19-26-12-191Z.jpeg"
+      ],
+      "reason": "Both 1440x900 and 390x844 layouts load reliably with no overflow, all controls reachable and the canvas resizing; repeated play/pause/scrub/reset and reload are stable. Only a benign shadow-map console warning and favicon 404 appeared.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-49-883Z.jpeg",
+        "evidence/page-2026-11-27T19-25-35-329Z.jpeg"
+      ],
+      "reason": "Purposeful, coherent expression: warm cream editorial layout, flavored color legend matching the 3D cans, elegant typography, and a clear Playing/Paused status pill with timeline hierarchy. Transitions between states stay readable.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

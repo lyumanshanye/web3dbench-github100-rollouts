@@ -8,7 +8,66 @@
   "preview_url": "creation-aee8a3488ccf/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 65,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-21-213Z.jpeg",
+          "evidence/page-2026-11-27T19-14-10-888Z.jpeg",
+          "evidence/page-2026-11-27T19-14-30-705Z.jpeg"
+        ],
+        "reason": "Every stated requirement is delivered: single 65x65 terrain with combined full/low index ranges, linear 12 s looping flight, distance-based draw-range LOD, fixed beacon at map (0.25,0.75) with correct height, HUD with time/LOD/distance, play/pause/scrub/reset, and setFrame/getState with clamping and three-decimal rounding.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-46-660Z.jpeg",
+          "evidence/page-2026-11-27T19-14-59-879Z.jpeg",
+          "evidence/page-2026-11-27T19-15-23-996Z.jpeg"
+        ],
+        "reason": "Play/pause, scrub, reset, keyboard arrows on the slider, setFrame clamping and repeat sequences all work reliably with clear visual/state feedback; only a trivial HUD time lag while playing.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-21-213Z.jpeg",
+          "evidence/page-2026-11-27T19-14-15-828Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-927Z.jpeg"
+        ],
+        "reason": "Terrain shape, scale (20 m half-extent), depth, ridge occlusion and beacon grounding are coherent from front, side and rear views; lighting and point-light glow give a readable surface; beacon stays fixed with correct parallax and shadow.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-05-562Z.jpeg",
+          "evidence/page-2026-11-27T19-15-47-016Z.jpeg"
+        ],
+        "reason": "No freezes or crashes across play, scrub, reset, reload and viewport changes; only local assets are loaded (all 200 OK per evidence/network.txt) and the only console message is a missing favicon.ico, which is non-blocking.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-51-458Z.jpeg",
+          "evidence/page-2026-11-27T19-15-13-497Z.jpeg"
+        ],
+        "reason": "Consistent dark/teal palette, monospace HUD, glowing beacon focus and a clean docked transport bar form a coherent flight-recorder aesthetic at both viewports; state changes (LOD label, glow, rise/fall) are clearly readable.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
   "source": "mattrei/aframe-tangram-terrain-component",
   "seed_id": null,
   "source_url": "https://github.com/mattrei/aframe-tangram-terrain-component/tree/b9abeccca5db4b371718a9bda4060ab43ad4cc4c",

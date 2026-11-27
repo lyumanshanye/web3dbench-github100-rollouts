@@ -1,0 +1,70 @@
+{
+  "Q_human": null,
+  "Q_vlm": 75.0,
+  "browser_calls": 59,
+  "end_to_end_Q_vlm": 75.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-35-949Z.jpeg",
+        "evidence/page-2026-11-27T19-19-39-312Z.jpeg",
+        "evidence/page-2026-11-27T19-20-37-594Z.jpeg",
+        "evidence/page-2026-11-27T19-20-44-434Z.jpeg",
+        "evidence/page-2026-11-27T19-20-56-753Z.jpeg"
+      ],
+      "reason": "Core requested flows work: both IGES selections normalize and frame, Fit view is visible and functional, stats switch correctly, and initial point.iges stats are valid. The specific verification gap is the exact camera direction/distance target and non-mutation of geometry buffers; additionally, the most recently switched line disappeared after desktop resize until reload.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-35-949Z.jpeg",
+        "evidence/page-2026-11-27T19-20-21-763Z.jpeg",
+        "evidence/page-2026-11-27T19-20-44-434Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-804Z.jpeg",
+        "evidence/page-2026-11-27T19-20-56-753Z.jpeg"
+      ],
+      "reason": "Dropdown switching, Fit view, orbit/zoom, and repeated/reloaded selections operate reliably in tested desktop and mobile views, with model and stats feedback. Issues: Fit view gives no explicit numeric feedback, mobile controls are flush against the bottom edge, and the post-resize blank frame reduces recovery confidence.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-39-312Z.jpeg",
+        "evidence/page-2026-11-27T19-19-49-610Z.jpeg",
+        "evidence/page-2026-11-27T19-19-54-991Z.jpeg",
+        "evidence/page-2026-11-27T19-20-21-763Z.jpeg",
+        "evidence/page-2026-11-27T19-20-44-434Z.jpeg"
+      ],
+      "reason": "The world-space line bounds, 100-unit X span, origin centering, degenerate point scaling, and oblique grid perspective are coherent across fitted, rotated, and zoomed views. Local issue: no inspectable Group/camera state, and the one blank desktop frame after mobile-to-desktop resizing.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-16-521Z.jpeg",
+        "evidence/page-2026-11-27T19-20-28-784Z.jpeg",
+        "evidence/page-2026-11-27T19-20-44-434Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-804Z.jpeg"
+      ],
+      "reason": "The page reloaded successfully, repeat file changes worked, the canvas resized to both required dimensions, and resources loaded except a favicon 404. Local nonblocking issue: returning to 1440x900 after line had loaded at mobile size showed a blank canvas until reload.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-35-949Z.jpeg",
+        "evidence/page-2026-11-27T19-19-39-312Z.jpeg",
+        "evidence/page-2026-11-27T19-20-16-521Z.jpeg",
+        "evidence/page-2026-11-27T19-20-37-594Z.jpeg"
+      ],
+      "reason": "Composition, contrast, labels, grid, and blue model geometry form a coherent technical demo on both desktop and mobile. The experience is intentionally minimal; the compact control panel is legible, with sparse hierarchy as a local presentation limitation.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

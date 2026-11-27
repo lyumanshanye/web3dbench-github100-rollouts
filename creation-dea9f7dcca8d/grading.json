@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 68,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-45-884Z.jpeg",
+        "evidence/page-2026-11-27T19-14-12-086Z.jpeg",
+        "evidence/page-2026-11-27T19-14-27-715Z.jpeg",
+        "evidence/page-2026-11-27T19-14-38-417Z.jpeg"
+      ],
+      "reason": "All stated scene hierarchy, fixture, controls, playback, inspection API, status, browser interaction, and recovery requirements were delivered and verified. S1-S8 positions and sizes, constellation toggling, rotation/clamping rules, pause, speed selection, reset, and reload all behaved as specified.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-59-038Z.jpeg",
+        "evidence/page-2026-11-27T19-14-27-715Z.jpeg",
+        "evidence/page-2026-11-27T19-15-07-092Z.jpeg",
+        "evidence/page-2026-11-27T19-15-32-188Z.jpeg"
+      ],
+      "reason": "Primary controls, Play/Pause, speed selection, boundary clamping, keyboard interaction, constellation toggling, Reset, repeated Reset, and reload were reliable and provided clear numeric and scene feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-02-964Z.jpeg",
+        "evidence/page-2026-11-27T19-14-23-776Z.jpeg",
+        "evidence/page-2026-11-27T19-15-47-303Z.jpeg"
+      ],
+      "reason": "The dome has stable perspective, correct radius and calculated star positions, recognizable spherical guides, variable star sizes, and coherent orientation changes across latitude, hour, and orbit views. The constellation segments connect the intended rendered stars.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-58-118Z.jpeg",
+        "evidence/page-2026-11-27T19-15-32-188Z.jpeg",
+        "evidence/page-2026-11-27T19-15-40-873Z.jpeg",
+        "evidence/page-2026-11-27T19-15-47-303Z.jpeg"
+      ],
+      "reason": "Desktop/mobile access, lower controls, keyboard focus, repeat Reset, and reload were stable with no console or resource failures. The local minor issue is that at mobile width the visual constellation guide overlaps the control panel and can cross the status area, though the controls remain fully usable.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-45-884Z.jpeg",
+        "evidence/page-2026-11-27T19-13-59-038Z.jpeg",
+        "evidence/page-2026-11-27T19-14-58-118Z.jpeg"
+      ],
+      "reason": "A coherent dark observatory aesthetic, strong hierarchy from bright variable stars to faint guides, and a compact readable control panel consistently support the celestial rehearsal purpose. State changes remain visually evident.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

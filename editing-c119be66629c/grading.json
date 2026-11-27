@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 55.0,
+  "browser_calls": 59,
+  "end_to_end_Q_vlm": 55.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-35-307Z.jpeg",
+        "evidence/page-2026-11-27T19-16-03-385Z.jpeg"
+      ],
+      "reason": "Correct theme and preserved existing demo, but the main requested flow — deterministic 600 ms animated state transitions with trail — is entirely missing; changes snap instantly.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-16-03-385Z.jpeg",
+        "evidence/page-2026-11-27T19-15-28-163Z.jpeg"
+      ],
+      "reason": "Single actions (basis states and gates) work and update arrow/readout, but the advertised animation, interruption recovery, and trail feedback are absent, and mobile controls are off-screen.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-54-880Z.jpeg",
+        "evidence/page-2026-11-27T19-14-47-817Z.jpeg",
+        "evidence/page-2026-11-27T19-15-23-760Z.jpeg"
+      ],
+      "reason": "The sphere, axes, basis dots and arrow positions are spatially coherent across views with correct depth and occlusion; only the requested 24-vertex trail path is missing and arrowDirection is stale.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-49-794Z.jpeg",
+        "evidence/page-2026-11-27T19-15-37-431Z.jpeg"
+      ],
+      "reason": "Reload and repeat flows run without crashes and all local assets load, but the 390x844 layout hides the entire control panel off-screen, a major narrow-layout problem.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-54-880Z.jpeg",
+        "evidence/page-2026-11-27T19-15-28-163Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, colors and 3D form are coherent and legible; narrow layout loses the GUI and clips labels, and transitions lack the animated trail detail.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

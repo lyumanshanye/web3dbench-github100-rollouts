@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/web3dbench-github100-rollouts/creation-94809247d326/site/favicon.svg" type="image/svg+xml" />
+    <title>Gallery Record Reel</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-94809247d326/site/assets/index-CFOTmLSf.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-94809247d326/site/assets/index-CwTOzQwr.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">A procedural exhibition</p>
+          <h1>Gallery Record Reel</h1>
+        </div>
+        <p class="hint">Drag the scrubber to explore the reel</p>
+      </header>
+
+      <section class="stage" aria-label="Three-dimensional gallery">
+        <canvas id="gallery"></canvas>
+        <div class="stage-caption" aria-hidden="true">
+          <span>REC</span>
+          <span id="statusLabel">PAUSED</span>
+        </div>
+      </section>
+
+      <section class="timeline" aria-label="Timeline controls">
+        <button id="playButton" type="button" aria-label="Play timeline">
+          <span class="glyph" aria-hidden="true">▶</span>
+          <span id="playLabel">Play</span>
+        </button>
+        <div class="scrubber">
+          <input
+            id="timelineSlider"
+            type="range"
+            min="0"
+            max="8"
+            step="0.1"
+            aria-label="Timeline in seconds"
+          />
+          <div class="time-row">
+            <span>00:00</span>
+            <output id="timeReadout" for="timelineSlider">0.0s / 8.0s</output>
+            <span>00:08</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

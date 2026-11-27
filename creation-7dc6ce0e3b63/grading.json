@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 71.2,
+  "browser_calls": 69,
+  "end_to_end_Q_vlm": 71.2,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-47-295Z.jpeg",
+        "evidence/page-2026-11-27T19-14-49-165Z.jpeg",
+        "evidence/page-2026-11-27T19-15-08-575Z.jpeg"
+      ],
+      "reason": "The main deterministic simulation, playback, APIs and core UI work, but the required full conjunction schedule is substantially wrong at all near-0 and near-60 interval boundaries. The pebble's t=30 position also misses the stated moon contract. These failures prevent full satisfaction of explicitly required flows.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-13-455Z.jpeg",
+        "evidence/page-2026-11-27T19-15-08-575Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-993Z.jpeg"
+      ],
+      "reason": "Required controls, repeat playback, reset, slider steps, keyboard boundary movement, and goto_time recovery work, but the event list exposes incorrect conjunction times and ordering. Conjunction-row behavior was also difficult to validate precisely during continuous playback.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-29-367Z.jpeg",
+        "evidence/page-2026-11-27T19-14-34-280Z.jpeg",
+        "evidence/page-2026-11-27T19-14-49-165Z.jpeg"
+      ],
+      "reason": "The star and three planet orbits, perspective depth, occlusion, lighting and camera manipulation are coherent across three views. Local spatial defects remain: the moon does not reproduce the required t=30 position, and its visible parent-relative placement is inconsistent with quartz's expected center.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-17-604Z.jpeg",
+        "evidence/page-2026-11-27T19-16-02-242Z.jpeg"
+      ],
+      "reason": "All tested desktop and narrow-viewport operations remained usable, including repeat play/pause, reset, slider boundary movement, API clamping and reload. There were no console errors/warnings or failed resource requests; the narrow event layout is cramped but nonblocking.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-47-295Z.jpeg",
+        "evidence/page-2026-11-27T19-15-17-604Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-993Z.jpeg"
+      ],
+      "reason": "Composition, typography, color and rendered forms form a coherent astronomical presentation. Desktop is polished; mobile has clipped event content and modest horizontal overflow, which are local visual/layout defects rather than a failure of the overall expression.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

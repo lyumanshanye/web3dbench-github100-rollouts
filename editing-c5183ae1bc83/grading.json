@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-28-359Z.jpeg",
+        "evidence/page-2026-11-27T19-20-34-600Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-110Z.jpeg",
+        "evidence/page-2026-11-27T19-21-01-053Z.jpeg"
+      ],
+      "reason": "All explicit request items are delivered: a small glowing probe, a constant-radius flat orbital path, an 8-second lap, deterministic time jumps, exact frozen-time holds, and stat logging. The existing scene remains coherent across the tested states; only the requested API is exposed because no additional controls were requested.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-17-831Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-110Z.jpeg",
+        "evidence/page-2026-11-27T19-21-01-053Z.jpeg"
+      ],
+      "reason": "Time jumps, repeated jumps, negative time, replay after reset, normal-time progression and exact held-state recovery all worked reliably. The probe's scene position visibly updates to the logged state, with no competing controls to create sequence ambiguity.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-28-359Z.jpeg",
+        "evidence/page-2026-11-27T19-20-34-600Z.jpeg",
+        "evidence/page-2026-11-27T19-20-41-823Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-110Z.jpeg"
+      ],
+      "reason": "The probe is an appropriately small glowing sphere with visible halo, located in the disc plane at a steady radius. Its changing position, scale and occlusion relative to the black hole and luminous disc consistently convey depth and the intended orbit.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-21-24-370Z.jpeg",
+        "evidence/page-2026-11-27T19-21-30-839Z.jpeg",
+        "evidence/page-2026-11-27T19-22-19-773Z.jpeg"
+      ],
+      "reason": "Normal loading, repeated time operations, both viewports and desktop/mobile reloads remain usable, but live resizing logs repeated nonblocking composer-resize TypeErrors. The missing favicon is also a local console error; the main rendering resources themselves load.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-08-243Z.jpeg",
+        "evidence/page-2026-11-27T19-20-49-110Z.jpeg",
+        "evidence/page-2026-11-27T19-21-24-370Z.jpeg"
+      ],
+      "reason": "The warm probe contrasts clearly with the violet black-hole scene, uses a coherent glow treatment, and remains legible at front, side and rear positions. Desktop and mobile compositions preserve the original cinematic focus and readable caption.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

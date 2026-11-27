@@ -1,0 +1,68 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 93,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-44-811Z.jpeg",
+        "evidence/page-2026-11-27T19-14-07-966Z.jpeg",
+        "evidence/page-2026-11-27T19-14-22-677Z.jpeg",
+        "evidence/page-2026-11-27T19-15-59-613Z.jpeg"
+      ],
+      "reason": "Seed/Regenerate, deterministic geometry, height stretching, panel visibility, orbiting and building/scene exposure work. The explicit citySignature JSON-string return type is missing, and car preservation was not verifiable.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-36-309Z.jpeg",
+        "evidence/page-2026-11-27T19-13-44-811Z.jpeg",
+        "evidence/page-2026-11-27T19-14-07-966Z.jpeg",
+        "evidence/page-2026-11-27T19-14-22-677Z.jpeg",
+        "evidence/page-2026-11-27T19-17-14-892Z.jpeg"
+      ],
+      "reason": "Primary interactions work and seed/height changes provide meaningful feedback, including repeat/return behavior and reload. The height readout’s broken multiplication glyph and ambiguous car observability are local issues.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-04-277Z.jpeg",
+        "evidence/page-2026-11-27T19-15-59-613Z.jpeg",
+        "evidence/page-2026-11-27T19-14-07-966Z.jpeg",
+        "evidence/page-2026-11-27T19-14-22-677Z.jpeg"
+      ],
+      "reason": "The city has coherent depth, occlusion and full orbit views; all 1,600 buildings preserve footprints while scaling height by exactly 3x from 0.5x to 1.5x.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-26-487Z.jpeg",
+        "evidence/page-2026-11-27T19-13-36-309Z.jpeg",
+        "evidence/page-2026-11-27T19-13-44-811Z.jpeg",
+        "evidence/page-2026-11-27T19-16-20-380Z.jpeg",
+        "evidence/page-2026-11-27T19-16-31-886Z.jpeg"
+      ],
+      "reason": "Repeated regeneration, boundary slider values, invalid input recovery, mobile/desktop layouts and reload were stable with clean diagnostics. The required signature type mismatch prevents a fully satisfied stability result.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-04-277Z.jpeg",
+        "evidence/page-2026-11-27T19-14-22-677Z.jpeg",
+        "evidence/page-2026-11-27T19-16-13-970Z.jpeg"
+      ],
+      "reason": "The night-time palette, stars and skyline are coherent, but weak building illumination flattens much of the geometry and the height control has a visible encoding defect.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

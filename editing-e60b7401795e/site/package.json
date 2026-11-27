@@ -1,0 +1,12 @@
+{
+  "name": "okyp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gesture and pointer driven 3D modeling",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "three": "0.111.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 86.2,
+  "browser_calls": 113,
+  "end_to_end_Q_vlm": 86.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+        "evidence/page-2026-11-27T19-11-39-848Z.jpeg",
+        "evidence/page-2026-11-27T19-08-16-494Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered: procedural gooey drifting blobs, orbit drag, scroll zoom, play/pause, scrubber with time-only motion, blob count/size readout with three scene-unit numbers, and 2-12 blob slider.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-08-01-652Z.jpeg",
+        "evidence/page-2026-11-27T19-08-52-588Z.jpeg",
+        "evidence/page-2026-11-27T19-12-34-510Z.jpeg"
+      ],
+      "reason": "Core sequences (scrub reverse, pause/resume) are exact and deterministic, blob slider works at both bounds; orbit/zoom works but loses the subject and camera recovery is not natural.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-48-064Z.jpeg",
+        "evidence/page-2026-11-27T19-09-29-576Z.jpeg"
+      ],
+      "reason": "Gooey merged surface reads well in 3D with correct occlusion and specular lighting; but orbiting reveals stitching/seam artifacts between blobs and the camera target drifts so the subject can leave the frame.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+        "evidence/page-2026-11-27T19-12-11-107Z.jpeg"
+      ],
+      "reason": "Reloads and repeated operations stable on desktop and mobile; only a non-blocking favicon 404 in console; screenshots occasionally slow but no freezes or crashes.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+        "evidence/page-2026-11-27T19-12-11-107Z.jpeg"
+      ],
+      "reason": "Cohesive dark lava-lamp aesthetic: soft pink glow, subtle starfield, lime accent, clean type hierarchy that adapts well to mobile; controls communicate state clearly.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 24
+}

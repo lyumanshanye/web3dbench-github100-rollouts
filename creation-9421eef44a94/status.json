@@ -8,7 +8,68 @@
   "preview_url": null,
   "preview_kind": null,
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 63.8,
+    "browser_calls": 115,
+    "end_to_end_Q_vlm": 63.8,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-28-711Z.jpeg",
+          "evidence/page-2026-11-27T19-14-14-366Z.jpeg",
+          "evidence/page-2026-11-27T19-16-59-414Z.jpeg"
+        ],
+        "reason": "Core flows are delivered coherently: real spiral gallery, deterministic play/pause and integer scrubber, camera, picking with HUD/outline, and both APIs with clamping. Minor-to-moderate requested omissions remain: exact tile geometry and wall yaw were not probeable, and selection replacement fails after orbit, while poster orientation is visibly wrong.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-45-019Z.jpeg",
+          "evidence/page-2026-11-27T19-15-07-323Z.jpeg",
+          "evidence/page-2026-11-27T19-16-59-414Z.jpeg"
+        ],
+        "reason": "Playback, keyboard scrubbing, clamping, hover-free click selection, HUD feedback, double-click camera inspection, and reload reset work. A repeated selection flow fails after orbit because selectedTile does not update to newly clicked tiles, a local but meaningful interaction defect.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-28-711Z.jpeg",
+          "evidence/page-2026-11-27T19-15-50-026Z.jpeg",
+          "evidence/page-2026-11-27T19-16-47-169Z.jpeg"
+        ],
+        "reason": "The initial and orbiting views establish a convincing cylindrical spiral with measurable depth, but operation exposes major material/orientation errors: inward-facing posters are mirrored and frequently upside down, undermining spatial presentation and legibility. Exact wall geometry remains unverified.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-28-711Z.jpeg",
+          "evidence/page-2026-11-27T19-16-32-723Z.jpeg",
+          "evidence/page-2026-11-27T19-16-11-576Z.jpeg"
+        ],
+        "reason": "The page loaded and reloaded without console errors or failed observed resources, worked in desktop and mobile viewports, and recovered initial state after reload. Boundary repeats are stable. The unexplained failure to replace selection after orbit is a local nonblocking interaction issue.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-28-711Z.jpeg",
+          "evidence/page-2026-11-27T19-14-14-366Z.jpeg",
+          "evidence/page-2026-11-27T19-16-00-453Z.jpeg"
+        ],
+        "reason": "Composition, typography, color coding, and the kinetic poster system are coherent and readable in desktop and mobile views. Serious inconsistencies remain from inverted and mirrored near-field posters, excessive dark empty regions, and instructions obscured by the scene at initial load.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 15
+  },
   "source": "pchen66/pchen66.github.io",
   "seed_id": null,
   "source_url": "https://github.com/pchen66/pchen66.github.io/tree/ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be",

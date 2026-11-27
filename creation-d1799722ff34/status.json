@@ -4,12 +4,14 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Parametric Arch Rib Workbench",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-d1799722ff34/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
   "grade": null,
   "source": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
   "seed_id": null,
-  "source_url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
+  "source_url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

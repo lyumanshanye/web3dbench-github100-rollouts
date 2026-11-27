@@ -8,7 +8,72 @@
   "preview_url": "creation-0863d3fb236c/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 88,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-13-728Z.jpeg",
+          "evidence/page-2026-11-27T19-14-31-379Z.jpeg",
+          "evidence/page-2026-11-27T19-14-50-890Z.jpeg"
+        ],
+        "reason": "Most requested flows work, including the baseline state, endpoint stop and replay, Reset, slider/readout synchronization, camera midpoint, grid, lights, and debug API. However, the core Play flow uses approximately 30 m/s instead of the stated 40 m/s, making a substantial requested behavior fail rather than a minor omission.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-13-728Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-442Z.jpeg",
+          "evidence/page-2026-11-27T19-14-50-890Z.jpeg",
+          "evidence/page-2026-11-27T19-16-50-222Z.jpeg"
+        ],
+        "reason": "Play, Pause, Reset, slider dragging, endpoint restart, keyboard activation, and clamping all work in sequence. The noticeably incorrect playback speed affects the central advertised interaction, so this falls short of the score-3 anchor requiring local-only issues.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-06-220Z.jpeg",
+          "evidence/page-2026-11-27T19-14-41-004Z.jpeg",
+          "evidence/page-2026-11-27T19-15-04-442Z.jpeg",
+          "evidence/page-2026-11-27T19-15-07-718Z.jpeg"
+        ],
+        "reason": "The exact nine-vertex line, radius-8 interpolated marker, camera target, depth grid, and scene guides consistently serve the task. Multiple orbit and side views confirm coherent depth, perspective, and occlusion. Sample positions at MD 1200 and 1240 are exact.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-06-220Z.jpeg",
+          "evidence/page-2026-11-27T19-16-45-400Z.jpeg",
+          "evidence/page-2026-11-27T19-16-50-222Z.jpeg",
+          "evidence/page-2026-11-27T19-17-13-044Z.jpeg"
+        ],
+        "reason": "Repeated playback, pause, endpoint, restart, Reset, slider and keyboard flows remained responsive. Desktop and mobile fit cleanly, reload restored initial state, and console/network inspection found no errors or failed loads. Only a nonblocking Three.js shadow warning appeared.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-06-220Z.jpeg",
+          "evidence/page-2026-11-27T19-14-41-004Z.jpeg",
+          "evidence/page-2026-11-27T19-16-45-400Z.jpeg",
+          "evidence/page-2026-11-27T19-16-50-222Z.jpeg"
+        ],
+        "reason": "The purposefully restrained console styling, clear amber trajectory and active marker, compact legend, depth reference, and consistent typography yield strong hierarchy and legibility. Desktop and mobile layouts preserve the composition and readable state feedback.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "equinor/videx-3d",
   "seed_id": null,
   "source_url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548",

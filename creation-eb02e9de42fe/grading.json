@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 80.0,
+  "browser_calls": 63,
+  "end_to_end_Q_vlm": 80.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-02-750Z.jpeg",
+        "evidence/page-2026-11-27T19-14-16-687Z.jpeg",
+        "evidence/page-2026-11-27T19-15-39-395Z.jpeg"
+      ],
+      "reason": "Core requested flows and assertions are delivered: 80 faces, exact matrix/TRS comparison, visible toggle, stats API, orbit, reload. Minor requested requirements remain unverified or inconsistent: direct frustumCulled inspection was unavailable, TRS attributes were not observable, and sampleNormal numerically equals a matrix basis column rather than the destination triangle's face normal.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-02-750Z.jpeg",
+        "evidence/page-2026-11-27T19-14-34-737Z.jpeg",
+        "evidence/page-2026-11-27T19-16-00-804Z.jpeg"
+      ],
+      "reason": "The single advertised control is discoverable, gives immediate visible and numeric feedback, supports repeat activation via pointer and keyboard, and works after reload. Orbit drags provide natural spatial exploration.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-02-750Z.jpeg",
+        "evidence/page-2026-11-27T19-14-34-737Z.jpeg",
+        "evidence/page-2026-11-27T19-14-16-687Z.jpeg"
+      ],
+      "reason": "The key views are coherent and strongly communicate exact versus broken alignment. However, the reported sampleMatrix has a collapsed third basis (length about 1.0 versus two tangent lengths around 0.34), and its determinant 0.1147 is not consistent with the displayed low-poly facet geometry. The exposed normal is also orthogonal to that matrix column rather than the destination triangle plane.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-30-282Z.jpeg",
+        "evidence/page-2026-11-27T19-15-39-395Z.jpeg",
+        "evidence/page-2026-11-27T19-16-00-804Z.jpeg"
+      ],
+      "reason": "Both viewports, repeat toggles, keyboard activation, orbit, and reload worked. All application resources returned 200. Remaining nonblocking issues are a favicon 404, a redundant non-indexed warning, and the probe-triggered WebGL context error; mobile framing is usable but constrained.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-02-750Z.jpeg",
+        "evidence/page-2026-11-27T19-15-06-865Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-680Z.jpeg"
+      ],
+      "reason": "Desktop composition, editorial typography, color palette, and live inspection panel are cohesive. On mobile the primary form is cropped, the helper caption overlaps the model in very low contrast, and the inspection panel obscures the lower composition; these are local but noticeable layout inconsistencies.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

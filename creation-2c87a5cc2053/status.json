@@ -4,12 +4,75 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Framing & Picking Bench",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-2c87a5cc2053/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 95.0,
+    "browser_calls": 56,
+    "end_to_end_Q_vlm": 95.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-01-223Z.jpeg",
+          "evidence/page-2026-11-27T19-18-31-866Z.jpeg",
+          "evidence/page-2026-11-27T19-18-37-657Z.jpeg"
+        ],
+        "reason": "All explicitly requested scene, framing, picking, projection, state-readout, function, and resize behaviors were delivered and coherent in tested desktop states, including exact framing values and pick projection.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-01-223Z.jpeg",
+          "evidence/page-2026-11-27T19-19-03-434Z.jpeg",
+          "evidence/page-2026-11-27T19-18-07-939Z.jpeg",
+          "evidence/page-2026-11-27T19-19-19-464Z.jpeg"
+        ],
+        "reason": "Picking, replacement, empty-space deselection, orbit, Frame recovery, keyboard focus/activation, and reload operate reliably with immediate status and visual feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-45-654Z.jpeg",
+          "evidence/page-2026-11-27T19-18-18-610Z.jpeg",
+          "evidence/page-2026-11-27T19-18-25-200Z.jpeg"
+        ],
+        "reason": "Geometry, relative placement, orientation, depth, lighting, and required camera framing are consistent across the initial and two orbit views. Portrait cropping reflects the specified vertical-FOV framing and affects presentation rather than the correctness of the 3D scene.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-40-429Z.jpeg",
+          "evidence/page-2026-11-27T19-18-48-470Z.jpeg",
+          "evidence/page-2026-11-27T19-19-19-464Z.jpeg"
+        ],
+        "reason": "Load, reload, repeated picks, orbit, framing, and desktop resizing were stable with only a harmless favicon 404. The narrow viewport remains usable for picking but has a major local framing defect: the assembly is cropped and Frame cannot fit it.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-45-654Z.jpeg",
+          "evidence/page-2026-11-27T19-18-40-429Z.jpeg"
+        ],
+        "reason": "The desktop presentation has a clear hierarchy, readable status typography, distinct restrained colors, and coherent shading. The portrait view visibly crops the subject, preventing a fully consistent composition across tested layouts.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
   "source": "tonyb486/stlviewer",
   "seed_id": null,
-  "source_url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
+  "source_url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

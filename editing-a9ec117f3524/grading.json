@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 97.5,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 97.5,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-48-015Z.jpeg",
+        "evidence/page-2026-11-27T19-13-52-261Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered coherently: fixture mode skips the camera prompt, builds a 640x480 point cloud from a generated depth image with a centered half-size rectangle at 0.5 and 1.0 background, preserves the original shader projection and mouse-look camera framing, reports clicked depth in an overlay and console, exposes the requested depthcamState() helper, and leaves the normal camera path intact.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-48-015Z.jpeg",
+        "evidence/page-2026-11-27T19-13-42-909Z.jpeg",
+        "evidence/page-2026-11-27T19-14-08-724Z.jpeg"
+      ],
+      "reason": "Picking, mouse-look, background-click clearing, repeated picks, control panel toggle and reload all behave reliably with clear numeric feedback in both the overlay and state helper, on desktop and mobile.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-20-677Z.jpeg",
+        "evidence/page-2026-11-27T19-13-33-565Z.jpeg",
+        "evidence/page-2026-11-27T19-14-25-744Z.jpeg"
+      ],
+      "reason": "Geometry, counts and camera framing consistently match the brief: 307200 points, 76800 visible, camera at (0,0,500) looking at (0,0,-1000), and real perspective/foreshortening as the camera orbits the depth plane.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-39-039Z.jpeg",
+        "evidence/page-2026-11-27T19-13-57-737Z.jpeg"
+      ],
+      "reason": "Stable across desktop/mobile resizes, repeated picks, control toggles and two reloads; only non-blocking diagnostics were a favicon.ico 404 and an external GitHub-corner image blocked by ORB, with no functional impact.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-28-612Z.jpeg",
+        "evidence/page-2026-11-27T19-13-47-934Z.jpeg"
+      ],
+      "reason": "Minimal but coherent: centered monochrome depth plane with legible HUD and consistent point shading. Composition is sparse and the default state has limited visual hierarchy, matching the demo's technical purpose without added polish.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

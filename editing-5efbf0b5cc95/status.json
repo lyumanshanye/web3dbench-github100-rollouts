@@ -8,7 +8,68 @@
   "preview_url": "editing-5efbf0b5cc95/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 55,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-17-078Z.jpeg",
+          "evidence/page-2026-11-27T19-14-29-946Z.jpeg",
+          "evidence/page-2026-11-27T19-15-57-132Z.jpeg"
+        ],
+        "reason": "All requested user-facing flows worked: deterministic city silhouette, progress API with clamping and GUI synchronization, logging, picking with reset, and linear playback with cancellation. The mesh-level implementation could not be directly verified, but tested behavior was coherent and no stated flow was observed missing.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-29-946Z.jpeg",
+          "evidence/page-2026-11-27T19-14-41-502Z.jpeg",
+          "evidence/page-2026-11-27T19-15-14-929Z.jpeg"
+        ],
+        "reason": "The slider, direct progress input, box selection, empty-space deselection, boundary clamping, playback completion and playback cancellation all behaved reliably and retained consistent state.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-58-412Z.jpeg",
+          "evidence/page-2026-11-27T19-15-52-609Z.jpeg",
+          "evidence/page-2026-11-27T19-15-57-132Z.jpeg"
+        ],
+        "reason": "The 3D city block has coherent heights, depth, occlusion, perspective and stable framing across the dolly-zoom range. Exact mesh geometry and positions could not be inspected, so the spatial implementation is not fully certified.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-03-946Z.jpeg",
+          "evidence/page-2026-11-27T19-15-14-929Z.jpeg",
+          "evidence/page-2026-11-27T19-15-46-429Z.jpeg"
+        ],
+        "reason": "The page loaded and reloaded reliably, kept working through repeated progress and selection actions, and showed no console errors or failed resources. The narrow viewport has a nonblocking but obvious 500px GUI overflow.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-58-412Z.jpeg",
+          "evidence/page-2026-11-27T19-14-29-946Z.jpeg",
+          "evidence/page-2026-11-27T19-15-03-946Z.jpeg"
+        ],
+        "reason": "The purple blocks, orange selection state and dark stage form a clear, consistent presentation. The desktop composition is sparse but readable; the mobile GUI extends off-screen, creating a local layout inconsistency.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "rock-biter/vertigo-effect-01",
   "seed_id": null,
   "source_url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900",

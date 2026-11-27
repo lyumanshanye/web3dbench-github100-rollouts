@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 64,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-21-839Z.jpeg",
+        "evidence/page-2026-11-27T19-14-44-886Z.jpeg",
+        "evidence/page-2026-11-27T19-14-54-650Z.jpeg"
+      ],
+      "reason": "The required scene, initial view, four hotspot targets, hover and pointer cursors, click/status behavior, wheel limits, view APIs, reset control, responsive canvas, and continuous live rendering are all delivered coherently. Reset leaving the prior active hotspot is not countermanded by the task, which only says Reset View calls setView(0,0,75). Cross-view picking is weaker and is reflected under interaction.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-15-975Z.jpeg",
+        "evidence/page-2026-11-27T19-14-44-886Z.jpeg",
+        "evidence/page-2026-11-27T19-14-54-650Z.jpeg",
+        "evidence/page-2026-11-27T19-14-29-047Z.jpeg"
+      ],
+      "reason": "Pointer hover/click, status, wheel zoom, clamping, repeated selection, keyboard reset, and mobile interactions work. Cross-view origin picking is inconsistent: H1 is returned at yaw 90/270 even though H1 should no longer be on that ray, and one rapid yaw-change pick sequence was stale.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-54-539Z.jpeg",
+        "evidence/page-2026-11-27T19-14-29-047Z.jpeg",
+        "evidence/page-2026-11-27T19-21-21-226Z.jpeg",
+        "evidence/page-2026-11-27T19-15-07-525Z.jpeg"
+      ],
+      "reason": "The wall, floor, camera depth, and hotspot placement produce a convincing gallery interior across yaw views, with local hotspot raycast/spatial inconsistencies. Exact fixtures were not fully verifiable without scene-graph access.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-54-539Z.jpeg",
+        "evidence/page-2026-11-27T19-15-11-524Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-457Z.jpeg",
+        "evidence/page-2026-11-27T19-20-53-267Z.jpeg"
+      ],
+      "reason": "Desktop and narrow layouts remain readable and within the viewport, lower controls stay accessible, hotspot operation and reset remain functional repeatedly, and reload restores the scene. The sole 404 favicon is nonblocking.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-13-54-539Z.jpeg",
+        "evidence/page-2026-11-27T19-15-11-524Z.jpeg",
+        "evidence/page-2026-11-27T19-15-24-457Z.jpeg"
+      ],
+      "reason": "The restrained gallery palette, bold color-coded discs, compact overlays, and status/readout hierarchy form a coherent presentation. The large featureless wall and slight horizontal facade banding are local visual defects, not a failure of legibility.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

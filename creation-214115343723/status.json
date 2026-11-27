@@ -8,7 +8,68 @@
   "preview_url": null,
   "preview_kind": null,
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 70,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-42-021Z.jpeg",
+          "evidence/page-2026-11-27T19-15-10-003Z.jpeg",
+          "evidence/page-2026-11-27T19-17-39-636Z.jpeg"
+        ],
+        "reason": "The central scene, picking, NDC API, and Fit Cloud behaviors are present and work across tested states. Exact seeded generation and fit/camera math could not be verified, so full conformance is not established.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-42-021Z.jpeg",
+          "evidence/page-2026-11-27T19-17-39-636Z.jpeg",
+          "evidence/page-2026-11-27T19-17-59-749Z.jpeg"
+        ],
+        "reason": "Selection, deselection, NDC picking, Fit Cloud, and repeats work with clear visual and textual feedback. Marker IDs are hidden in normal desktop rendering, and mobile omits most helper guidance, causing local discoverability issues.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-08-607Z.jpeg",
+          "evidence/page-2026-11-27T19-13-25-862Z.jpeg",
+          "evidence/page-2026-11-27T19-15-10-003Z.jpeg"
+        ],
+        "reason": "The cloud, floor, markers, depth, and camera reframing are coherent across views, with minor mobile composition cropping. Unobservable exact dimensions and camera fit constants prevent the top anchor.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-59-749Z.jpeg",
+          "evidence/page-2026-11-27T19-18-06-090Z.jpeg",
+          "evidence/page-2026-11-27T19-18-16-718Z.jpeg"
+        ],
+        "reason": "Desktop, reload, repeated Fit Cloud, and pointer selection remained stable with no console errors and successful local resources. Mobile remains usable but clips horizontally and removes marker count and helper text.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-08-607Z.jpeg",
+          "evidence/page-2026-11-27T19-13-42-021Z.jpeg",
+          "evidence/page-2026-11-27T19-18-06-090Z.jpeg"
+        ],
+        "reason": "Composition, typography, color hierarchy, height legend, and cyan/yellow interactive states consistently support reading the point-cloud workspace.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 10
+  },
   "source": "petrbroz/forge-potree-demo",
   "seed_id": null,
   "source_url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",

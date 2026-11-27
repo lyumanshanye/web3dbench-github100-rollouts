@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 81.2,
+  "browser_calls": 91,
+  "end_to_end_Q_vlm": 81.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-17-557Z.jpeg",
+        "evidence/page-2026-11-27T19-23-24-526Z.jpeg",
+        "evidence/page-2026-11-27T19-24-47-490Z.jpeg"
+      ],
+      "reason": "Nearly all stated features are delivered: body contract, picking, framing formula, hooks, HUD, OrbitControls, reset, and static scene. Core flow has specific failures in the required 0.6-second timing and the empty-space reset when the HUD region is clicked.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-05-368Z.jpeg",
+        "evidence/page-2026-11-27T19-23-24-526Z.jpeg",
+        "evidence/page-2026-11-27T19-24-47-490Z.jpeg"
+      ],
+      "reason": "Individual click selection and focus actions work, but a required timing flow fails substantially and the advertised empty-space reset is not reliable over the HUD; repeated focus/retarget and orbit recovery do work.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-37-315Z.jpeg",
+        "evidence/page-2026-11-27T19-23-49-728Z.jpeg",
+        "evidence/page-2026-11-27T19-23-17-557Z.jpeg",
+        "evidence/page-2026-11-27T19-24-22-876Z.jpeg"
+      ],
+      "reason": "Body radii, orbital positions, orbital rings at y=0, focus framing, depth occlusion, lighting, and parallax are all consistent across overview, orbit, zoom, and focused views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-25-09-215Z.jpeg",
+        "evidence/page-2026-11-27T19-25-30-289Z.jpeg",
+        "evidence/page-2026-11-27T19-26-24-749Z.jpeg"
+      ],
+      "reason": "All resources loaded, no console errors, desktop and mobile layouts were readable, and repeated/reload flows worked. Transition pacing was inconsistent/slow and HUD-region clicks did not reset, which are nonblocking local issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-22-37-315Z.jpeg",
+        "evidence/page-2026-11-27T19-23-05-368Z.jpeg",
+        "evidence/page-2026-11-27T19-25-30-289Z.jpeg"
+      ],
+      "reason": "Purposeful composition and restrained palette; monospace HUD, body colors, orbit rings, target marker, and focus transitions clearly communicate selection and camera state at both viewport sizes.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

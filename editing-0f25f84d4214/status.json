@@ -8,7 +8,69 @@
   "preview_url": "editing-0f25f84d4214/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 95.0,
+    "browser_calls": 55,
+    "end_to_end_Q_vlm": 95.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-02-272Z.jpeg",
+          "evidence/page-2026-11-27T19-25-38-723Z.jpeg",
+          "evidence/page-2026-11-27T19-25-44-495Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: geometry mapping, camera, material, no lights/textures/assets, 8 s linear timeline with exact keyframes and wrapping, non-finite input ignored, both debug globals returning required plain object, time-based start/stop with freeze and resume, preserved tabs/template.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-38-723Z.jpeg",
+          "evidence/page-2026-11-27T19-25-44-495Z.jpeg",
+          "evidence/page-2026-11-27T19-25-54-910Z.jpeg"
+        ],
+        "reason": "Tab navigation, repeated switching, start/stop/freeze/resume and arbitrary time application all behave reliably with visible feedback; boundary and invalid inputs recover cleanly.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-02-272Z.jpeg",
+          "evidence/page-2026-11-27T19-25-07-521Z.jpeg",
+          "evidence/page-2026-11-27T19-25-10-354Z.jpeg",
+          "evidence/page-2026-11-27T19-25-44-495Z.jpeg"
+        ],
+        "reason": "Shapes, scales, depth, occlusion and material consistently serve the task: correct box/sphere/cylinder dimensions, uniform keyframe scale changes, vertical offsets, dual-axis rotation with proper perspective/occlusion.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-02-272Z.jpeg",
+          "evidence/page-2026-11-27T19-26-04-765Z.jpeg",
+          "evidence/page-2026-11-27T19-26-25-892Z.jpeg"
+        ],
+        "reason": "Stable across desktop/mobile, tab switches, reload and repeated animation toggles; only benign cordova.js 404 and unaudited camera-aspect-on-resize remain. Initial replay required evaluator-side build restoration.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-02-272Z.jpeg",
+          "evidence/page-2026-11-27T19-25-44-495Z.jpeg",
+          "evidence/page-2026-11-27T19-26-25-892Z.jpeg"
+        ],
+        "reason": "Coherent minimal demo aesthetic (red wireframe, black scene, Ionic chrome) with clear hierarchy; motion states read clearly. No meaningful defects beyond intentionally sparse frozen demo styling.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "okode/ionic-threejs",
   "seed_id": null,
   "source_url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102",

@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-57-092Z.jpeg",
+        "evidence/page-2026-11-27T19-15-05-616Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-710Z.jpeg"
+      ],
+      "reason": "All stated terrain-generator, mesh, stats, and regeneration contracts were delivered and verified in tested states without removing the existing scene, camera, controls, panel, or shader presentation.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-19-725Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-710Z.jpeg",
+        "evidence/page-2026-11-27T19-16-06-211Z.jpeg",
+        "evidence/page-2026-11-27T19-16-34-923Z.jpeg"
+      ],
+      "reason": "Advertised GUI interactions produce immediate, meaningful mesh feedback; controls collapse and reopen; repeated regeneration and reload recovery are reliable. Seed regeneration is intentionally exposed as a query API rather than a requested UI control.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-41-559Z.jpeg",
+        "evidence/page-2026-11-27T19-15-41-829Z.jpeg",
+        "evidence/page-2026-11-27T19-15-19-725Z.jpeg"
+      ],
+      "reason": "The island mesh has coherent heightfield geometry in three views, correct side walls and water occlusion, aligned mesh bounds, and a fixed land origin. Wireframe view confirms topology.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-15-59-740Z.jpeg",
+        "evidence/page-2026-11-27T19-16-17-004Z.jpeg",
+        "evidence/page-2026-11-27T19-16-34-923Z.jpeg"
+      ],
+      "reason": "Desktop, narrow layout, repeated regeneration, GUI toggles, keyboard focus, control collapse, and reload all remained usable. Resources loaded successfully; the favicon 404 and Three.js deprecation warnings were nonblocking.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-14-41-559Z.jpeg",
+        "evidence/page-2026-11-27T19-15-30-774Z.jpeg",
+        "evidence/page-2026-11-27T19-15-52-710Z.jpeg"
+      ],
+      "reason": "The green heightfield, dark side walls, textured ocean, warm sky lighting, and compact dark GUI form a coherent, legible presentation that improves inspection of the island's form.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

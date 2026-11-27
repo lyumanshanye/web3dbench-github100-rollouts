@@ -8,7 +8,72 @@
   "preview_url": "creation-f9a5c51242f4/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 80.0,
+    "browser_calls": 41,
+    "end_to_end_Q_vlm": 80.0,
+    "full_task_pass": null,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-527Z.jpeg",
+          "evidence/page-2026-11-27T19-14-13-744Z.jpeg",
+          "evidence/page-2026-11-27T19-14-50-779Z.jpeg",
+          "evidence/page-2026-11-27T19-14-58-506Z.jpeg"
+        ],
+        "reason": "The core requested experience is delivered: procedural contour terrain, animated presets, picking, readout, reset, pause, and state logging all visibly work. Exact geometry construction and shader/uniform restoration remain unverified, and exact camera placement is only inferred from views.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-36-474Z.jpeg",
+          "evidence/page-2026-11-27T19-14-50-779Z.jpeg",
+          "evidence/page-2026-11-27T19-14-58-506Z.jpeg",
+          "evidence/page-2026-11-27T19-15-09-664Z.jpeg"
+        ],
+        "reason": "Preset buttons and number keys, terrain picking, marker repositioning, misses that leave state unchanged, reset, paused state, and restart through keyboard or pointer were all reliable in repeated desktop and mobile tests.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-527Z.jpeg",
+          "evidence/page-2026-11-27T19-14-13-744Z.jpeg",
+          "evidence/page-2026-11-27T19-14-19-426Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-886Z.jpeg"
+        ],
+        "reason": "The terrain has convincing depth, wave relief, depth-dependent contour rendering, and coherent perspective from three presets. The mobile Right preset is locally defective because it crops almost the entire terrain, and exact camera/mesh parameters were not directly inspectable.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-20-626Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-886Z.jpeg",
+          "evidence/page-2026-11-27T19-15-38-084Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts loaded without overflow, reset and repeat interactions remained stable, and reload recovered ready preset 0. Console had no errors and network requests were local and successful. The mobile Right view's severe framing issue is a local nonblocking defect.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-02-527Z.jpeg",
+          "evidence/page-2026-11-27T19-14-36-474Z.jpeg",
+          "evidence/page-2026-11-27T19-15-20-626Z.jpeg",
+          "evidence/page-2026-11-27T19-15-29-886Z.jpeg"
+        ],
+        "reason": "The typography, restrained dark interface, selected-state styling, vivid contour bands, and marker form a coherent expression. On mobile the Right view loses compositional balance because the terrain is cropped into a flat expansive close-up.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "brunosimon/experiment-holographic-terrain",
   "seed_id": null,
   "source_url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a",

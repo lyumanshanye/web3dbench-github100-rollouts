@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 36,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-52-087Z.jpeg",
+        "evidence/page-2026-11-27T19-19-57-360Z.jpeg",
+        "evidence/page-2026-11-27T19-20-22-646Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently in tested desktop states: correct six-bar fixture, deterministic nice-scale state, ground grid, lights, camera/controls, hover tooltip, Reset, and in-browser rendered state.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-57-360Z.jpeg",
+        "evidence/page-2026-11-27T19-20-17-416Z.jpeg",
+        "evidence/page-2026-11-27T19-20-31-620Z.jpeg"
+      ],
+      "reason": "Hover feedback is exact and reversible, OrbitControls works, and Reset reliably recovers the initial camera and appearance on repeated use on desktop and mobile viewports.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-52-087Z.jpeg",
+        "evidence/page-2026-11-27T19-20-17-416Z.jpeg",
+        "evidence/page-2026-11-27T19-20-22-646Z.jpeg"
+      ],
+      "reason": "Bar proportions, row/column spacing, grounding, camera perspective, occlusion, shadows and alternate orbit views consistently represent the intended chart geometry. Mobile framing is a layout issue rather than a geometry error.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-31-620Z.jpeg",
+        "evidence/page-2026-11-27T19-20-41-247Z.jpeg",
+        "evidence/page-2026-11-27T19-20-45-412Z.jpeg"
+      ],
+      "reason": "Loading, hover, orbit, Reset, repeat Reset, resize and reload were reliable, with no console errors or failed resource requests. The only local issue is cropped mobile chart framing; a nonblocking shadow-map fallback warning was also logged.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-52-087Z.jpeg",
+        "evidence/page-2026-11-27T19-20-27-227Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, color legend and shaded 3D bars form a coherent expression. Narrow-layout framing makes the chart substantially harder to read, which is the specific visual omission.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

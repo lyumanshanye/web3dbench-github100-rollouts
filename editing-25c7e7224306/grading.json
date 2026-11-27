@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 95.0,
+  "browser_calls": 64,
+  "end_to_end_Q_vlm": 95.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-54-537Z.jpeg",
+        "evidence/page-2026-11-27T19-20-10-469Z.jpeg",
+        "evidence/page-2026-11-27T19-21-15-225Z.jpeg"
+      ],
+      "reason": "All explicitly requested behaviors were delivered coherently: three stable click targets, initial camera and state, selection highlight, closer eased camera, orbiting after selection, empty-space clearing and camera restoration, preserved animation, and the getPickState helper.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-45-031Z.jpeg",
+        "evidence/page-2026-11-27T19-20-18-963Z.jpeg",
+        "evidence/page-2026-11-27T19-21-15-225Z.jpeg"
+      ],
+      "reason": "Primary selection is immediate and well signposted by highlight and camera response. Repeated selection of all spheres, orbit after selection, and empty-space recovery were all reliable. There are no keyboard controls, but none were requested.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-33-168Z.jpeg",
+        "evidence/page-2026-11-27T19-19-54-537Z.jpeg",
+        "evidence/page-2026-11-27T19-20-10-469Z.jpeg"
+      ],
+      "reason": "The spheres, depth relationships, highlights, framing, and camera transitions are coherent. Close selection views retain legible geometry and occlusion, orbit produces consistent spatial changes, and reset restores the intended wide composition.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-20-56-714Z.jpeg",
+        "evidence/page-2026-11-27T19-20-52-718Z.jpeg",
+        "evidence/page-2026-11-27T19-21-15-225Z.jpeg"
+      ],
+      "reason": "Desktop, mobile, repeated selections, orbit, empty-space recovery, and reload all remained usable. Application resources loaded with 200 responses; only a nonblocking favicon 404 occurred. Narrow-portrait cropping and the lack of keyboard-focusable controls are the local issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-19-33-168Z.jpeg",
+        "evidence/page-2026-11-27T19-19-54-537Z.jpeg",
+        "evidence/page-2026-11-27T19-20-52-718Z.jpeg"
+      ],
+      "reason": "The neutral backdrop, distinct sphere colors, faceted lighting, and cyan selection outline form a coherent minimal presentation. The mobile composition has a local framing defect because the side spheres are cropped.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

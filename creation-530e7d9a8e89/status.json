@@ -8,7 +8,67 @@
   "preview_url": "creation-530e7d9a8e89/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 82.5,
+    "browser_calls": 54,
+    "end_to_end_Q_vlm": 82.5,
+    "full_task_pass": null,
+    "infra_status": "NORMAL",
+    "must_status": "NOT_EVALUATED",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-20-632Z.jpeg",
+          "evidence/page-2026-11-27T19-14-07-569Z.jpeg",
+          "evidence/page-2026-11-27T19-14-29-134Z.jpeg"
+        ],
+        "reason": "The core animation, reproducible timeline, field logging, and terminal hold work coherently. Two explicitly required internal scene details (instancing/geometry and camera parameters) could not be verified, and the mobile view hides field readouts.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-56-303Z.jpeg",
+          "evidence/page-2026-11-27T19-14-07-569Z.jpeg",
+          "evidence/page-2026-11-27T19-14-54-294Z.jpeg"
+        ],
+        "reason": "Play/Pause, scrubbing, deterministic replay, keyboard boundary controls, reset, and end-of-timeline recovery all behaved reliably with meaningful scene feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-20-632Z.jpeg",
+          "evidence/page-2026-11-27T19-13-50-621Z.jpeg",
+          "evidence/page-2026-11-27T19-14-54-294Z.jpeg"
+        ],
+        "reason": "The 3D scene is spatially coherent: perspective depth, box edges, ground grid, columns, and tracer rings read clearly across time states. Exact camera and mesh construction could not be inspected, leaving internal geometry details unverified.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-29-134Z.jpeg",
+          "evidence/page-2026-11-27T19-14-39-348Z.jpeg",
+          "evidence/page-2026-11-27T19-15-03-078Z.jpeg"
+        ],
+        "reason": "Desktop and mobile playback, repeated scrubs, keyboard navigation, final boundary, and reload were stable with no console errors or failed resources. The mobile layout omits the field/step readouts, a local responsive defect.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-20-632Z.jpeg",
+          "evidence/page-2026-11-27T19-14-39-348Z.jpeg"
+        ],
+        "reason": "Typography, color coding, domain rendering, glowing columns, and the compact playback panel form a coherent analytic-field visual language, with clear state changes.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
   "seed_id": null,
   "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",

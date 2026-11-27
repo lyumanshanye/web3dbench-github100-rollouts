@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 58.8,
+  "browser_calls": 66,
+  "end_to_end_Q_vlm": 58.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-56-933Z.jpeg",
+        "evidence/page-2026-11-27T19-24-10-847Z.jpeg"
+      ],
+      "reason": "Animation math, freeze semantics, invalid-input handling, 120 clamp, return values and log_stat shape/rounding are all correct, but the requirement that the animation be visible in the live scene is not delivered and only one of three cubes renders.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-05-491Z.jpeg",
+        "evidence/page-2026-11-27T19-24-34-730Z.jpeg"
+      ],
+      "reason": "Camera orbit and the animation-time API respond correctly including boundary/invalid/recovery sequences, but the requested visible rotation feedback is absent and pinch grabbing cannot be exercised without VR.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-23-334Z.jpeg",
+        "evidence/page-2026-11-27T19-24-29-562Z.jpeg",
+        "evidence/page-2026-11-27T19-24-46-535Z.jpeg"
+      ],
+      "reason": "The room geometry, depth and perspective are sound, but the key subject (three cubes at distinct x positions) does not appear: a single cube is the only green object in every view.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-24-22-573Z.jpeg",
+        "evidence/page-2026-11-27T19-24-49-675Z.jpeg"
+      ],
+      "reason": "Desktop loads, reloads and repeated time calls are stable with no console errors or failed resources; the narrow 390x844 layout does not adapt the canvas, causing oversized/clipped rendering.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-23-23-334Z.jpeg",
+        "evidence/page-2026-11-27T19-24-46-535Z.jpeg"
+      ],
+      "reason": "Readable, consistent wireframe room aesthetic with a legible control, but the composition is missing two of three subject cubes and offers no cue for the animation.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

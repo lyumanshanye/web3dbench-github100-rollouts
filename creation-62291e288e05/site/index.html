@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b111a" />
+    <title>Marker Pose Inspector</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23070d14' stroke='%2358d5dc'/%3E%3Cpath d='M10 22 22 10M10 10l12 12' stroke='%2358d5dc'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-62291e288e05/site/assets/index-kXF5GpnF.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-62291e288e05/site/assets/index--ifEYjyw.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Marker Pose Inspector</h1>
+            <p>Spatial tracking lab / marker-anchored AR</p>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span class="live-pill"><span class="live-dot"></span>6DOF SIMULATION</span>
+          <span class="units-readout">METERS · Y-UP · CAMERA AT ORIGIN</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Marker pose inspector workspace">
+        <aside class="panel frame-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">SEQUENCE 01</span>
+            <h2>Pose frames</h2>
+          </div>
+          <div class="frame-list" id="frame-list" role="listbox" aria-label="Pose frames"></div>
+          <div class="sequence-note">
+            <span class="note-icon" aria-hidden="true">↳</span>
+            <p>Frames are discrete snapshots. Playback advances in a 500 ms loop.</p>
+          </div>
+        </aside>
+
+        <section class="viewport-panel" aria-label="Tracking viewport">
+          <div class="viewport-header">
+            <div>
+              <span class="eyebrow">TRACKING PREVIEW</span>
+              <h2>World camera / <span id="fov-caption">50°</span> vertical FOV</h2>
+            </div>
+            <span class="render-badge">CANVAS 960 × 640</span>
+          </div>
+
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="scene" width="960" height="640" aria-label="Procedural marker scene"></canvas>
+            <div class="hud hud-frame">
+              <span class="hud-label">FRAME</span>
+              <strong id="hud-frame">F0</strong>
+              <span class="hud-divider"></span>
+              <span id="hud-play-state">PAUSED</span>
+            </div>
+            <div class="hud hud-selection" id="selection-hud">
+              <span class="hud-label">SELECTION</span>
+              <strong id="hud-selected">—</strong>
+              <div class="hud-row"><span>world</span><span id="hud-world">—</span></div>
+              <div class="hud-row"><span>screen</span><span id="hud-screen">—</span></div>
+            </div>
+            <div class="pointer-hint">CLICK OBJECT TO SELECT</div>
+          </div>
+
+          <div class="transport">
+            <div class="transport-buttons">
+              <button class="icon-button" id="prev-button" type="button" aria-label="Previous frame" title="Previous frame">
+                <span aria-hidden="true">←</span>
+              </button>
+              <button class="play-button" id="play-button" type="button" aria-label="Play">
+                <span class="play-icon" id="play-icon" aria-hidden="true"></span>
+                <span id="play-label">Play</span>
+              </button>
+              <button class="icon-button" id="next-button" type="button" aria-label="Next frame" title="Next frame">
+                <span aria-hidden="true">→</span>
+              </button>
+              <button class="reset-button" id="reset-button" type="button">Reset</button>
+            </div>
+            <div class="timeline" id="timeline" aria-hidden="true">
+              <span class="timeline-track"></span>
+              <span class="timeline-progress" id="timeline-progress"></span>
+              <span class="timeline-mark" style="left: 0%">F0</span>
+              <span class="timeline-mark" style="left: 20%">F1</span>
+              <span class="timeline-mark" style="left: 40%">F2</span>
+              <span class="timeline-mark" style="left: 60%">F3</span>
+              <span class="timeline-mark" style="left: 80%">F4</span>
+              <span class="timeline-mark" style="left: 100%">F5</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel inspect-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">LIVE INSPECTION</span>
+            <h2>Pose readout</h2>
+          </div>
+
+          <div class="readout-block">
+            <div class="readout-title"><span>Marker position</span><span class="readout-unit">t / m</span></div>
+            <div class="vector-readout" id="marker-position"></div>
+          </div>
+          <div class="readout-block">
+            <div class="readout-title"><span>Marker euler</span><span class="readout-unit">degrees</span></div>
+            <div class="vector-readout" id="marker-euler"></div>
+          </div>
+
+          <div class="control-block">
+            <div class="readout-title"><span>Vertical field of view</span><span class="readout-unit" id="fov-value">50°</span></div>
+            <input id="fov-slider" type="range" min="30" max="70" step="1" value="50" aria-label="Vertical field of view" />
+            <div class="slider-scale"><span>30°</span><span>50°</span><span>70°</span></div>
+          </div>
+
+          <div class="object-card">
+            <span class="eyebrow">SELECTED OBJECT</span>
+            <div class="object-name" id="object-name">Nothing selected</div>
+            <p id="object-description">Click the core, ring, or beacon in the viewport.</p>
+            <div class="object-swatches">
+              <span class="swatch swatch-blue">Core</span>
+              <span class="swatch swatch-orange">Ring</span>
+              <span class="swatch swatch-green">Beacon</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footerbar">
+        <span><span class="key">SPACE</span> play / pause</span>
+        <span><span class="key">←</span><span class="key">→</span> step</span>
+        <span><span class="key">R</span> reset</span>
+        <span class="footer-spacer"></span>
+        <span class="coordinate-note">MARKER LOCAL +Z ALIGNS AWAY FROM THE MARKER SURFACE</span>
+      </footer>
+    </main>
+  </body>
+</html>

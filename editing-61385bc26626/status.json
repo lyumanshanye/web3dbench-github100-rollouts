@@ -8,7 +8,64 @@
   "preview_url": "editing-61385bc26626/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 38.8,
+    "browser_calls": 62,
+    "end_to_end_Q_vlm": 0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-35-340Z.jpeg",
+          "evidence/page-2026-11-27T19-09-53-179Z.jpeg"
+        ],
+        "reason": "All numeric/API contracts (T01-T07) are met: deterministic golden-angle layout, correct attributes/index buffer, clamping, live mesh, stat and preserved material/shader animation. The scene retains the fox/floor/lights/OrbitControls/Tweakpane. One substantial omission: the golden-angle particles are never visibly rendered, so the core visual deliverable of the deterministic layout is not delivered even though its data exists.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-53-179Z.jpeg",
+          "evidence/page-2026-11-27T19-10-06-950Z.jpeg"
+        ],
+        "reason": "The Tweakpane checkbox toggles correctly and OrbitControls work on both viewports, but the advertised 'enable' depth-fade control produces no perceptible scene change because no particles are drawn. The rebuild API responds and recovers, but the visual feedback from count changes is absent.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-08-336Z.jpeg",
+          "evidence/page-2026-11-27T19-10-44-107Z.jpeg",
+          "evidence/page-2026-11-27T19-14-28-433Z.jpeg"
+        ],
+        "reason": "No task-relevant particle geometry is visible in three distinct views; the golden-angle particle subject the task asks for is effectively absent from the rendered scene, so spatial quality for the required subject is zero (fox scene depth alone does not satisfy this task).",
+        "score": 0
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-58-174Z.jpeg",
+          "evidence/page-2026-11-27T19-18-35-340Z.jpeg"
+        ],
+        "reason": "Standard flows work and recovery via reset/reload is functional, but repeat-operation problems are severe: render frames are already ~2.5s apart at default N=100 and N=2000 stalled frames for ~40s, causing screenshot timeouts; the scene is barely interactive at default and effectively freezes at the advertised upper bound.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-35-340Z.jpeg",
+          "evidence/page-2026-11-27T19-18-07-221Z.jpeg"
+        ],
+        "reason": "The fox scene is clean and readable, with coherent lighting and haze, but the intended soft-particle visuals and their depth fade are missing, leaving the scene visually incomplete relative to the brief.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": false,
+    "runtime_status": "PASS",
+    "scene_status": "FAIL",
+    "verified_images": 11
+  },
   "source": "takumifukasawa/threejsSoftParticleDemo",
   "seed_id": null,
   "source_url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",

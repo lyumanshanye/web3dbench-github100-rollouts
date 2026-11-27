@@ -8,7 +8,68 @@
   "preview_url": "editing-f1fdebc6787a/site/index.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 63.8,
+    "browser_calls": 84,
+    "end_to_end_Q_vlm": 63.8,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-24-204Z.jpeg",
+          "evidence/page-2026-11-27T19-22-06-790Z.jpeg",
+          "evidence/page-2026-11-27T19-20-27-359Z.jpeg"
+        ],
+        "reason": "All explicit functional requirements were implemented and verified, including the link, repeat-safe fitted mesh, eight markers, ray picking, pointer picking, HUD, framing, reset, and legacy shortcuts. The minor omission is discoverability/visibility: several markers are hidden or offscreen in default views, making the required picking flow less consistently available.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-20-02-783Z.jpeg",
+          "evidence/page-2026-11-27T19-20-09-710Z.jpeg",
+          "evidence/page-2026-11-27T19-20-27-359Z.jpeg"
+        ],
+        "reason": "Selection, miss clearing, F framing, R recovery, repeated loads, and legacy toggles work reliably, and canvas clicks update HUD and marker state. Minor-to-moderate discoverability issues remain because hidden/offscreen markers are hard to target and framing yields a cramped view.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-24-204Z.jpeg",
+          "evidence/page-2026-11-27T19-20-09-710Z.jpeg",
+          "evidence/page-2026-11-27T19-21-15-684Z.jpeg"
+        ],
+        "reason": "The initial fitted cylinder is coherent and the positions are correct, but operation reveals major spatial usability defects: the smooth surface occludes markers, several markers fall outside the mobile viewport, and framing V0 gives a nearly surface-filled close-up that loses the selected vertex context.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-21-11-020Z.jpeg",
+          "evidence/page-2026-11-27T19-21-45-865Z.jpeg",
+          "evidence/page-2026-11-27T19-19-24-204Z.jpeg"
+        ],
+        "reason": "Desktop/mobile rendering, reload, repeated loadPickLab calls, and reset flows stayed stable. No blocking failures occurred. Local nonblocking issues include a favicon 404, passive-listener console errors, and narrow-layout marker clipping.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-21-15-684Z.jpeg",
+          "evidence/page-2026-11-27T19-20-09-710Z.jpeg",
+          "evidence/page-2026-11-27T19-22-06-790Z.jpeg"
+        ],
+        "reason": "The simple SubD presentation is readable and the blue/green/amber palette communicates state, but marker occlusion, mobile clipping, cramped framing, and a detached small HUD create obvious layout and hierarchy weaknesses.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 14
+  },
   "source": "wadetb/subd",
   "seed_id": null,
   "source_url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3",
