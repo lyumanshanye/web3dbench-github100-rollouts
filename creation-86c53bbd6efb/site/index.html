@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weapon Inspection Bay</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-86c53bbd6efb/site/assets/index-LmKmMk4H.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-86c53bbd6efb/site/assets/index-Bg7bjGgq.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Three weapon inspection bay"></canvas>
+
+      <header class="hud">
+        <div class="eyebrow"><span class="status-dot"></span> Ballistics Lab / Bay 04</div>
+        <h1>Weapon <em>Inspection</em> Bay</h1>
+        <p>Drag to orbit the rack. Click a component to inspect it.</p>
+      </header>
+
+      <aside class="legend" aria-label="Weapon roster">
+        <div class="legend-title">Exhibit Rack <span>03</span></div>
+        <ol>
+          <li><i style="--swatch: #d9e5f2"></i><b>01</b> Renegade</li>
+          <li><i style="--swatch: #e6b45e"></i><b>02</b> Arclight</li>
+          <li><i style="--swatch: #65c9ba"></i><b>03</b> Verdict</li>
+        </ol>
+      </aside>
+
+      <div id="selection-label" class="selection-label" hidden>
+        <span class="label-marker" aria-hidden="true"></span>
+        <div class="label-card">
+          <span id="label-index">01</span>
+          <span class="label-copy">
+            <strong id="label-weapon">Weapon</strong>
+            <small id="label-part">Part</small>
+          </span>
+        </div>
+      </div>
+
+      <footer class="controls">
+        <div class="control-hint">
+          <span class="mouse-icon" aria-hidden="true"></span>
+          <span>Orbit <small>Drag</small></span>
+          <span>Inspect <small>Click</small></span>
+        </div>
+        <button id="reset-view" type="button">
+          <span aria-hidden="true">↺</span> Reset view
+        </button>
+      </footer>
+
+      <div id="loading" class="loading">Calibrating display...</div>
+    </main>
+
+  </body>
+</html>

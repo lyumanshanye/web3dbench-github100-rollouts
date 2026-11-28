@@ -4,12 +4,78 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Drift Chamber: 3D Smoke Tank",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行超时",
+  "preview_url": "creation-13f8d6f77c4f/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 65,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+          "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+          "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+          "evidence/page-2026-11-27T20-05-56-044Z.jpeg"
+        ],
+        "reason": "All stated flows are delivered coherently across desktop states: glowing particles in a glass box, fixed-step motion, exact replay within a session, drag stirring, play/pause/reset, logState, stepSim, and window.scene. Mobile layout and the unexplained count change across reload are handled as stability limitations rather than removed requirements.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-02-19-288Z.jpeg",
+          "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+          "evidence/page-2026-11-27T20-03-22-377Z.jpeg",
+          "evidence/page-2026-11-27T20-04-51-513Z.jpeg"
+        ],
+        "reason": "Primary buttons, keyboard controls, drag response, replay, reset, and repeat operations all functioned reliably. State feedback is visible through the mode/frame panel and the changing particle cloud.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+          "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+          "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+        ],
+        "reason": "The box, translucent panes, floor, and particles across apparent depths read convincingly, and all particles stay inside the box. Three rendered states show coherent spatial change; however, the mobile view cuts off substantial portions of the tank, a notable composition defect.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+          "evidence/page-2026-11-27T20-05-34-296Z.jpeg",
+          "evidence/page-2026-11-27T20-05-56-044Z.jpeg",
+          "evidence/page-2026-11-27T20-07-38-815Z.jpeg"
+        ],
+        "reason": "Desktop and mobile remained usable across pause/play, reset, replay, keyboard control, and reload. Resources loaded successfully and only a nonblocking favicon 404 appeared. The mobile tank/hint cropping is a local responsive defect, and the differing particle count across reload is noted.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+          "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+          "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, teal lighting, glass treatment, and control hierarchy form a coherent, attractive presentation. The mobile view's box crop and missing hint row are obvious layout inconsistencies across tested viewports.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 8
+  },
   "source": "yomotsu/stable-fluids-in-threejs",
   "seed_id": null,
-  "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
+  "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

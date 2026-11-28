@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smoke Tank</title>
+    <script type="module" crossorigin src="/web3dbench-github100-rollouts/creation-13f8d6f77c4f/site/assets/index-Dyc7ALim.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-github100-rollouts/creation-13f8d6f77c4f/site/assets/index-COvJuC0k.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="tank" aria-label="Interactive 3D smoke tank"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="wordmark"><span class="dot" aria-hidden="true"></span>SMOKE TANK</div>
+        <p>Drag inside the glass to stir the haze.</p>
+      </header>
+
+      <aside class="readout" aria-live="polite">
+        <div class="readout-row"><span>Frame</span><b id="hud-frame">0</b></div>
+        <div class="readout-row"><span>Particles</span><b id="hud-particles">—</b></div>
+        <div class="readout-row"><span>Mode</span><b id="hud-mode">Playing</b></div>
+        <div class="readout-row"><span>Step</span><b>1 / 60 s</b></div>
+      </aside>
+
+      <nav class="controls" aria-label="Simulation controls">
+        <button id="play-pause" type="button" aria-pressed="false">
+          <span class="icon" aria-hidden="true"></span>
+          <span class="label">Pause</span>
+        </button>
+        <button id="reset" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M5.6 9.2A8 8 0 1 1 4 14" /></svg>
+          <span>Reset</span>
+        </button>
+      </nav>
+
+      <footer class="hint">
+        <span class="key">drag</span> to shove the smoke
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="key">space</span> toggles play
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="key">R</span> resets
+      </footer>
+    </main>
+  </body>
+</html>

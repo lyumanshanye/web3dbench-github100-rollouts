@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-27T19:54:46+00:00",
+  "updated_at": "2026-11-28T05:53:15+00:00",
   "total": 100,
-  "completed": 93,
+  "completed": 96,
   "projects": [
     {
       "id": "1255c78c-1ba7-5639-87c6-cb4495f3a9d7",
@@ -1058,14 +1058,79 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Pillar Focus Gallery",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "creation-3c8f8feb206e/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 90.0,
+        "browser_calls": 74,
+        "end_to_end_Q_vlm": 90.0,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+              "evidence/page-2026-11-27T21-23-35-499Z.jpeg",
+              "evidence/page-2026-11-27T21-24-53-469Z.jpeg"
+            ],
+            "reason": "All explicitly requested scene and interaction requirements were delivered and exercised: six colored pillars, orbit, hover clearing, raycast picking, focused framing, overview restoration, the camera-state helper, and local-only assets.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T21-23-35-499Z.jpeg",
+              "evidence/page-2026-11-27T21-24-06-844Z.jpeg",
+              "evidence/page-2026-11-27T21-27-46-532Z.jpeg",
+              "evidence/page-2026-11-27T21-28-24-765Z.jpeg"
+            ],
+            "reason": "Core interactions, repetition and reset work reliably with strong hover and selection feedback. However, the fly-to appeared to snap when observed because the browser rendered at about 1 fps; smooth continuous motion could not be visually confirmed, making the smooth-glide requirement only partially observable. Mobile overlay collision during focus is a local presentation issue.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+              "evidence/page-2026-11-27T21-23-28-151Z.jpeg",
+              "evidence/page-2026-11-27T21-25-09-446Z.jpeg",
+              "evidence/page-2026-11-27T21-25-35-349Z.jpeg"
+            ],
+            "reason": "Pillar geometry, spacing, ground contact, depth, occlusion, shadows and focus viewpoints are coherent across overview, orbit and selected views. Focus targets converge on pillar centers.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T21-26-13-230Z.jpeg",
+              "evidence/page-2026-11-27T21-26-20-050Z.jpeg",
+              "evidence/page-2026-11-27T21-28-24-765Z.jpeg"
+            ],
+            "reason": "Loading, desktop/mobile layout, repeated selections, empty-space recovery and reload were stable. Assets were local and returned successfully, with only a favicon 404. Streaky rendering persists, limiting smoothness of the focused approach at this environment's low frame rate.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+              "evidence/page-2026-11-27T21-25-09-446Z.jpeg",
+              "evidence/page-2026-11-27T21-27-46-532Z.jpeg"
+            ],
+            "reason": "Desktop composition, typography, colors and lighting form a coherent gallery expression with purposeful focus highlighting. On mobile, the narrative overlay overlaps the focused pillar and its heading/text are partially obscured.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 14
+      },
       "source": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
       "seed_id": null,
-      "source_url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
+      "source_url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "20fbb3e0-3d18-51d1-98d6-ce53e0ab5564",
@@ -1441,7 +1506,7 @@
       "source": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
       "seed_id": null,
       "source_url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c",
-      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
       "skipped_assets": []
     },
     {
@@ -1843,7 +1908,68 @@
       "preview_url": "creation-6ed39b5104cb/site/index.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 63.8,
+        "browser_calls": 155,
+        "end_to_end_Q_vlm": 63.8,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-00-34-114Z.jpeg",
+              "evidence/page-2026-11-27T20-01-00-158Z.jpeg",
+              "evidence/page-2026-11-27T19-56-17-571Z.jpeg"
+            ],
+            "reason": "Core playback works, but substantial contract omissions/bugs remain: fixture and relative lineIndex are undercounted, Step restarts after completion instead of advancing through the program, and an invalid program discards the preceding valid G1 move.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-54-38-498Z.jpeg",
+              "evidence/page-2026-11-27T19-59-44-785Z.jpeg",
+              "evidence/page-2026-11-27T20-01-00-158Z.jpeg"
+            ],
+            "reason": "Single controls and reset work, but required sequencing is unreliable: completed-line state is wrong and Step after completion restarts the program rather than continuing from the end. Keyboard shortcuts function only when focus is away from inputs.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-57-159Z.jpeg",
+              "evidence/page-2026-11-27T20-00-15-095Z.jpeg",
+              "evidence/page-2026-11-27T20-00-34-114Z.jpeg"
+            ],
+            "reason": "The machine's gantry, carriage, spindle and base are coherent and the tool/readouts follow G-code motion. The second segment turns at the workpiece edge, but its extrusion is not shown descending in cut depth, leaving local spatial ambiguity.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-59-51-795Z.jpeg",
+              "evidence/page-2026-11-27T19-56-23-783Z.jpeg",
+              "evidence/page-2026-11-27T19-58-45-902Z.jpeg"
+            ],
+            "reason": "Loads, repeated playback, reset, and reload were stable; assets resolved locally apart from a nonblocking favicon 404. Mobile needs independent panel scrolling and the completed-step sequence is functionally defective.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-36-791Z.jpeg",
+              "evidence/page-2026-11-27T19-58-31-160Z.jpeg",
+              "evidence/page-2026-11-27T19-58-45-902Z.jpeg"
+            ],
+            "reason": "Composition, typography and color are coherent at desktop size. The independent mobile console scroll cuts the status/axis section at its viewport top, which is a local layout defect rather than a breakdown of the overall expression.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 21
+      },
       "source": "tmpvar/gcode-simulator",
       "seed_id": null,
       "source_url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4",
@@ -2413,7 +2539,68 @@
       "preview_url": "editing-9775f9cec0d4/site/demos/barchart.html",
       "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 80.0,
+        "browser_calls": 62,
+        "end_to_end_Q_vlm": 80.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-48-307Z.jpeg",
+              "evidence/page-2026-11-27T19-53-52-667Z.jpeg",
+              "evidence/page-2026-11-27T19-54-38-236Z.jpeg"
+            ],
+            "reason": "Selection, tooltip pinning, clearing, orbit, and zoom work, but the explicitly requested grow animation was not delivered and a visible persistent selection highlight was not evident.",
+            "score": 2
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-48-307Z.jpeg",
+              "evidence/page-2026-11-27T19-53-52-667Z.jpeg",
+              "evidence/page-2026-11-27T19-54-17-901Z.jpeg"
+            ],
+            "reason": "Bar selection, pinned tooltips, background clearing, orbit, and zoom are reliable. The missing grow transition and the lack of a clear persistent selection highlight are substantive omissions from the requested interaction feedback.",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-12-410Z.jpeg",
+              "evidence/page-2026-11-27T19-54-17-901Z.jpeg",
+              "evidence/page-2026-11-27T19-54-21-889Z.jpeg"
+            ],
+            "reason": "The six-bar 3D chart maintains coherent geometry, proportions, floor contact, shading, and occlusion across the initial, orbited, and zoomed views.",
+            "score": 4
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-54-42-738Z.jpeg",
+              "evidence/page-2026-11-27T19-54-50-346Z.jpeg",
+              "evidence/page-2026-11-27T19-54-38-236Z.jpeg"
+            ],
+            "reason": "Desktop, mobile, repeated selection and clearing, orbit, zoom, and reload all remained usable. All resource requests returned 200; console warnings were nonblocking and no runtime errors occurred.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T19-53-12-410Z.jpeg",
+              "evidence/page-2026-11-27T19-54-50-346Z.jpeg",
+              "evidence/page-2026-11-27T19-54-55-075Z.jpeg"
+            ],
+            "reason": "Typography, color coding, chart grid, lighting, and tooltip form a coherent chart, though the default framing is sparse and mobile labels are crowded.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 9
+      },
       "source": "frenski/threegraphs-lib",
       "seed_id": null,
       "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8",
@@ -3738,14 +3925,17 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Data-driven spherical hotspot layer with raycast picking",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "https://lyumanshanye.github.io/web3dbench-github100-rollouts-extra/editing-fe53a0e8696c/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
       "grade": null,
       "source": "inannan423/csspano",
       "seed_id": null,
-      "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
+      "source_url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": [],
+      "hosting_repository": "https://github.com/lyumanshanye/web3dbench-github100-rollouts-extra"
     },
     {
       "id": "3bde7a92-61f9-5d31-9c06-afb176f825a4",
@@ -4054,14 +4244,80 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Drift Chamber: 3D Smoke Tank",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "执行超时",
+      "preview_url": "creation-13f8d6f77c4f/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 86.2,
+        "browser_calls": 65,
+        "end_to_end_Q_vlm": 86.2,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+              "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+              "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+              "evidence/page-2026-11-27T20-05-56-044Z.jpeg"
+            ],
+            "reason": "All stated flows are delivered coherently across desktop states: glowing particles in a glass box, fixed-step motion, exact replay within a session, drag stirring, play/pause/reset, logState, stepSim, and window.scene. Mobile layout and the unexplained count change across reload are handled as stability limitations rather than removed requirements.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-02-19-288Z.jpeg",
+              "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+              "evidence/page-2026-11-27T20-03-22-377Z.jpeg",
+              "evidence/page-2026-11-27T20-04-51-513Z.jpeg"
+            ],
+            "reason": "Primary buttons, keyboard controls, drag response, replay, reset, and repeat operations all functioned reliably. State feedback is visible through the mode/frame panel and the changing particle cloud.",
+            "score": 4
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+              "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+              "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+            ],
+            "reason": "The box, translucent panes, floor, and particles across apparent depths read convincingly, and all particles stay inside the box. Three rendered states show coherent spatial change; however, the mobile view cuts off substantial portions of the tank, a notable composition defect.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+              "evidence/page-2026-11-27T20-05-34-296Z.jpeg",
+              "evidence/page-2026-11-27T20-05-56-044Z.jpeg",
+              "evidence/page-2026-11-27T20-07-38-815Z.jpeg"
+            ],
+            "reason": "Desktop and mobile remained usable across pause/play, reset, replay, keyboard control, and reload. Resources loaded successfully and only a nonblocking favicon 404 appeared. The mobile tank/hint cropping is a local responsive defect, and the differing particle count across reload is noted.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+              "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+              "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+            ],
+            "reason": "Desktop composition, typography, teal lighting, glass treatment, and control hierarchy form a coherent, attractive presentation. The mobile view's box crop and missing hint row are obvious layout inconsistencies across tested viewports.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 8
+      },
       "source": "yomotsu/stable-fluids-in-threejs",
       "seed_id": null,
-      "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
+      "source_url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "a9f4b9c1-4492-5dac-9239-49bcbe2d462f",
@@ -4757,14 +5013,15 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Seeded, step-controllable replay for the fire simulation",
-      "status": "执行中",
+      "status": "执行失败",
       "preview_url": null,
       "preview_kind": null,
       "author_status": "draft",
       "grade": null,
       "source": "neungkl/fire-simulation",
       "seed_id": null,
-      "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+      "source_url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f",
+      "hosting_note": "尚无完整网页归档。"
     },
     {
       "id": "88854d9f-5e35-50fc-a51b-d26d83d52592",
@@ -5264,14 +5521,75 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Weapon Inspection Bay",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "网页生成完成",
+      "preview_url": "creation-86c53bbd6efb/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 83.8,
+        "browser_calls": 79,
+        "end_to_end_Q_vlm": 83.8,
+        "full_task_pass": true,
+        "infra_status": "NORMAL",
+        "must_status": "PASS",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-48-490Z.jpeg",
+              "evidence/page-2026-11-27T20-02-14-252Z.jpeg",
+              "evidence/page-2026-11-27T20-04-00-504Z.jpeg"
+            ],
+            "reason": "All explicitly requested flows and contracts were delivered: initial camera/state exact, constant-radius orbit, pitch clamp, nearest-part picking, projected label, empty-click clearing, drag suppression, reset, state API, responsive resize and lighting.",
+            "score": 4
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-03-39-761Z.jpeg",
+              "evidence/page-2026-11-27T20-04-07-367Z.jpeg",
+              "evidence/page-2026-11-27T20-03-16-902Z.jpeg"
+            ],
+            "reason": "Selection, orbit, boundary clamps, empty-click clear, drag suppression, reset and keyboard focus all work reliably and repeatedly; the local feedback issue is that the highlight does not follow subsequent selections (e.g., grip pick keeps blade glowing).",
+            "score": 3
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-03-39-761Z.jpeg",
+              "evidence/page-2026-11-27T20-02-14-252Z.jpeg",
+              "evidence/page-2026-11-27T20-02-30-881Z.jpeg"
+            ],
+            "reason": "Geometry, depth, shadows, materials and all orbit viewpoints are coherent and the camera math is exact, but there is a local shading/highlight defect where the newly selected mesh does not take the emissive highlight (the previous selection remains lit).",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-04-22-367Z.jpeg",
+              "evidence/page-2026-11-27T20-03-21-052Z.jpeg"
+            ],
+            "reason": "Stable across desktop/mobile resizes, repeated orbit/clamp cycles, repeated selections, reset, keyboard activation and reload; all application resources loaded 200 and the only console error is a favicon 404.",
+            "score": 4
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-48-490Z.jpeg",
+              "evidence/page-2026-11-27T20-03-21-052Z.jpeg"
+            ],
+            "reason": "Coherent dark ballistics-lab styling, strong typographic hierarchy, distinct weapon colors and consistent HUD elements; minor composition issue where the instruction line overlaps a blade tip and label/highlight disagreement slightly weakens state clarity.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 14
+      },
       "source": "muonlineph/webgl-jsonloader",
       "seed_id": null,
-      "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
+      "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7",
+      "hosting_note": "静态预览加载检查通过；功能评分另列。",
+      "skipped_assets": []
     },
     {
       "id": "92487add-119f-53a7-9e35-0a63e7779505",
@@ -6053,14 +6371,16 @@
       "cohort": "github",
       "task_type": "editing",
       "title": "Deterministic path-following animation with an offline fixture and debug API",
-      "status": "执行中",
+      "status": "执行超时",
       "preview_url": null,
       "preview_kind": null,
       "author_status": "draft",
       "grade": null,
       "source": "wass08/r3f-sims-online-part-4",
       "seed_id": null,
-      "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
+      "source_url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd",
+      "hosting_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+      "skipped_assets": []
     },
     {
       "id": "c578fd83-9b5e-53cf-9f93-51c74308a876",
@@ -6305,14 +6625,77 @@
       "cohort": "github",
       "task_type": "creation",
       "title": "Terminator Sweep Globe",
-      "status": "执行中",
-      "preview_url": null,
-      "preview_kind": null,
+      "status": "执行失败",
+      "preview_url": "creation-c7faab044f89/site/index.html",
+      "preview_kind": "static_candidate",
       "author_status": "draft",
-      "grade": null,
+      "grade": {
+        "Q_human": null,
+        "Q_vlm": 70.0,
+        "browser_calls": 67,
+        "end_to_end_Q_vlm": 70.0,
+        "full_task_pass": false,
+        "infra_status": "NORMAL",
+        "must_status": "FAIL",
+        "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+        "quality": {
+          "instruction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-39-402Z.jpeg",
+              "evidence/page-2026-11-27T20-03-37-915Z.jpeg",
+              "evidence/page-2026-11-27T20-02-41-913Z.jpeg"
+            ],
+            "reason": "Most core flows are delivered coherently, including initial pause, timeline play/pause, deterministic sun and marker states, orbit, and selection metadata. Specific omissions/errors are the failed marker-C picking and slider time 24 outside the stated [0,24) range.",
+            "score": 3
+          },
+          "interaction": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-39-402Z.jpeg",
+              "evidence/page-2026-11-27T20-03-37-915Z.jpeg",
+              "evidence/page-2026-11-27T20-02-41-913Z.jpeg"
+            ],
+            "reason": "Timeline actions, repeated play/pause, and selection of D work, but the required marker-C selection flow fails and the boundary accepts an invalid 24-second state. These are substantial failures in the central interaction sequence rather than merely cosmetic issues.",
+            "score": 2
+          },
+          "spatial": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-34-361Z.jpeg",
+              "evidence/page-2026-11-27T20-02-16-188Z.jpeg",
+              "evidence/page-2026-11-27T20-02-21-232Z.jpeg"
+            ],
+            "reason": "The sphere, camera, terminator lighting, marker depth, and occlusion are coherent across views. Local spatial defects remain: some night markers appear beyond the projected globe edge and markers are partly oblique edge-on discs depending on orbit angle.",
+            "score": 3
+          },
+          "stability": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-03-13-783Z.jpeg",
+              "evidence/page-2026-11-27T20-02-41-913Z.jpeg",
+              "evidence/page-2026-11-27T20-03-00-507Z.jpeg"
+            ],
+            "reason": "Desktop and mobile views load and remain usable, all observed requests are local, no console warnings/errors occurred, and reload returns to 0/paused. Local nonblocking issues include time 24 acceptance and mobile overlay contrast.",
+            "score": 3
+          },
+          "visual": {
+            "evidence": [
+              "evidence/page-2026-11-27T20-01-34-361Z.jpeg",
+              "evidence/page-2026-11-27T20-02-45-940Z.jpeg",
+              "evidence/page-2026-11-27T20-03-37-915Z.jpeg"
+            ],
+            "reason": "Composition, typography, color, and 3D form create a coherent orbital-observation aesthetic. Daylight and night colors support the concept, with some readability loss when the bright hemisphere overlaps UI after mobile orbit.",
+            "score": 3
+          }
+        },
+        "quality_status": "PENDING",
+        "runtime_and_3d_valid": true,
+        "runtime_status": "PASS",
+        "scene_status": "PASS",
+        "verified_images": 11
+      },
       "source": "karimbeyrouti/ThreeJSTSGlobe",
       "seed_id": null,
-      "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
+      "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176",
+      "hosting_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+      "skipped_assets": []
     },
     {
       "id": "7ff08002-7807-5f4a-98da-04cee0d00813",

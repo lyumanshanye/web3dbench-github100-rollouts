@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 86.2,
+  "browser_calls": 65,
+  "end_to_end_Q_vlm": 86.2,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+        "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+        "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+        "evidence/page-2026-11-27T20-05-56-044Z.jpeg"
+      ],
+      "reason": "All stated flows are delivered coherently across desktop states: glowing particles in a glass box, fixed-step motion, exact replay within a session, drag stirring, play/pause/reset, logState, stepSim, and window.scene. Mobile layout and the unexplained count change across reload are handled as stability limitations rather than removed requirements.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-02-19-288Z.jpeg",
+        "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+        "evidence/page-2026-11-27T20-03-22-377Z.jpeg",
+        "evidence/page-2026-11-27T20-04-51-513Z.jpeg"
+      ],
+      "reason": "Primary buttons, keyboard controls, drag response, replay, reset, and repeat operations all functioned reliably. State feedback is visible through the mode/frame panel and the changing particle cloud.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+        "evidence/page-2026-11-27T20-02-46-097Z.jpeg",
+        "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+      ],
+      "reason": "The box, translucent panes, floor, and particles across apparent depths read convincingly, and all particles stay inside the box. Three rendered states show coherent spatial change; however, the mobile view cuts off substantial portions of the tank, a notable composition defect.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+        "evidence/page-2026-11-27T20-05-34-296Z.jpeg",
+        "evidence/page-2026-11-27T20-05-56-044Z.jpeg",
+        "evidence/page-2026-11-27T20-07-38-815Z.jpeg"
+      ],
+      "reason": "Desktop and mobile remained usable across pause/play, reset, replay, keyboard control, and reload. Resources loaded successfully and only a nonblocking favicon 404 appeared. The mobile tank/hint cropping is a local responsive defect, and the differing particle count across reload is noted.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-01-55-996Z.jpeg",
+        "evidence/page-2026-11-27T20-04-51-513Z.jpeg",
+        "evidence/page-2026-11-27T20-05-34-296Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, teal lighting, glass treatment, and control hierarchy form a coherent, attractive presentation. The mobile view's box crop and missing hint row are obvious layout inconsistencies across tested viewports.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

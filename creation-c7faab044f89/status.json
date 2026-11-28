@@ -4,12 +4,75 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Terminator Sweep Globe",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "执行失败",
+  "preview_url": "creation-c7faab044f89/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 70.0,
+    "browser_calls": 67,
+    "end_to_end_Q_vlm": 70.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-39-402Z.jpeg",
+          "evidence/page-2026-11-27T20-03-37-915Z.jpeg",
+          "evidence/page-2026-11-27T20-02-41-913Z.jpeg"
+        ],
+        "reason": "Most core flows are delivered coherently, including initial pause, timeline play/pause, deterministic sun and marker states, orbit, and selection metadata. Specific omissions/errors are the failed marker-C picking and slider time 24 outside the stated [0,24) range.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-39-402Z.jpeg",
+          "evidence/page-2026-11-27T20-03-37-915Z.jpeg",
+          "evidence/page-2026-11-27T20-02-41-913Z.jpeg"
+        ],
+        "reason": "Timeline actions, repeated play/pause, and selection of D work, but the required marker-C selection flow fails and the boundary accepts an invalid 24-second state. These are substantial failures in the central interaction sequence rather than merely cosmetic issues.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-34-361Z.jpeg",
+          "evidence/page-2026-11-27T20-02-16-188Z.jpeg",
+          "evidence/page-2026-11-27T20-02-21-232Z.jpeg"
+        ],
+        "reason": "The sphere, camera, terminator lighting, marker depth, and occlusion are coherent across views. Local spatial defects remain: some night markers appear beyond the projected globe edge and markers are partly oblique edge-on discs depending on orbit angle.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-03-13-783Z.jpeg",
+          "evidence/page-2026-11-27T20-02-41-913Z.jpeg",
+          "evidence/page-2026-11-27T20-03-00-507Z.jpeg"
+        ],
+        "reason": "Desktop and mobile views load and remain usable, all observed requests are local, no console warnings/errors occurred, and reload returns to 0/paused. Local nonblocking issues include time 24 acceptance and mobile overlay contrast.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-34-361Z.jpeg",
+          "evidence/page-2026-11-27T20-02-45-940Z.jpeg",
+          "evidence/page-2026-11-27T20-03-37-915Z.jpeg"
+        ],
+        "reason": "Composition, typography, color, and 3D form create a coherent orbital-observation aesthetic. Daylight and night colors support the concept, with some readability loss when the bright hemisphere overlaps UI after mobile orbit.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
   "source": "karimbeyrouti/ThreeJSTSGlobe",
   "seed_id": null,
-  "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
+  "source_url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }

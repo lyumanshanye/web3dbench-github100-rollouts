@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 90.0,
+  "browser_calls": 74,
+  "end_to_end_Q_vlm": 90.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+        "evidence/page-2026-11-27T21-23-35-499Z.jpeg",
+        "evidence/page-2026-11-27T21-24-53-469Z.jpeg"
+      ],
+      "reason": "All explicitly requested scene and interaction requirements were delivered and exercised: six colored pillars, orbit, hover clearing, raycast picking, focused framing, overview restoration, the camera-state helper, and local-only assets.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T21-23-35-499Z.jpeg",
+        "evidence/page-2026-11-27T21-24-06-844Z.jpeg",
+        "evidence/page-2026-11-27T21-27-46-532Z.jpeg",
+        "evidence/page-2026-11-27T21-28-24-765Z.jpeg"
+      ],
+      "reason": "Core interactions, repetition and reset work reliably with strong hover and selection feedback. However, the fly-to appeared to snap when observed because the browser rendered at about 1 fps; smooth continuous motion could not be visually confirmed, making the smooth-glide requirement only partially observable. Mobile overlay collision during focus is a local presentation issue.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+        "evidence/page-2026-11-27T21-23-28-151Z.jpeg",
+        "evidence/page-2026-11-27T21-25-09-446Z.jpeg",
+        "evidence/page-2026-11-27T21-25-35-349Z.jpeg"
+      ],
+      "reason": "Pillar geometry, spacing, ground contact, depth, occlusion, shadows and focus viewpoints are coherent across overview, orbit and selected views. Focus targets converge on pillar centers.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T21-26-13-230Z.jpeg",
+        "evidence/page-2026-11-27T21-26-20-050Z.jpeg",
+        "evidence/page-2026-11-27T21-28-24-765Z.jpeg"
+      ],
+      "reason": "Loading, desktop/mobile layout, repeated selections, empty-space recovery and reload were stable. Assets were local and returned successfully, with only a favicon 404. Streaky rendering persists, limiting smoothness of the focused approach at this environment's low frame rate.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T21-23-08-868Z.jpeg",
+        "evidence/page-2026-11-27T21-25-09-446Z.jpeg",
+        "evidence/page-2026-11-27T21-27-46-532Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, colors and lighting form a coherent gallery expression with purposeful focus highlighting. On mobile, the narrative overlay overlaps the focused pillar and its heading/text are partially obscured.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

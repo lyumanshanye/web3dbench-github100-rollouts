@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 63.8,
+  "browser_calls": 155,
+  "end_to_end_Q_vlm": 63.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T20-00-34-114Z.jpeg",
+        "evidence/page-2026-11-27T20-01-00-158Z.jpeg",
+        "evidence/page-2026-11-27T19-56-17-571Z.jpeg"
+      ],
+      "reason": "Core playback works, but substantial contract omissions/bugs remain: fixture and relative lineIndex are undercounted, Step restarts after completion instead of advancing through the program, and an invalid program discards the preceding valid G1 move.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-54-38-498Z.jpeg",
+        "evidence/page-2026-11-27T19-59-44-785Z.jpeg",
+        "evidence/page-2026-11-27T20-01-00-158Z.jpeg"
+      ],
+      "reason": "Single controls and reset work, but required sequencing is unreliable: completed-line state is wrong and Step after completion restarts the program rather than continuing from the end. Keyboard shortcuts function only when focus is away from inputs.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-57-159Z.jpeg",
+        "evidence/page-2026-11-27T20-00-15-095Z.jpeg",
+        "evidence/page-2026-11-27T20-00-34-114Z.jpeg"
+      ],
+      "reason": "The machine's gantry, carriage, spindle and base are coherent and the tool/readouts follow G-code motion. The second segment turns at the workpiece edge, but its extrusion is not shown descending in cut depth, leaving local spatial ambiguity.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-59-51-795Z.jpeg",
+        "evidence/page-2026-11-27T19-56-23-783Z.jpeg",
+        "evidence/page-2026-11-27T19-58-45-902Z.jpeg"
+      ],
+      "reason": "Loads, repeated playback, reset, and reload were stable; assets resolved locally apart from a nonblocking favicon 404. Mobile needs independent panel scrolling and the completed-step sequence is functionally defective.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T19-53-36-791Z.jpeg",
+        "evidence/page-2026-11-27T19-58-31-160Z.jpeg",
+        "evidence/page-2026-11-27T19-58-45-902Z.jpeg"
+      ],
+      "reason": "Composition, typography and color are coherent at desktop size. The independent mobile console scroll cuts the status/axis section at its viewport top, which is a local layout defect rather than a breakdown of the overall expression.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 21
+}

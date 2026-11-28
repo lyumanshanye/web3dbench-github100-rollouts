@@ -8,7 +8,68 @@
   "preview_url": "editing-9775f9cec0d4/site/demos/barchart.html",
   "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 80.0,
+    "browser_calls": 62,
+    "end_to_end_Q_vlm": 80.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-48-307Z.jpeg",
+          "evidence/page-2026-11-27T19-53-52-667Z.jpeg",
+          "evidence/page-2026-11-27T19-54-38-236Z.jpeg"
+        ],
+        "reason": "Selection, tooltip pinning, clearing, orbit, and zoom work, but the explicitly requested grow animation was not delivered and a visible persistent selection highlight was not evident.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-48-307Z.jpeg",
+          "evidence/page-2026-11-27T19-53-52-667Z.jpeg",
+          "evidence/page-2026-11-27T19-54-17-901Z.jpeg"
+        ],
+        "reason": "Bar selection, pinned tooltips, background clearing, orbit, and zoom are reliable. The missing grow transition and the lack of a clear persistent selection highlight are substantive omissions from the requested interaction feedback.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-12-410Z.jpeg",
+          "evidence/page-2026-11-27T19-54-17-901Z.jpeg",
+          "evidence/page-2026-11-27T19-54-21-889Z.jpeg"
+        ],
+        "reason": "The six-bar 3D chart maintains coherent geometry, proportions, floor contact, shading, and occlusion across the initial, orbited, and zoomed views.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-54-42-738Z.jpeg",
+          "evidence/page-2026-11-27T19-54-50-346Z.jpeg",
+          "evidence/page-2026-11-27T19-54-38-236Z.jpeg"
+        ],
+        "reason": "Desktop, mobile, repeated selection and clearing, orbit, zoom, and reload all remained usable. All resource requests returned 200; console warnings were nonblocking and no runtime errors occurred.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-12-410Z.jpeg",
+          "evidence/page-2026-11-27T19-54-50-346Z.jpeg",
+          "evidence/page-2026-11-27T19-54-55-075Z.jpeg"
+        ],
+        "reason": "Typography, color coding, chart grid, lighting, and tooltip form a coherent chart, though the default framing is sparse and mobile labels are crowded.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
   "source": "frenski/threegraphs-lib",
   "seed_id": null,
   "source_url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8",

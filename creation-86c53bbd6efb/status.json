@@ -4,12 +4,73 @@
   "cohort": "github",
   "task_type": "creation",
   "title": "Weapon Inspection Bay",
-  "status": "执行中",
-  "preview_url": null,
-  "preview_kind": null,
+  "status": "网页生成完成",
+  "preview_url": "creation-86c53bbd6efb/site/index.html",
+  "preview_kind": "static_candidate",
   "author_status": "draft",
-  "grade": null,
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 83.8,
+    "browser_calls": 79,
+    "end_to_end_Q_vlm": 83.8,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-48-490Z.jpeg",
+          "evidence/page-2026-11-27T20-02-14-252Z.jpeg",
+          "evidence/page-2026-11-27T20-04-00-504Z.jpeg"
+        ],
+        "reason": "All explicitly requested flows and contracts were delivered: initial camera/state exact, constant-radius orbit, pitch clamp, nearest-part picking, projected label, empty-click clearing, drag suppression, reset, state API, responsive resize and lighting.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-03-39-761Z.jpeg",
+          "evidence/page-2026-11-27T20-04-07-367Z.jpeg",
+          "evidence/page-2026-11-27T20-03-16-902Z.jpeg"
+        ],
+        "reason": "Selection, orbit, boundary clamps, empty-click clear, drag suppression, reset and keyboard focus all work reliably and repeatedly; the local feedback issue is that the highlight does not follow subsequent selections (e.g., grip pick keeps blade glowing).",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-03-39-761Z.jpeg",
+          "evidence/page-2026-11-27T20-02-14-252Z.jpeg",
+          "evidence/page-2026-11-27T20-02-30-881Z.jpeg"
+        ],
+        "reason": "Geometry, depth, shadows, materials and all orbit viewpoints are coherent and the camera math is exact, but there is a local shading/highlight defect where the newly selected mesh does not take the emissive highlight (the previous selection remains lit).",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-04-22-367Z.jpeg",
+          "evidence/page-2026-11-27T20-03-21-052Z.jpeg"
+        ],
+        "reason": "Stable across desktop/mobile resizes, repeated orbit/clamp cycles, repeated selections, reset, keyboard activation and reload; all application resources loaded 200 and the only console error is a favicon 404.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-48-490Z.jpeg",
+          "evidence/page-2026-11-27T20-03-21-052Z.jpeg"
+        ],
+        "reason": "Coherent dark ballistics-lab styling, strong typographic hierarchy, distinct weapon colors and consistent HUD elements; minor composition issue where the instruction line overlaps a blade tip and label/highlight disagreement slightly weakens state clarity.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 14
+  },
   "source": "muonlineph/webgl-jsonloader",
   "seed_id": null,
-  "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
+  "source_url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7",
+  "hosting_note": "静态托管预览；以实际打开效果和运行记录为准。",
+  "skipped_assets": []
 }
